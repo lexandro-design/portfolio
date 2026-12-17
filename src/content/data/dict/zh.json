@@ -158,8 +158,7 @@
       "items": [
         "Telegram 机器人和 AI 助手",
         "对接 CRM 和支付系统",
-        "文档 RAG 搜索",
-        "符合 152-FZ：数据和模型留在俄罗斯"
+        "文档 RAG 搜索"
       ],
       "price": "",
       "tags": [
@@ -167,8 +166,7 @@
         "postgresql",
         "rag",
         "ai agents",
-        "bitrix24",
-        "152-fz"
+        "bitrix24"
       ],
       "filter": "ai"
     }

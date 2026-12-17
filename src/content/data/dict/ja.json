@@ -158,8 +158,7 @@
       "items": [
         "Telegram ボットと AI アシスタント",
         "CRM と決済の連携",
-        "文書の RAG 検索",
-        "152-FZ 対応：データとモデルはロシア国内"
+        "文書の RAG 検索"
       ],
       "price": "",
       "tags": [
@@ -167,8 +166,7 @@
         "postgresql",
         "rag",
         "ai agents",
-        "bitrix24",
-        "152-fz"
+        "bitrix24"
       ],
       "filter": "ai"
     }
