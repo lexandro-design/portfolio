@@ -22,7 +22,15 @@
   color: var(--fg-secondary);
 }
 
+.side {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-lg);
+}
+
 .timeline {
+  justify-self: stretch;
   border-block-end: 1px solid var(--border-hair);
 }
 

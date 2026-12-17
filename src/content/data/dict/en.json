@@ -122,7 +122,7 @@
         "Design system: tokens and components",
         "3D graphics and video when needed"
       ],
-      "price": "from $600",
+      "price": "",
       "tags": [
         "ux/ui",
         "design systems",
@@ -142,7 +142,7 @@
         "Checked against the design at every width",
         "Launch and handover of access"
       ],
-      "price": "from $1,200",
+      "price": "",
       "tags": [
         "react",
         "next.js",
@@ -159,17 +159,15 @@
       "items": [
         "Telegram bots and AI assistants",
         "CRM and payment integrations",
-        "RAG search across documents",
-        "Russian data law (152-FZ): data and models stay in Russia"
+        "RAG search across documents"
       ],
-      "price": "from $240",
+      "price": "",
       "tags": [
         "javascript",
         "postgresql",
         "rag",
         "ai agents",
-        "bitrix24",
-        "152-fz"
+        "bitrix24"
       ],
       "filter": "ai"
     }
@@ -358,6 +356,10 @@
     "example": "how it went"
   },
   "about": {
+    "cv": {
+      "label": "Download CV (PDF)",
+      "file": "/cv/Alexey-Sveshnikov-CV.pdf"
+    },
     "lead": "I'm Alexey, a designer and developer from Saint Petersburg. I build the whole product: from analysis and design to the website and automation, so nothing gets lost between contractors.",
     "text": [
       "I start with the system, not the screens: tokens, components, states, rules. Once the foundation is solid, a new screen takes hours and the product does not fall apart as it grows.",

@@ -112,7 +112,7 @@ export function Brief({ t, services, steps, likes }: Props) {
                 >
                   <span className={styles.check} aria-hidden="true" />
                   <span className={styles.serviceTitle}>{s.title}</span>
-                  <span className={styles.price}>{s.price}</span>
+                  {s.price && <span className={styles.price}>{s.price}</span>}
                 </button>
               ))}
             </div>

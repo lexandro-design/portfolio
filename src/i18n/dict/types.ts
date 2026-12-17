@@ -78,6 +78,7 @@ export type Dict = {
     /** Что входит в услугу */
     items: string[]
     /** Стартовая цена направления: «от 50 000 ₽» */
+    /** «от …»; пустая строка — цена не показывается (так в EN, для зарубежных откликов) */
     price: string
     tags: string[]
     filter: Direction
@@ -178,6 +179,8 @@ export type Dict = {
   }
 
   about: {
+    /** Кнопка «скачать CV» под опытом: файл из public. Пустой file — кнопки нет */
+    cv: { label: string; file: string }
     lead: string
     text: string[]
     timeline: { when: string; title: string; text: string }[]

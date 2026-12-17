@@ -56,7 +56,7 @@ export function Services({ t, services, steps, route, hello, need }: Props) {
                 >
                   <i className={styles.check} aria-hidden="true" />
                   <span className={styles.title}>{s.title}</span>
-                  <b className={styles.price}>{s.price}</b>
+                  {s.price && <b className={styles.price}>{s.price}</b>}
                 </button>
                 <p className={styles.text}>{s.text}</p>
                 <ul className={styles.items}>
