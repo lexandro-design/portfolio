@@ -85,6 +85,7 @@ export function Services({ t, services, steps, route, hello, need }: Props) {
           </div>
 
           <div className={styles.actions}>
+            <p className={styles.priceNote}>{t.priceNote}</p>
             <a
               href="#brief"
               className={styles.primary}

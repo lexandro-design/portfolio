@@ -384,7 +384,7 @@
       {
         "when": "2024",
         "title": "Yandex Practicum",
-        "text": "UX/UI Designer course, with a certificate."
+        "text": "Web Designer course, with a certificate."
       },
       {
         "when": "since 2023",
@@ -582,6 +582,7 @@
     "lead": "I build the whole product or just the part that's missing. Tick what you need and the request writes itself.",
     "more": "more about each stage",
     "discuss": "discuss this set",
-    "write": "message me now"
+    "write": "message me now",
+    "priceNote": "Pricing depends on scope, let's discuss."
   }
 }

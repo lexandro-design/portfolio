@@ -164,18 +164,33 @@
   text-decoration-color: currentcolor;
 }
 
+/* Маршрут и кнопки в ряд, пока помещаются; на узкой колонке кнопки уходят под маршрут */
 .order {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
   gap: var(--space-md) var(--space-xl);
   margin-block-start: var(--space-lg);
+}
+
+.order .route {
+  flex: 1 1 290px;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+/* Своя строка над кнопками: цен у услуг нет, об этом одна фраза */
+.priceNote {
+  flex: 1 0 100%;
+  /* не участвует в ширине колонки: иначе строка растягивает её и сжимает маршрут */
+  contain: inline-size;
+  margin-block-end: 4px;
+  font-size: 15px;
+  color: var(--fg-secondary);
 }
 
 .primary,
@@ -232,9 +247,15 @@
     order: 3;
   }
 
+  .order .route {
+    flex: none;
+  }
+
   .order {
     order: 4;
-    grid-template-columns: minmax(0, 1fr);
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
     margin-block-start: 0;
   }
 }
