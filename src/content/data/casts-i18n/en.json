@@ -640,14 +640,14 @@
     ]
    },
    {
-    "cap": "Only the found chunks leave; the whole base stays on the computer.",
+    "cap": "Only the found chunks leave; the whole knowledge base stays on the computer.",
     "log": "only chunks go out",
     "msg": {
-     "text": "answer: 3 chunks, the base stays in place"
+     "text": "answer: 3 chunks, the database stays local"
     }
    },
    {
-    "cap": "The search covers the whole base.",
+    "cap": "The search covers the whole knowledge base.",
     "big": {
      "v": "~17,000",
      "l": "fragments in the index"
@@ -1107,7 +1107,7 @@
   "app": "Study Bot",
   "sub": "a check every 15 minutes",
   "view": {
-   "title": "A day in 15-minute steps: what the bot sent is coloured",
+   "title": "A day in 15-minute steps: what the bot sent is colored",
    "rows": [
     {
      "c": [
@@ -1491,9 +1491,9 @@
    },
    {
     "cap": "A child under two: the bot asks the right question itself.",
-    "log": "cradle up to 2 years, bed up to 5 years",
+    "log": "crib up to 2 years, bed up to 5 years",
     "msg": {
-     "text": "Do you need a cradle for the baby?"
+     "text": "Do you need a crib for the baby?"
     }
    },
    {
@@ -1730,7 +1730,7 @@
   "app": "Mentor",
   "sub": "“under the hood” mode",
   "view": {
-   "title": "Company base: returns procedure",
+   "title": "Company knowledge base: returns procedure",
    "rows": [
     {
      "c": [
@@ -1790,11 +1790,11 @@
     "cap": "The search runs in two ways at once and takes the role into account.",
     "log": "vectors and words, results merged",
     "msg": {
-     "label": "Searching the company base"
+     "label": "Searching the company knowledge base"
     }
    },
    {
-    "cap": "Facts come only from the base, each with a source number.",
+    "cap": "Facts come only from the knowledge base, each with a source number.",
     "log": "answer with references [1], [2]",
     "msg": {
      "text": "A return without a receipt follows the returns procedure, steps and documents are in source [1].",
@@ -1804,8 +1804,8 @@
     }
    },
    {
-    "cap": "For another question the base has no answer.",
-    "log": "no answer in the base",
+    "cap": "For another question the knowledge base has no answer.",
+    "log": "no answer found",
     "msg": {
      "text": "And what if the item is discounted?"
     }
@@ -1814,18 +1814,18 @@
     "cap": "The bot doesn't make things up and says who to go to. The question goes to the training specialist on its own.",
     "log": "a gap in the training specialist panel",
     "msg": {
-     "text": "The base doesn’t have this. I’ve passed the question to the methodologist."
+     "text": "The knowledge base doesn’t have this. I’ve passed the question to the training specialist."
     }
    },
    {
-    "cap": "The training specialist answers and the answer becomes part of the base.",
-    "log": "answer in the base"
+    "cap": "The training specialist answers and the answer becomes part of the knowledge base.",
+    "log": "answer saved"
    },
    {
     "cap": "The bot writes on its own to those who asked.",
     "log": "the bot writes to those who asked",
     "msg": {
-     "text": "Your question “And what if the item is discounted?” now has an answer, the training specialist added it to the base. Now I know this and will answer anyone who asks."
+     "text": "Your question “And what if the item is discounted?” now has an answer, the training specialist added it to the knowledge base. Now I know this and will answer anyone who asks."
     }
    }
   ]
@@ -2275,12 +2275,12 @@
     "log": "loading into the vector database"
    },
    {
-    "cap": "The second file goes the same way. A changed file gets updated, a deleted one disappears from the base.",
+    "cap": "The second file goes the same way. A changed file gets updated, a deleted one disappears from the database.",
     "log": "file tracking by MD5"
    },
    {
     "cap": "The assistant answers from the content of the files.",
-    "log": "the assistant searches the base"
+    "log": "the assistant searches the knowledge base"
    }
   ]
  }

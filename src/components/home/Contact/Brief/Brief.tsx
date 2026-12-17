@@ -30,10 +30,10 @@ type Props = {
 
 /**
  * Конструктор заявки вместо «напишите мне». Посетитель отмечает услуги
- * (с ценами «от …» из того же словаря), видит маршрут работ, выбирает срок
+ * (цена у услуги показывается, только если она есть в словаре), видит маршрут работ, выбирает срок
  * и пишет пару слов. На выходе — готовое сообщение: в Telegram (текст
  * копируется и подставляется в чат, если клиент это умеет) или письмом.
- * Цены не складываем: «от» плюс «от» — это не честная сумма.
+ * Цены, если вернутся, не складываем: «от» плюс «от» — это не честная сумма.
  */
 export function Brief({ t, services, steps, likes }: Props) {
   const [picked, setPicked] = useState<string[]>([])
@@ -112,7 +112,7 @@ export function Brief({ t, services, steps, likes }: Props) {
                 >
                   <span className={styles.check} aria-hidden="true" />
                   <span className={styles.serviceTitle}>{s.title}</span>
-                  <span className={styles.price}>{s.price}</span>
+                  {s.price && <span className={styles.price}>{s.price}</span>}
                 </button>
               ))}
             </div>

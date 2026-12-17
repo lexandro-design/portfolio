@@ -78,18 +78,21 @@ export type Dict = {
     /** Что входит в услугу */
     items: string[]
     /** Стартовая цена направления: «от 50 000 ₽» */
+    /** «от …»; пустая строка — цена не показывается. Сейчас пусто во всех языках, вместо цен build.priceNote */
     price: string
     tags: string[]
     filter: Direction
   }[]
 
-  /** Раздел услуг: слои и цены берутся из services, этапы из process */
+  /** Раздел услуг: слои берутся из services, этапы из process */
   build: {
     lead: string
     /** Ссылка на раздел этапов */
     more: string
     discuss: string
     write: string
+    /** Вместо цен у услуг: одна строка над кнопками */
+    priceNote: string
   }
 
   works: {
@@ -178,6 +181,8 @@ export type Dict = {
   }
 
   about: {
+    /** Кнопка «скачать CV» под опытом: файл из public под язык. Пустой file — кнопки нет */
+    cv: { label: string; file: string }
     lead: string
     text: string[]
     timeline: { when: string; title: string; text: string }[]

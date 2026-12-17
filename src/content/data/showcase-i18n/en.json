@@ -3,7 +3,7 @@
     "brief": {
       "task": "A new design for the whole store, from the home page to the account. Most people shop from their phones, so the mobile version is worked out in as much detail as desktop.",
       "did": [
-        "Design system: colour and type in variables, a component library",
+        "Design system: color and type in variables, a component library",
         "450+ screens at 1440, 768 and 375 with every state",
         "3D video banners in Blender",
         "The site from the layout in Next.js: my own initiative, built for myself"
@@ -64,8 +64,8 @@
         "steps": [
           {
             "shot": 4,
-            "title": "Colour",
-            "text": "54 colour tokens in variables."
+            "title": "Color",
+            "text": "54 color tokens in variables."
           },
           {
             "shot": 5,
@@ -325,8 +325,8 @@
         "steps": [
           {
             "shot": 12,
-            "title": "Colour",
-            "text": "Semantic colours with light and dark modes."
+            "title": "Color",
+            "text": "Semantic colors with light and dark modes."
           },
           {
             "shot": 11,
@@ -336,7 +336,7 @@
           {
             "shot": 13,
             "title": "Components",
-            "text": "Over a hundred components and sets; the assistant has its own patterns and its own colour."
+            "text": "Over a hundred components and sets; the assistant has its own patterns and its own color."
           }
         ]
       },
@@ -374,7 +374,7 @@
         "Screens on Taiga UI, frames named by the scheme \"route · role · state\""
       ],
       "result": "Delivered to the spec: from a frame's name a developer knows which screen it is and who it is for.",
-      "role": "Design only: from analysing the requirements to screens with every state. Desktop, 1440 px.",
+      "role": "Design only: from analyzing the requirements to screens with every state. Desktop, 1440 px.",
       "process": [
         "Requirements were refined along the way: after questions to the client, booking editing, room access by the employee's location, working hours from 08:00 to 20:00 and in-app notifications were added."
       ],
@@ -402,7 +402,7 @@
           {
             "shot": 0,
             "title": "Choosing a room",
-            "text": "A list with filters, rooms of your own location."
+            "text": "A list with filters, rooms at your own location."
           },
           {
             "shot": 2,
@@ -422,7 +422,7 @@
           {
             "shot": 3,
             "title": "My bookings",
-            "text": "Upcoming, current, finished and cancelled."
+            "text": "Upcoming, current, finished and canceled."
           }
         ]
       },
@@ -480,7 +480,7 @@
           },
           {
             "shot": 14,
-            "title": "Cancelling a booking"
+            "title": "Canceling a booking"
           },
           {
             "shot": 9,
@@ -561,7 +561,7 @@
   },
   "ai-office": {
     "brief": {
-      "task": "There got to be many agents, and in separate chats the picture was lost: who is busy with what, who waits for an answer, how many limits were spent.",
+      "task": "As the agents multiplied, separate chats hid the big picture: who is busy with what, who waits for an answer, how many limits were spent.",
       "did": [
         "The dispatcher takes a task in plain words and hands it to a desk with a done criterion",
         "Desks by department, each hands in work as one line: done, question or failure",
@@ -665,19 +665,19 @@
         "title": "Interface example",
         "items": [
           {
-            "src": "/cases/ai-office/ui-1.jpg",
+            "src": "/cases/ai-office/ui-1-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "The board: who is working, who is waiting for me, who is free"
           },
           {
-            "src": "/cases/ai-office/ui-2.jpg",
+            "src": "/cases/ai-office/ui-2-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "The path of a task: from a phrase to a one-line result"
           },
           {
-            "src": "/cases/ai-office/ui-3.jpg",
+            "src": "/cases/ai-office/ui-3-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "A question arrives on the phone"
@@ -796,7 +796,7 @@
       "task": "Customers wait for an answer in chat, the warehouse searches a large catalog by hand, managers spend time on leads. By law the data must be stored in Russia.",
       "did": [
         "\"Andrey\" answers customers in the CRM chat and fills in the lead himself",
-        "“Sofia” searches the catalogue and knowledge base for the warehouse and managers",
+        "“Sofia” searches the catalog and knowledge base for the warehouse and managers",
         "Routing by intent: SQL on the catalog, a ready answer, the model on the knowledge base, or a manager"
       ],
       "result": "The model is brought in only where you can’t do without it: products are found in the catalog, standard topics are covered by ready text.",
@@ -856,8 +856,8 @@
     "brief": {
       "task": "Alice lacked memory: she doesn't remember yesterday's conversation and knows nothing about the family's affairs.",
       "did": [
-        "Speech is recognised on the graphics card, the answer is spoken within a couple of seconds",
-        "Recognises by voice who is speaking and remembers conversations",
+        "Speech is recognized on the graphics card, the answer is spoken within a couple of seconds",
+        "Recognizes by voice who is speaking and remembers conversations",
         "Yandex Station became the microphone and speaker, the cloud is not involved"
       ],
       "result": "The assistant answers with the person and memory in mind, and meetings appear at once in the calendar on the phone.",
@@ -885,7 +885,7 @@
           },
           {
             "who": "sys",
-            "text": "voice recognised: Lyosha"
+            "text": "voice recognized: Lyosha"
           },
           {
             "who": "it",
@@ -914,19 +914,19 @@
         "title": "Interface example",
         "items": [
           {
-            "src": "/cases/haiku/ui-1.jpg",
+            "src": "/cases/haiku/ui-1-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "A conversation: a question, an answer with memory and a meeting in the calendar"
           },
           {
-            "src": "/cases/haiku/ui-2.jpg",
+            "src": "/cases/haiku/ui-2-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "Conversation memory and the meeting on the phone"
           },
           {
-            "src": "/cases/haiku/ui-3.jpg",
+            "src": "/cases/haiku/ui-3-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "The speaker as microphone and loudspeaker, the logic on the home computer"
@@ -947,7 +947,7 @@
       "role": "Design of the site in Figma to the client's spec: page structure, responsive layout for three widths, the request form.",
       "process": [
         "The client provided the content: the spec, section copy, a services presentation, certificates.",
-        "Went through the designs of every page against the real content and corrected the figures in the experience block, a duplicated document and the request form fields."
+        "Checked every page design against the real content and corrected the figures in the experience block, a duplicated document and the request form fields."
       ],
       "nums": [
         {
@@ -1096,7 +1096,7 @@
   },
   "ai-translator": {
     "brief": {
-      "task": "Contract translators needed an interface where a translation relies on glossaries and a base of regulatory documents from the start, and scans are recognised automatically.",
+      "task": "Contract translators needed an interface where a translation relies on glossaries and a library of regulatory documents from the start, and scans are recognized automatically.",
       "did": [
         "A chat-style interface: translate and refine in plain words",
         "The source language is detected automatically, alternative translations are available",
@@ -1215,7 +1215,7 @@
     "brief": {
       "task": "Managers spent their time on first-line sales: understanding what the client packs and picking the packaging.",
       "did": [
-        "The bot picks packaging from the catalogue: search by meaning and by name, a product card in reply",
+        "The bot picks packaging from the catalog: search by meaning and by name, a product card in reply",
         "Client details are collected in stages, the Bitrix24 lead updates itself",
         "A conversation summary goes into the lead card after an hour and a half"
       ],
@@ -1424,7 +1424,7 @@
           },
           {
             "text": "child under 2",
-            "note": "is a cradle needed"
+            "note": "is a crib needed"
           },
           {
             "text": "lead and deal",
@@ -1608,7 +1608,7 @@
         "A product from the bundle with a link back, promo badges, buttons for desktop and phone",
         "Autoposting news to VK, Telegram and Dzen on a schedule, without duplicates"
       ],
-      "result": "A bundle reads from one screen: what is included and what it costs.",
+      "result": "A bundle is clear from a single screen: what is included and what it costs.",
       "role": "Design of the product page for bundles and the phone layout, plus autoposting of the store's news.",
       "nums": [
         {
@@ -1655,7 +1655,7 @@
   },
   "reckon": {
     "brief": {
-      "task": "A streetwear brand needed a store in its own aesthetic: no coloured buttons or banners, with the focus on the collection photos.",
+      "task": "A streetwear brand needed a store in its own aesthetic: no colored buttons or banners, with the focus on the collection photos.",
       "did": [
         "Monochrome and a monospaced font, a lookbook on the home page",
         "A card with size choice, cart, delivery, an about page, documents",
@@ -1760,7 +1760,7 @@
         "A dark blue palette with orange, catalog migration, \"About\" texts, reviews",
         "2026 redesign: a new layout and a 3D model of a welding machine for the first screen"
       ],
-      "result": "The two stores look different, while the catalog is organised the same way.",
+      "result": "The two stores look different, while the catalog is organized the same way.",
       "role": "Design and build on Tilda, catalog migration and the \"About\" texts.",
       "nums": [
         {
@@ -1874,7 +1874,7 @@
         "Hybrid search: vectors and BM25, merged with Reciprocal Rank Fusion",
         "Embeddings are computed locally, only what changed is reindexed"
       ],
-      "result": "Only the found fragments go out, and the whole base stays on the computer.",
+      "result": "Only the found fragments go out, and the whole knowledge base stays on the computer.",
       "role": "My own tool: the index, hybrid search and the connection to my working tools.",
       "nums": [
         {
@@ -1983,13 +1983,13 @@
         "title": "Interface example",
         "items": [
           {
-            "src": "/cases/tg-assistant/ui-1.jpg",
+            "src": "/cases/tg-assistant/ui-1-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "A question with buttons"
           },
           {
-            "src": "/cases/tg-assistant/ui-2.jpg",
+            "src": "/cases/tg-assistant/ui-2-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "Permission for an action and tasks from the chat"
@@ -2060,13 +2060,13 @@
         "title": "Interface example",
         "items": [
           {
-            "src": "/cases/ai-console/ui-1.jpg",
+            "src": "/cases/ai-console/ui-1-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "Services: status and a switch"
           },
           {
-            "src": "/cases/ai-console/ui-2.jpg",
+            "src": "/cases/ai-console/ui-2-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "The office tab and limit usage"
@@ -2081,7 +2081,7 @@
       "did": [
         "Recording on two tracks: my microphone and the other person's sound",
         "Transcription on the graphics card, by speaker",
-        "Breakdown: the gist, agreements and tasks go into the base; a no-cloud mode for meetings under NDA"
+        "Breakdown: the gist, agreements and tasks go into the knowledge base; a no-cloud mode for meetings under NDA"
       ],
       "result": "A few minutes after the call ends, the transcript, the gist and the tasks are already in the knowledge base.",
       "role": "My own tool: I came up with the recording, transcription by speaker and the meeting breakdown.",
@@ -2152,13 +2152,13 @@
         "title": "Interface example",
         "items": [
           {
-            "src": "/cases/call-recorder/ui-1.jpg",
+            "src": "/cases/call-recorder/ui-1-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "Two tracks and a transcript by speaker"
           },
           {
-            "src": "/cases/call-recorder/ui-2.jpg",
+            "src": "/cases/call-recorder/ui-2-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "Meeting breakdown: the gist, agreements, tasks"
@@ -2221,13 +2221,13 @@
         "title": "Interface example",
         "items": [
           {
-            "src": "/cases/channel-pipeline/ui-1.jpg",
+            "src": "/cases/channel-pipeline/ui-1-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "A draft with buttons in the bot"
           },
           {
-            "src": "/cases/channel-pipeline/ui-2.jpg",
+            "src": "/cases/channel-pipeline/ui-2-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "Edits as “before → after” pairs and the automatic mode"
@@ -2296,13 +2296,13 @@
         "title": "Interface example",
         "items": [
           {
-            "src": "/cases/lead-agent/ui-1.jpg",
+            "src": "/cases/lead-agent/ui-1-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "An order card and the agent’s rules"
           },
           {
-            "src": "/cases/lead-agent/ui-2.jpg",
+            "src": "/cases/lead-agent/ui-2-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "A reply draft and the order queue"
@@ -2317,9 +2317,9 @@
       "did": [
         "Hybrid search aware of the role: a storekeeper and a cashier get their own answers",
         "A first-week program, courses with tests and a trainer of work situations",
-        "A training specialist's panel: a question without an answer becomes part of the base"
+        "A training specialist's panel: a question without an answer becomes part of the knowledge base"
       ],
-      "result": "The bot answers at once and only from the company's materials, and the base grows with every question that had no answer.",
+      "result": "The bot answers at once and only from the company's materials, and the knowledge base grows with every question that had no answer.",
       "role": "A study project: role-aware search, the chat, the training specialist's panel and quality checks.",
       "process": [
         "After changes the bot goes through a set of 24 control questions."
@@ -2352,10 +2352,10 @@
         ],
         "out": "A return without a receipt follows the returns procedure [1]",
         "miss": {
-          "text": "no answer in the base",
+          "text": "no answer found",
           "steps": [
             "training specialist",
-            "answer in the base",
+            "answer saved",
             "the bot writes to those who asked"
           ]
         }
@@ -2366,22 +2366,22 @@
         "title": "Interface example",
         "items": [
           {
-            "src": "/cases/rag-mentor/ui-1.jpg",
+            "src": "/cases/rag-mentor/ui-1-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "An answer from the knowledge base with references and the “under the hood” mode"
           },
           {
-            "src": "/cases/rag-mentor/ui-2.jpg",
+            "src": "/cases/rag-mentor/ui-2-en.jpg",
             "w": 1600,
             "h": 1000,
-            "title": "The first-week programme and the trainer"
+            "title": "The first-week program and the trainer"
           },
           {
-            "src": "/cases/rag-mentor/ui-3.jpg",
+            "src": "/cases/rag-mentor/ui-3-en.jpg",
             "w": 1600,
             "h": 1000,
-            "title": "The methodologist’s panel: unanswered questions and onboarding"
+            "title": "The training specialist’s panel: unanswered questions and onboarding"
           }
         ]
       }
@@ -2403,7 +2403,7 @@
           "l": "between checks"
         },
         {
-          "v": "0 ₽",
+          "v": "$0",
           "l": "a month"
         }
       ]
@@ -2439,13 +2439,13 @@
         "title": "Interface example",
         "items": [
           {
-            "src": "/cases/uni-bot/ui-1.jpg",
+            "src": "/cases/uni-bot/ui-1-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "The evening summary: tomorrow’s classes"
           },
           {
-            "src": "/cases/uni-bot/ui-2.jpg",
+            "src": "/cases/uni-bot/ui-2-en.jpg",
             "w": 1600,
             "h": 1000,
             "title": "The menu and running without a server of its own"
@@ -2616,7 +2616,7 @@
         "Text is extracted from docx, pdf and txt, videos and voice messages are transcribed",
         "Chunking, embeddings and loading into a vector database"
       ],
-      "result": "The assistant answers from the content of the files, and the base tracks changes on the Disk by itself.",
+      "result": "The assistant answers from the content of the files, and the knowledge base tracks changes on the Disk by itself.",
       "nums": []
     },
     "blocks": [
@@ -2984,7 +2984,7 @@
         "items": [
           {
             "shot": 14,
-            "title": "Semantic colours"
+            "title": "Semantic colors"
           },
           {
             "shot": 15,
@@ -3002,7 +3002,7 @@
     "brief": {
       "task": "Welding equipment stores needed their own 3D graphics for their sites: illustrations, loops and a film.",
       "did": [
-        "Svarnoy 52: a film from the site layout, a service centre illustration and the About mask",
+        "Svarnoy 52: a film from the site layout, a service center illustration and the welding mask",
         "Svarprom NN: a model of the ATIG 210PAC machine for the first screen",
         "Blender, Cycles and Remotion, at the resolution the site needs"
       ],
@@ -3034,7 +3034,7 @@
         "kind": "frames",
         "variant": "art",
         "section": 1,
-        "title": "Svarnoy 52: service centre",
+        "title": "Svarnoy 52: service center",
         "items": [
           {
             "shot": 3,
@@ -3071,7 +3071,7 @@
           {
             "a": 7,
             "b": 8,
-            "label": "service centre"
+            "label": "service center"
           },
           {
             "a": 9,
@@ -3120,7 +3120,7 @@
         },
         {
           "v": "5",
-          "l": "colour themes"
+          "l": "color themes"
         }
       ]
     },

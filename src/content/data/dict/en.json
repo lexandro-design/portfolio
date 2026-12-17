@@ -122,7 +122,7 @@
         "Design system: tokens and components",
         "3D graphics and video when needed"
       ],
-      "price": "from $600",
+      "price": "",
       "tags": [
         "ux/ui",
         "design systems",
@@ -142,7 +142,7 @@
         "Checked against the design at every width",
         "Launch and handover of access"
       ],
-      "price": "from $1,200",
+      "price": "",
       "tags": [
         "react",
         "next.js",
@@ -159,17 +159,15 @@
       "items": [
         "Telegram bots and AI assistants",
         "CRM and payment integrations",
-        "RAG search across documents",
-        "152-FZ compliant: data and models in Russia"
+        "RAG search across documents"
       ],
-      "price": "from $240",
+      "price": "",
       "tags": [
         "javascript",
         "postgresql",
         "rag",
         "ai agents",
-        "bitrix24",
-        "152-fz"
+        "bitrix24"
       ],
       "filter": "ai"
     }
@@ -201,8 +199,8 @@
     "illustration": "illustration"
   },
   "system": {
-    "intro": "This site is built the way I build products: colour, type, spacing and motion are tokens, and components refer to nothing else. Switch the theme on the right: token values change, and not a single component is touched.",
-    "colors": "colour",
+    "intro": "This site is built the way I build products: color, type, spacing and motion are tokens, and components refer to nothing else. Switch the theme on the right: token values change, and not a single component is touched.",
+    "colors": "color",
     "type": "type",
     "spacing": "spacing",
     "motion": "motion",
@@ -295,7 +293,7 @@
         },
         {
           "title": "Styles",
-          "text": "CSS modules and tokens: colour, type, spacing and motion live in one place."
+          "text": "CSS modules and tokens: color, type, spacing and motion live in one place."
         },
         {
           "title": "Content",
@@ -358,6 +356,10 @@
     "example": "how it went"
   },
   "about": {
+    "cv": {
+      "label": "Download CV (PDF)",
+      "file": "/cv/Alexey-Sveshnikov-CV.pdf"
+    },
     "lead": "I'm Alexey, a designer and developer from Saint Petersburg. I build the whole product: from analysis and design to the website and automation, so nothing gets lost between contractors.",
     "text": [
       "I start with the system, not the screens: tokens, components, states, rules. Once the foundation is solid, a new screen takes hours and the product does not fall apart as it grows.",
@@ -382,17 +384,17 @@
       {
         "when": "2024",
         "title": "Yandex Practicum",
-        "text": "UX/UI Designer course, with a certificate."
+        "text": "Web Designer course, with a certificate."
       },
       {
         "when": "since 2023",
-        "title": "SPbUTUiE",
+        "title": "Saint-Petersburg University of Management Technologies and Economics",
         "text": "Business informatics, fourth year."
       }
     ],
     "sources": {
       "title": "cases on this site",
-      "note": "This is what I picked to show, not every order. Click a part of the bar to open its cases."
+      "note": "This is what I picked to show, not every job. Click a part of the bar to open its cases."
     },
     "facts": [
       {
@@ -416,7 +418,7 @@
     },
     {
       "title": "Decisions in writing",
-      "text": "Data schemas, states, agreements: everything is written down. Verbal does not count."
+      "text": "Data schemas, states, agreements: everything is written down. Spoken agreements don’t count."
     },
     {
       "title": "A working product is the metric",
@@ -578,8 +580,9 @@
   },
   "build": {
     "lead": "I build the whole product or just the part that's missing. Tick what you need and the request writes itself.",
-    "more": "more on the stages",
+    "more": "more about each stage",
     "discuss": "discuss this set",
-    "write": "message me now"
+    "write": "message me now",
+    "priceNote": "Pricing depends on scope, let's discuss."
   }
 }

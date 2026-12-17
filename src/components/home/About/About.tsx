@@ -1,6 +1,8 @@
 import type { Case } from '@/content/cases'
 import type { Dict } from '@/i18n/dict'
+import { Button } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
+import { asset } from '@/lib/asset'
 import { Sources } from './Sources'
 import styles from './About.module.css'
 
@@ -24,17 +26,29 @@ export function About({ t, where, counts }: Props) {
         ))}
       </Reveal>
 
-      <ol className={styles.timeline}>
-        {t.timeline.map((row, i) => (
-          <Reveal as="li" key={row.title} className={styles.row} delay={i * 80}>
-            <span className={styles.when}>{row.when}</span>
-            <div>
-              <h3 className={styles.title}>{row.title}</h3>
-              <p className={styles.p}>{row.text}</p>
-            </div>
-          </Reveal>
-        ))}
-      </ol>
+      <div className={styles.side}>
+        <ol className={styles.timeline}>
+          {t.timeline.map((row, i) => (
+            <Reveal as="li" key={row.title} className={styles.row} delay={i * 80}>
+              <span className={styles.when}>{row.when}</span>
+              <div>
+                <h3 className={styles.title}>{row.title}</h3>
+                <p className={styles.p}>{row.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </ol>
+        {t.cv.file && (
+          <Button
+            href={asset(t.cv.file)}
+            download={t.cv.file.split('/').pop()}
+            variant="ghost"
+            arrow={false}
+          >
+            {t.cv.label}
+          </Button>
+        )}
+      </div>
     </div>
     <Sources t={t.sources} labels={where} counts={counts} facts={t.facts} />
     </>

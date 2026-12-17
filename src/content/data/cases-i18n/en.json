@@ -13,7 +13,7 @@
       {
         "title": "design system",
         "body": [
-          "I started with the system: colour and type in variables, a documented component library, badges, product cards in several layouts. Every screen is built only from it, so a change to a component reaches every screen at once."
+          "I started with the system: color and type in variables, a documented component library, badges, product cards in several layouts. Every screen is built only from it, so a change to a component reaches every screen at once."
         ]
       },
       {
@@ -41,7 +41,7 @@
         "body": [
           "My own initiative: I wanted to check the design in a browser, not only in Figma, so I built the site from my own layout. I did it for myself.",
           "Every section of the layout is carried over: home, catalog with filters and sorting, product page with volume options, cart, sign-in, account, checkout, gift cards, brands, promotions, news, stores and help. That came to 33 routes and more than 170 components.",
-          "Next.js, React and TypeScript, styles in CSS Modules, the layout’s tokens moved into CSS variables. The catalog is read through a single data layer, so the product source changes without touching components. Cart and favourites are stored in the browser. Every screen is checked against the layout at 1440, 768 and 375: a script puts a shot of the site next to the layout frame. There are tests, including an accessibility check."
+          "Next.js, React and TypeScript, styles in CSS Modules, the layout’s tokens moved into CSS variables. The catalog is read through a single data layer, so the product source changes without touching components. Cart and favorites are stored in the browser. Every screen is checked against the layout at 1440, 768 and 375: a script puts a shot of the site next to the layout frame. There are tests, including an accessibility check."
         ]
       }
     ],
@@ -93,7 +93,7 @@
       {
         "title": "two roles",
         "body": [
-          "An employee picks a room from a filtered list, checks its schedule, creates and edits bookings. “My bookings” shows upcoming, current, finished and cancelled ones.",
+          "An employee picks a room from a filtered list, checks its schedule, creates and edits bookings. “My bookings” shows upcoming, current, finished and canceled ones.",
           "An admin manages rooms, bookings and equipment and sees the statistics."
         ]
       },
@@ -226,14 +226,14 @@
       {
         "title": "the task",
         "body": [
-          "Clients wait for a reply in chat, the warehouse searches a large catalogue by hand, managers spend time checking clients and creating deals."
+          "Clients wait for a reply in chat, the warehouse searches a large catalog by hand, managers spend time checking clients and creating deals."
         ]
       },
       {
         "title": "the solution",
         "body": [
           "“Andrey” understands what a customer wants: find a product, ask about delivery, check a spec or call a manager. It onboards new customers and fills in the CRM lead itself: phone, city, business type. Hard cases go to a live manager.",
-          "“Sofia” searches the catalogue for the warehouse and answers questions from the company knowledge base. Access differs by department."
+          "“Sofia” searches the catalog for the warehouse and answers questions from the company knowledge base. Access differs by department."
         ]
       },
       {
@@ -345,7 +345,7 @@
       {
         "title": "the task",
         "body": [
-          "Translators work with contracts and regulations. They needed an interface where a translation relies on glossaries and a base of regulatory documents from the start, and scans are recognised automatically."
+          "Translators work with contracts and regulations. They needed an interface where a translation relies on glossaries and a library of regulatory documents from the start, and scans are recognized automatically."
         ]
       },
       {
@@ -385,7 +385,7 @@
         "title": "what I did",
         "body": [
           "The full cycle: structure, a Figma layout, graphics in Photoshop, the Tilda build. Where standard blocks fell short, I built with Zero Block and added code.",
-          "I exported the client’s product base and moved it onto the site, so the catalog holds all the thousands of items with filters and product pages. Responsive layout, basic SEO, request forms."
+          "I exported the client’s product database and moved it onto the site, so the catalog holds the full range, thousands of items, with filters and product pages. Responsive layout, basic SEO, request forms."
         ]
       },
       {
@@ -412,7 +412,7 @@
   "packaging-bots": {
     "title": "AI bots for a packaging maker",
     "tagline": "packaging picks and CRM leads",
-    "lead": "A bot in the Bitrix24 chat picks packaging from the catalogue, collects the client’s details and keeps the lead in the CRM. A summary of the conversation lands in the card, the knowledge base is checked every night.",
+    "lead": "A bot in the Bitrix24 chat picks packaging from the catalog, collects the client’s details and keeps the lead in the CRM. A summary of the conversation lands in the card, the knowledge base is checked every night.",
     "client": "EnterSales · OSQ Group, food packaging",
     "sections": [
       {
@@ -424,9 +424,9 @@
       {
         "title": "the solution",
         "body": [
-          "The bot merges the client’s messages, works out the intent and searches the catalogue two ways: by meaning and by name. The reply is a product card: dimensions, material, volume, pieces per pack and per pallet, assembly instructions.",
+          "The bot merges the client’s messages, works out the intent and searches the catalog two ways: by meaning and by name. The reply is a product card: dimensions, material, volume, pieces per pack and per pallet, assembly instructions.",
           "Details are collected in stages: name and phone, then a short form. The profile is written only into empty fields and updates the lead in Bitrix24; once everything is in, the lead moves to a deal. When a person is needed, the chat is handed to a manager.",
-          "An hour and a half after the conversation, a summary goes into the lead card as a comment. Knowledge-base files are checked every night, the catalogue syncs with the spreadsheet on a schedule."
+          "An hour and a half after the conversation, a summary goes into the lead card as a comment. Knowledge-base files are checked every night, the catalog syncs with the spreadsheet on a schedule."
         ]
       }
     ],
@@ -521,7 +521,7 @@
       {
         "title": "how it works",
         "body": [
-          "A guest writes in chat, the model understands the intent and parses the phrase into fields: dates, adults, children by age, phone. The bot asks for whatever is missing, and for an infant it checks whether a cradle is needed. Questions about the resort are answered by searching documents.",
+          "A guest writes in chat, the model understands the intent and parses the phrase into fields: dates, adults, children by age, phone. The bot asks for whatever is missing, and for an infant it checks whether a crib is needed. Questions about the resort are answered by searching documents.",
           "The lead and deal are created in Bitrix24 through Open Lines, the manager sees the whole conversation and confirms the booking. Groups of seven or more, requests for three bedrooms, corporate events and a plain “book it” go straight to the manager."
         ]
       },
@@ -542,7 +542,7 @@
         },
         {
           "from": "bot",
-          "text": "Do you need a cradle for the baby?"
+          "text": "Do you need a crib for the baby?"
         },
         {
           "from": "user",
@@ -692,7 +692,7 @@
       {
         "title": "the task",
         "body": [
-          "The brand wanted a store in its own aesthetic: no usual coloured buttons and banners, the collection photos front and centre."
+          "The brand wanted a store in its own aesthetic: no usual colored buttons and banners, the collection photos front and center."
         ]
       },
       {
@@ -935,7 +935,7 @@
       {
         "title": "how it works",
         "body": [
-          "New and changed files on Yandex Disk are found by MD5 and picked up automatically. Text is extracted from docx, pdf and txt, while videos and voice messages are converted and transcribed. The text is split into chunks with context, an embedding is calculated for each, and everything goes into the vector database the assistant answers from. A deleted file disappears from the base too."
+          "New and changed files on Yandex Disk are found by MD5 and picked up automatically. Text is extracted from docx, pdf and txt, while videos and voice messages are converted and transcribed. The text is split into chunks with context, an embedding is calculated for each, and everything goes into the vector database the assistant answers from. A deleted file disappears from the database too."
         ]
       }
     ],
@@ -1021,7 +1021,7 @@
         ]
       },
       {
-        "title": "how it’s organised",
+        "title": "how it’s organized",
         "body": [
           "The dispatcher takes a task in plain words, decides whose desk it is and issues an assignment with a done criterion. Fifteen desks are grouped into five departments: studio, game, content, personal and the office itself. Each has its own zone and rules, and each hands in its work as a one-line result: done, question or failed.",
           "Large assignments run as programs: the dispatcher runs them for weeks and hands the next step to the desk that has freed up."
@@ -1129,7 +1129,7 @@
         "Ctrl+Alt+R",
         "two tracks",
         "transcript",
-        "tasks in the base"
+        "tasks saved"
       ]
     },
     "scheme": {
@@ -1162,7 +1162,7 @@
           },
           {
             "label": "kept apart",
-            "note": "the result stays outside the shared base"
+            "note": "the result stays outside the shared knowledge base"
           }
         ]
       }
@@ -1181,7 +1181,7 @@
         ]
       },
       {
-        "title": "how it’s organised",
+        "title": "how it’s organized",
         "body": [
           "The control bot runs in the cloud and doesn’t depend on a computer: it sends a draft with buttons, publishes the approved one in its slot, reminds an hour and 15 minutes before it goes out, and sends a summary in the evening.",
           "Drafts are built in several passes: the author writes, code catches clichés and bureaucratese, the editor corrects by a checklist. Gifs for posts are built from templates in the channel’s style, so the feed looks consistent."
@@ -1190,7 +1190,7 @@
       {
         "title": "learning",
         "body": [
-          "Every edit is saved as a “was → became” pair, and the next drafts take it into account. A rubric in which ten posts in a row went out without edits can switch to automatic mode."
+          "Every edit is saved as a “before → after” pair, and the next drafts take it into account. A rubric in which ten posts in a row went out without edits can switch to automatic mode."
         ]
       }
     ],
@@ -1256,7 +1256,7 @@
   "haiku": {
     "title": "Haiku",
     "tagline": "voice assistant for the home",
-    "lead": "My own voice assistant instead of Alice. It lives on my home computer, answers by voice within a couple of seconds, remembers conversations and recognises which of us is speaking.",
+    "lead": "My own voice assistant instead of Alice. It lives on my home computer, answers by voice within a couple of seconds, remembers conversations and recognizes which of us is speaking.",
     "client": "personal project",
     "sections": [
       {
@@ -1268,7 +1268,7 @@
       {
         "title": "how it works",
         "body": [
-          "The assistant waits for its name, recognises speech on the graphics card, answers and speaks the answer aloud. It recognises a voice from a sample, so it knows who asked and answers with that person in mind.",
+          "The assistant waits for its name, recognizes speech on the graphics card, answers and speaks the answer aloud. It recognizes a voice from a sample, so it knows who asked and answers with that person in mind.",
           "Conversations are saved to memory. You can ask what was discussed, ask it to pass something on or set a meeting, and the meeting appears in the calendar on the phone."
         ]
       },
@@ -1419,7 +1419,7 @@
   "rag-mentor": {
     "title": "RAG Mentor",
     "tagline": "a bot for new employees",
-    "lead": "A mentor for newcomers at a retail chain: answers from the company knowledge base, guides through the first-week programme, trains on work situations. The training specialist sees where the knowledge base had no answer.",
+    "lead": "A mentor for newcomers at a retail chain: answers from the company knowledge base, guides through the first-week program, trains on work situations. The training specialist sees where the knowledge base had no answer.",
     "client": "study project",
     "sections": [
       {
@@ -1432,7 +1432,7 @@
         "title": "how it works",
         "body": [
           "Hybrid search: by meaning and by words, aware of the employee’s role, so a storekeeper and a cashier get their own answers. Answers link to documents, off-topic questions are politely declined.",
-          "Besides questions there is a first-week programme, short courses with tests and a simulator: the bot plays out a work situation and rates the newcomer’s answer. An IT request can be left right in the chat."
+          "Besides questions there is a first-week program, short courses with tests and a simulator: the bot plays out a work situation and rates the newcomer’s answer. An IT request can be left right in the chat."
         ]
       },
       {
@@ -1464,7 +1464,7 @@
     },
     "scheme": {
       "kind": "pipeline",
-      "title": "a newcomer’s question → an answer from the company base",
+      "title": "a newcomer’s question → an answer from the company knowledge base",
       "steps": [
         {
           "label": "question",
@@ -1480,14 +1480,14 @@
         }
       ],
       "loop": {
-        "title": "no answer in the base",
+        "title": "no answer found",
         "steps": [
           {
             "label": "training specialist",
             "note": "sees the question in the panel"
           },
           {
-            "label": "answer in the base",
+            "label": "answer saved",
             "note": "becomes part of the knowledge base"
           },
           {
@@ -1513,14 +1513,14 @@
       {
         "title": "the solution",
         "body": [
-          "The main screen calculates “Can spend”: the balance minus the tax reserve, mandatory payments and the cushion contribution. Under the number there is a “how it’s calculated” breakdown, so the number can be trusted.",
+          "The main screen calculates “Safe to spend”: the balance minus the tax reserve, mandatory payments and the cushion contribution. Under the number there is a “how it’s calculated” breakdown, so the number can be trusted.",
           "The rest of the product is built around it: invoices to clients with reminders and a payment page for the client, tax and the 2.4M ₽ yearly limit, an assistant that explains the calculation and drafts a reminder for a client who owes money."
         ]
       },
       {
         "title": "design system",
         "body": [
-          "A separate library: primitives and semantic colours with light and dark modes, spacing, radii, grids, 30 text styles and more than a hundred components and sets with states. Every value in the layouts is bound to a token, and every component has a description. The assistant has its own patterns and its own colour, so its suggestions are not mixed up with data."
+          "A separate library: primitives and semantic colors with light and dark modes, spacing, radii, grids, 30 text styles and more than a hundred components and sets with states. Every value in the layouts is bound to a token, and every component has a description. The assistant has its own patterns and its own color, so its suggestions are not mixed up with data."
         ]
       },
       {
@@ -1543,7 +1543,7 @@
       "Today: low on money and below zero.",
       "Today: offline and the bank not responding.",
       "Design system: type for mobile and desktop.",
-      "Design system: colours in light and dark modes.",
+      "Design system: colors in light and dark modes.",
       "Design system: data and assistant components."
     ],
     "note": "Concept: data in the layouts is fictional."
@@ -1754,7 +1754,7 @@
       "Chapter 5: wave 10",
       "Chapter 6: Gorynych's fire",
       "Chapter 1: heroes merge",
-      "Heroes, sheet 1: common and rare, suit and rarity are labelled.",
+      "Heroes, sheet 1: common and rare, suit and rarity are labeled.",
       "Heroes, sheet 2: rare and legendary.",
       "Heroes, sheet 3: legendary and mythical.",
       "Hero ranks: the first and the fourth side by side.",
@@ -1793,20 +1793,20 @@
       {
         "title": "idea",
         "body": [
-          "The company has one strong idea: you pay for the accepted result of a stage. So the centre of the site is not a banner but a stage ribbon, with term, result and payment condition in one table. Tools replace decoration: “Sound familiar?” with a situation picker, choosing ERP or KA with three questions, a sample diagnostic report, a five-question quiz."
+          "The company has one strong idea: you pay for the accepted result of a stage. So the center of the site is not a banner but a stage ribbon, with term, result and payment condition in one table. Tools replace decoration: “Sound familiar?” with a situation picker, choosing ERP or KA with three questions, a sample diagnostic report, a five-question quiz."
         ]
       },
       {
         "title": "3D",
         "body": [
           "You cannot photograph 1C services, and people with laptops explain nothing. So each page gets a model that means something: the company mark on the home page, an old and a new computer for moving off UPP, a monitor with a scanner for the diagnostic, a factory and a truck for ERP, a database with integrations for custom work, a monitor with a headset for support, “4 0 4” with the mark.",
-          "Models, light and animation are built in Blender in the company colours: white, dark blue and an orange accent. Each scene is a loop of up to 10 seconds at 3840 by 1920, with the model on the right and room for the headline on the left."
+          "Models, light and animation are built in Blender in the company colors: white, dark blue and an orange accent. Each scene is a loop of up to 10 seconds at 3840 by 1920, with the model on the right and room for the headline on the left."
         ]
       },
       {
         "title": "system",
         "body": [
-          "A design system on variables: colour and type tokens, components, a separate page of tools. The palette comes from the company: blue, dark blue for dark sections, orange as the second accent. Onest for text, IBM Plex Mono for numbers and dates. A grid with no fractions: margins 64, content 1312, rhythm between blocks 96. Mobile screens use their own component variants, not desktop overrides."
+          "A design system on variables: color and type tokens, components, a separate page of tools. The palette comes from the company: blue, dark blue for dark sections, orange as the second accent. Onest for text, IBM Plex Mono for numbers and dates. A grid with no fractions: margins 64, content 1312, rhythm between blocks 96. Mobile screens use their own component variants, not desktop overrides."
         ]
       },
       {
@@ -1831,7 +1831,7 @@
       "Database audit: a sample report with illustrative data.",
       "Five-question quiz, step two.",
       "Phone: mobile screens of the home page.",
-      "Colour: semantic tokens.",
+      "Color: semantic tokens.",
       "Buttons and their states.",
       "Scenario card."
     ]
@@ -1839,25 +1839,25 @@
   "svarka-3d": {
     "title": "Welding: 3D and motion",
     "tagline": "renders, loops and a film",
-    "lead": "3D graphics for two welding equipment stores: an isometric service centre, a mask with an arc, a film built from the site design and a machine for a first screen.",
+    "lead": "3D graphics for two welding equipment stores: an isometric service center, a mask with an arc, a film built from the site design and a machine for a first screen.",
     "client": "freelance · welding equipment",
     "sections": [
       {
         "title": "the film",
         "body": [
-          "For Svarnoy 52 I built a 51-second film from the redesign layout: cutting the old home page, a macro of the seam, site sections on a 3D screen, phones and the About mask. Rendered in Blender, titles and screens in Remotion. Here are three silent fragments."
+          "For Svarnoy 52 I built a 51-second film from the redesign layout: a torch cutting the old home page, a macro of the weld seam, site sections on a 3D screen, phones and the welding mask. Rendered in Blender, titles and screens in Remotion. Here are three silent fragments."
         ]
       },
       {
-        "title": "service centre",
+        "title": "service center",
         "body": [
-          "An illustration for the Svarnoy 52 service centre page: a cutaway workshop, a bench with an open machine, a multimeter, a pegboard with tools, a gas cylinder by the window. Rendered in Cycles at 4480×3840 with a transparent background and no people. Light, materials and palette match the About mask."
+          "An illustration for the Svarnoy 52 service center page: a cutaway workshop, a bench with an open machine, a multimeter, a pegboard with tools, a gas cylinder by the window. Rendered in Cycles at 4480×3840 with a transparent background and no people. Light, materials and palette match the welding mask."
         ]
       },
       {
         "title": "before and after",
         "body": [
-          "The service centre started as a flat isometric drawing and became a 3D scene. The About mask reached its final form through revisions: the hose, the embossed Svarnoy 52 lettering, the materials."
+          "The service center started as a flat isometric drawing and became a 3D scene. The welding mask reached its final form through revisions: the hose, the embossed Svarnoy 52 lettering, the materials."
         ]
       },
       {
@@ -1868,17 +1868,17 @@
       }
     ],
     "captions": [
-      "Svarnoy 52, the film: cutting the old home page and a macro of the seam.",
+      "Svarnoy 52, the film: a torch cutting the old home page and a macro of the weld seam.",
       "Svarnoy 52, the film: the page halves fall and the new home page is on screen.",
       "Svarnoy 52, the film: the About section with the mask.",
-      "Svarnoy 52: an illustration for the service centre page, a 3D render.",
+      "Svarnoy 52: an illustration for the service center page, a 3D render.",
       "Svarnoy 52, render detail: the machine on the bench and a multimeter.",
       "Svarnoy 52, render detail: a pegboard with tools.",
       "Svarnoy 52, render detail: a machine waiting in the queue.",
-      "Svarnoy 52, service centre: a flat isometric drawing.",
-      "Svarnoy 52, service centre: the 3D scene.",
-      "Svarnoy 52, About mask: the first version.",
-      "Svarnoy 52, About mask: the final version.",
+      "Svarnoy 52, service center: a flat isometric drawing.",
+      "Svarnoy 52, service center: the 3D scene.",
+      "Svarnoy 52, welding mask: the first version.",
+      "Svarnoy 52, welding mask: the final version.",
       "Svarprom NN: ATIG 210PAC loop."
     ]
   },
@@ -1898,7 +1898,7 @@
         "title": "idea",
         "body": [
           "The product works like a dispatch floor. Work moves from desk to desk, every task has a route, every handoff is logged, and a person signs before anything ships. The home page is one shift: scroll runs from 00:00 to 08:00, and the header clock, the progress bar and the now tag read the same time.",
-          "The first screen shows the floor as five levels: brief, queue, desks, review, sign-off. Colour says who holds the work: orange is a desk working, green is a person, dashed is not started or sent back."
+          "The first screen shows the floor as five levels: brief, queue, desks, review, sign-off. Color says who holds the work: orange is a desk working, green is a person, dashed is not started or sent back."
         ]
       },
       {
@@ -1911,13 +1911,13 @@
       {
         "title": "system",
         "body": [
-          "Everything stands on variables: 19 semantic colours, the 1440 and 375 grids, spacing and type scales, motion durations and easings. There are no raw colours in the file, so a theme changes with one mode. One typeface, the monospaced Geist Mono, in sizes that are multiples of 5 px. 18 component families: from button and field to task card, timetable lane, window with widgets, desk passport and stamp."
+          "Everything stands on variables: 19 semantic colors, the 1440 and 375 grids, spacing and type scales, motion durations and easings. There are no raw colors in the file, so a theme changes with one mode. One typeface, the monospaced Geist Mono, in sizes that are multiples of 5 px. 18 component families: from button and field to task card, timetable lane, window with widgets, desk passport and stamp."
         ]
       },
       {
         "title": "themes and languages",
         "body": [
-          "Five themes: the main Ampere, Phosphor, Ultraviolet, Glacier and the paper one, Paper. The switch is a rail at the right edge and it re-colours every screen at once. Sign-off and the manual stay on paper in any theme. Contrast is calculated for each theme.",
+          "Five themes: the main Ampere, Phosphor, Ultraviolet, Glacier and the paper one, Paper. The switch is a rail at the right edge and it re-colors every screen at once. Sign-off and the manual stay on paper in any theme. Contrast is calculated for each theme.",
           "The home page is translated into Russian: 254 strings live in variables with EN and RU modes, the switch sits in the header. Russian headlines are fitted to the same grid, and no line breaks the layout."
         ]
       },

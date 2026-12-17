@@ -9,6 +9,8 @@ type Props = {
   /** primary — светлая заливка, ghost — контур, text — подчёркнутая ссылка */
   variant?: 'primary' | 'ghost' | 'text'
   external?: boolean
+  /** Имя файла: ссылка скачивает, а не открывает. href — уже с basePath, через asset() */
+  download?: string
   arrow?: boolean
   className?: string
 }
@@ -19,6 +21,7 @@ export function Button({
   children,
   variant = 'primary',
   external,
+  download,
   arrow = true,
   className,
 }: Props) {
@@ -33,6 +36,13 @@ export function Button({
       )}
     </>
   )
+  if (download) {
+    return (
+      <a href={href} className={cls} data-variant={variant} download={download}>
+        {inner}
+      </a>
+    )
+  }
   if (external || href.startsWith('mailto:')) {
     return (
       <a
