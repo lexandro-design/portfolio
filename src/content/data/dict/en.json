@@ -160,7 +160,7 @@
         "Telegram bots and AI assistants",
         "CRM and payment integrations",
         "RAG search across documents",
-        "152-FZ compliant: data and models in Russia"
+        "Russian data law (152-FZ): data and models stay in Russia"
       ],
       "price": "from $240",
       "tags": [
@@ -201,8 +201,8 @@
     "illustration": "illustration"
   },
   "system": {
-    "intro": "This site is built the way I build products: colour, type, spacing and motion are tokens, and components refer to nothing else. Switch the theme on the right: token values change, and not a single component is touched.",
-    "colors": "colour",
+    "intro": "This site is built the way I build products: color, type, spacing and motion are tokens, and components refer to nothing else. Switch the theme on the right: token values change, and not a single component is touched.",
+    "colors": "color",
     "type": "type",
     "spacing": "spacing",
     "motion": "motion",
@@ -295,7 +295,7 @@
         },
         {
           "title": "Styles",
-          "text": "CSS modules and tokens: colour, type, spacing and motion live in one place."
+          "text": "CSS modules and tokens: color, type, spacing and motion live in one place."
         },
         {
           "title": "Content",
@@ -386,13 +386,13 @@
       },
       {
         "when": "since 2023",
-        "title": "SPbUTUiE",
+        "title": "Saint-Petersburg University of Management Technologies and Economics",
         "text": "Business informatics, fourth year."
       }
     ],
     "sources": {
       "title": "cases on this site",
-      "note": "This is what I picked to show, not every order. Click a part of the bar to open its cases."
+      "note": "This is what I picked to show, not every job. Click a part of the bar to open its cases."
     },
     "facts": [
       {
@@ -416,7 +416,7 @@
     },
     {
       "title": "Decisions in writing",
-      "text": "Data schemas, states, agreements: everything is written down. Verbal does not count."
+      "text": "Data schemas, states, agreements: everything is written down. Spoken agreements don’t count."
     },
     {
       "title": "A working product is the metric",
@@ -578,7 +578,7 @@
   },
   "build": {
     "lead": "I build the whole product or just the part that's missing. Tick what you need and the request writes itself.",
-    "more": "more on the stages",
+    "more": "more about each stage",
     "discuss": "discuss this set",
     "write": "message me now"
   }

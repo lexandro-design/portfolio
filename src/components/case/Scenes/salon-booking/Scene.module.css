@@ -352,7 +352,9 @@
     letter-spacing: 0.02em;
   }
 
-  .slot[data-bell] .state {
+  /* напоминание занимает всю ячейку: время уже стоит слева в строке */
+  .slot[data-bell] .state,
+  .slot[data-bell] .time {
     visibility: hidden;
   }
 

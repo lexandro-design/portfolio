@@ -169,7 +169,7 @@
     "angles": {
       "title": "three angles",
       "items": [
-        "Grey on grey is readable only in the studio",
+        "Gray on gray is readable only in the studio",
         "Icons are drawn by eye, but tapped with a finger",
         "Layouts are checked on the best text, not the worst"
       ],
@@ -849,12 +849,12 @@
         "right": [
           {
             "k": "out",
-            "text": "УТ-0001501"
+            "text": "UT-0001501"
           },
           {
             "k": "in",
             "d": 1,
-            "text": "✅ Found\n📦 Hot dog bun\n🏷 SKU УТ-0001501\n🔗 Details: link"
+            "text": "✅ Found\n📦 Hot dog bun\n🏷 SKU UT-0001501\n🔗 Details: link"
           }
         ]
       },
@@ -996,7 +996,7 @@
       "A suitable order arrives as a card for the whole team.",
       "The draft is written on a button, prices only from the price list.",
       "A person writes to the client and marks it with a button, all see the status.",
-      "Replied, won: each step is a button, everything stays in the base."
+      "Replied, won: each step is a button, everything stays in the database."
     ],
     "rules": [
       "prices only from the price list",
@@ -1221,10 +1221,10 @@
         "cap": "Each chunk gets a vector and lands in the database, the counter grows."
       },
       {
-        "cap": "A new file goes down the track on its own, old ones are checked by md5 and skipped."
+        "cap": "A new file goes through the pipeline on its own, old ones are checked by md5 and skipped."
       },
       {
-        "cap": "The file changed: old chunks go, and it runs the track again."
+        "cap": "The file changed: old chunks go, and it goes through the whole pipeline again."
       }
     ]
   },
@@ -1359,7 +1359,7 @@
     ],
     "start": {
       "text": [
-        "Hi!  I'm MIMIMI {d} a neural network that makes those Pinterest photos.",
+        "Hi!  I'm MIMIMI, a neural network that makes those Pinterest photos.",
         "I move you into perfect studio shots and Insta trends.",
         "",
         "No prompts, everything in one click! Or upload any photo you want to recreate.",
@@ -1428,7 +1428,7 @@
       "text": [
         "Your shot is ready!",
         "",
-        "That was a free trial generation. To continue {d} unlock the full version! 💕"
+        "That was a free trial generation. To continue, unlock the full version! 💕"
       ],
       "keys": [
         "See pricing",
@@ -1950,7 +1950,7 @@
       }
     ],
     "fresh": {
-      "title": "Methodologist's answer: discounted item",
+      "title": "Training specialist's answer: discounted item",
       "bars": 2
     },
     "drawer": {
@@ -1967,11 +1967,11 @@
       "weak": "doesn't answer",
       "meter": "best match",
       "threshold": "\"no answer\" threshold",
-      "gap": "Gap in the base",
-      "gapText": "The question went to the methodologist: they will write up the procedure, and the bot will tell the employee.",
-      "reply": "Methodologist's answer",
+      "gap": "Knowledge gap",
+      "gapText": "The question went to the training specialist: they will write up the procedure, and the bot will tell the employee.",
+      "reply": "Training specialist's answer",
       "replyFlow": [
-        "to the base",
+        "to knowledge base",
         "the bot writes to the asker"
       ],
       "cited": "in the answer",
@@ -2022,7 +2022,7 @@
       "fragments",
       "answer",
       "no answer",
-      "methodologist"
+      "training specialist"
     ],
     "steps": [
       {
@@ -2038,16 +2038,16 @@
         "log": "fragments numbered [1], [2], [3]"
       },
       {
-        "cap": "The answer comes only from the base: every claim cites a fragment.",
+        "cap": "The answer comes only from the knowledge base: every claim cites a fragment.",
         "log": "answer with citations"
       },
       {
-        "cap": "No match: the bot says so honestly, the question goes to a methodologist.",
+        "cap": "No match: the bot says so honestly, the question goes to a training specialist.",
         "log": "below the threshold, gap logged"
       },
       {
-        "cap": "The methodologist replies, it joins the shelf, the bot writes the asker.",
-        "log": "answer in the base, notice sent"
+        "cap": "The training specialist replies, it joins the shelf, the bot writes the asker.",
+        "log": "answer saved, notice sent"
       }
     ],
     "messages": {
@@ -2069,8 +2069,8 @@
         "Shall we lock it in? One question on the answer"
       ],
       "q2": "And if the item is discounted?",
-      "miss": "The base doesn't have this. Ask a mentor or the department head. The question has been passed to the methodologist.",
-      "notify": "Your question \"And if the item is discounted?\" now has an answer: the methodologist added it to the base. Now I know it and will answer anyone who asks."
+      "miss": "The knowledge base doesn't have this. Ask a mentor or the department head. The question has been passed to the training specialist.",
+      "notify": "Your question \"And if the item is discounted?\" now has an answer: the training specialist added it to the knowledge base. Now I know it and will answer anyone who asks."
     }
   },
   "resort-bot": {
@@ -2216,7 +2216,7 @@
         "log": "first message in the Open Channel"
       },
       {
-        "cap": "The phrase becomes fields, the bot asks about a cot",
+        "cap": "The phrase becomes fields, the bot asks about a crib",
         "log": "dates and guests parsed into fields"
       },
       {
@@ -2250,7 +2250,7 @@
       },
       {
         "side": "in",
-        "text": "Do you need a cot for the child?",
+        "text": "Do you need a crib for the child?",
         "at": 1
       },
       {
@@ -2425,7 +2425,7 @@
         "log": "deleting a message deletes the rows"
       },
       {
-        "cap": "Month end summary: entries and weight per person.",
+        "cap": "Month-end summary: entries and weight per person.",
         "log": "the summary is run manually"
       }
     ],
@@ -2856,7 +2856,7 @@
     },
     "hud": {
       "title": "Widgets",
-      "text": "Four widgets from the component set. Each one draws when it enters the view: the load curve from left to right, the time ring clockwise from the zero mark, the cells column by column, the route station by station. Colours follow the theme picked above.",
+      "text": "Four widgets from the component set. Each one draws when it enters the view: the load curve from left to right, the time ring clockwise from the zero mark, the cells column by column, the route station by station. Colors follow the theme picked above.",
       "note": "Widget labels are in English in the design. The Russian ones follow the glossary of the Russian version"
     },
     "flow": {
