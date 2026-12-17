@@ -84,7 +84,7 @@
     "works": {
       "label": "実績",
       "title": "主な実績",
-      "aside": "TITAN-2、EnterSales、フリーランス、自社プロダクト"
+      "aside": "エンジニアリング・ホールディングス、EnterSales、フリーランス、自社プロダクト"
     },
     "system": {
       "label": "システム",
@@ -186,7 +186,7 @@
     "where": {
       "label": "所属",
       "any": "すべて",
-      "titan": "TITAN-2",
+      "titan": "ホールディングス",
       "entersales": "EnterSales",
       "freelance": "フリーランス",
       "own": "自社プロダクト"
@@ -369,7 +369,7 @@
     "timeline": [
       {
         "when": "2025 年〜",
-        "title": "TITAN-2 ホールディングス",
+        "title": "エンジニアリング・ホールディングス",
         "text": "社内プロダクトのデザイン：管理画面、社員向けサービス、BI ダッシュボード、コーポレートサイト。"
       },
       {

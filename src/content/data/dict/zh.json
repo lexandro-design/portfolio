@@ -84,7 +84,7 @@
     "works": {
       "label": "案例",
       "title": "精选作品",
-      "aside": "TITAN-2、EnterSales、自由职业与自有产品"
+      "aside": "工程控股集团、EnterSales、自由职业与自有产品"
     },
     "system": {
       "label": "系统",
@@ -186,7 +186,7 @@
     "where": {
       "label": "来源",
       "any": "全部",
-      "titan": "TITAN-2",
+      "titan": "工程控股",
       "entersales": "EnterSales",
       "freelance": "自由职业",
       "own": "自有产品"
@@ -369,7 +369,7 @@
     "timeline": [
       {
         "when": "2025 年起",
-        "title": "TITAN-2 控股集团",
+        "title": "工程控股集团",
         "text": "内部产品设计：管理后台、员工服务、BI 仪表盘、企业官网。"
       },
       {
