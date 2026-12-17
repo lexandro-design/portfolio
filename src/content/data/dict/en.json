@@ -85,7 +85,7 @@
     "works": {
       "label": "work",
       "title": "selected work",
-      "aside": "TITAN-2, EnterSales, freelance and my own products"
+      "aside": "engineering holding, EnterSales, freelance and my own products"
     },
     "system": {
       "label": "system",
@@ -185,7 +185,7 @@
     "where": {
       "label": "where",
       "any": "anywhere",
-      "titan": "TITAN-2",
+      "titan": "engineering holding",
       "entersales": "EnterSales",
       "freelance": "freelance",
       "own": "own products"
@@ -368,7 +368,7 @@
     "timeline": [
       {
         "when": "since 2025",
-        "title": "TITAN-2 holding",
+        "title": "Engineering holding",
         "text": "Design of internal products: admin panels, employee services, BI dashboards, corporate websites."
       },
       {

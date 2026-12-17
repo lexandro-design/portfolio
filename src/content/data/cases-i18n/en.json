@@ -88,7 +88,7 @@
     "title": "Meeting Rooms",
     "tagline": "booking service",
     "lead": "Internal service for booking meeting rooms across the holding. Two roles, 50+ screens with every state, delivered to spec.",
-    "client": "TITAN-2 · internal service",
+    "client": "Engineering holding · internal service",
     "sections": [
       {
         "title": "two roles",
@@ -179,7 +179,7 @@
   "otrx": {
     "tagline": "cost estimate control",
     "lead": "Admin panel for a module that automatically validates cost estimate files for nuclear power plant construction: a registry, check cards in every status, rules and roles.",
-    "client": "TITAN-2 · internal product",
+    "client": "Engineering holding · internal product",
     "sections": [
       {
         "title": "the task",
@@ -275,7 +275,7 @@
   "meg-site": {
     "title": "MEG",
     "tagline": "corporate website",
-    "lead": "Corporate website for an engineering company in the TITAN-2 holding: ten pages, each at three widths: 1440, 834 and 393.",
+    "lead": "Corporate website for a company in an engineering holding: ten pages, each at three widths: 1440, 834 and 393.",
     "client": "Max Engineering Group",
     "sections": [
       {
@@ -340,7 +340,7 @@
   "ai-translator": {
     "tagline": "translation for legal teams",
     "lead": "An AI translator for a legal translation team: documents for international nuclear projects, refining a translation in plain words in a chat. Light and dark themes.",
-    "client": "TITAN-2 · legal translation",
+    "client": "Engineering holding · legal translation",
     "sections": [
       {
         "title": "the task",
@@ -458,7 +458,7 @@
   "pix-bi": {
     "tagline": "reporting dashboards",
     "lead": "A PIX BI dashboard for the nuclear industry: a “Contract security” report with five urgency levels.",
-    "client": "TITAN-2 · reporting",
+    "client": "Engineering holding · reporting",
     "sections": [
       {
         "title": "contract security",
@@ -559,7 +559,7 @@
     "title": "Vacation Planner",
     "tagline": "HR service",
     "lead": "A corporate vacation planning service: a vacation table, settings and three roles. Screens checked on widths up to 3440.",
-    "client": "TITAN-2 · HR",
+    "client": "Engineering holding · HR",
     "sections": [
       {
         "title": "what was done",
@@ -712,10 +712,10 @@
     ]
   },
   "prof-study": {
-    "title": "TITAN-2 career days",
+    "title": "Engineering holding career days",
     "tagline": "event landing page",
     "lead": "A landing page for the holding’s career guidance event for school and university students: how to take part, sponsored education, universities, professions and FAQ.",
-    "client": "TITAN-2 · HR",
+    "client": "Engineering holding · HR",
     "sections": [
       {
         "title": "what was done",
