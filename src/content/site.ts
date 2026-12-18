@@ -51,21 +51,14 @@ export const SECTION_COUNT = SECTIONS.length
 export const sectionIndex = (id: (typeof SECTIONS)[number]) => SECTIONS.indexOf(id) + 1
 
 /**
- * Фото на первом экране в шести форматах — нарезаны из одного снимка,
- * кроп 4:5 с Лахтой за плечом. mask — монохромный формат: файл хранит
- * только рисунок, цвет даёт тема сайта (см. HeroPhoto). id — подпись
- * формата под фото, на всех языках одинаковая
+ * Фото на первом экране: одно обычное фото без эффектов, кроп 4:5.
+ * Форматы (гравюра, точки, символы, полутон, пиксели) нарезает
+ * tools/me/photo-formats.py; HeroPhoto сам начнёт их листать, если добавить
+ * в список. mask — монохромный формат: файл хранит только рисунок, цвет
+ * даёт тема сайта. id — подпись формата под фото, на всех языках одинаковая
  */
 export const PHOTO = {
   w: 720,
   h: 900,
-  /* Снимки идут по очереди, каждый проходит все форматы. Новый снимок нарезает tools/me/photo-formats.py */
-  formats: data.heroPhotos.flatMap((dir) => [
-    { id: 'photo', src: `${dir}/photo.jpg`, mask: false },
-    { id: 'engraving', src: `${dir}/lines.png`, mask: true },
-    { id: 'dither', src: `${dir}/dots.png`, mask: true },
-    { id: 'ascii', src: `${dir}/ascii.png`, mask: true },
-    { id: 'halftone', src: `${dir}/halftone.png`, mask: true },
-    { id: 'pixels', src: `${dir}/pixels.jpg`, mask: false },
-  ]),
+  formats: data.heroPhotos.map((dir) => ({ id: 'photo', src: `${dir}/photo.jpg`, mask: false })),
 }

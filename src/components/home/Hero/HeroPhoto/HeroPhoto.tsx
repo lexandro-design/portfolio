@@ -34,7 +34,7 @@ export function HeroPhoto({ alt, caption }: Props) {
   const still = useReduced()
 
   useEffect(() => {
-    if (still) return
+    if (still || PHOTO.formats.length < 2) return
 
     if (next !== null) {
       const done = window.setTimeout(() => {
@@ -99,9 +99,11 @@ export function HeroPhoto({ alt, caption }: Props) {
 
       <figcaption className={styles.caption}>
         <span>{caption}</span>
-        <span className={styles.format}>
-          {String(shownIndex + 1).padStart(2, '0')} / {PHOTO.formats[shownIndex].id}
-        </span>
+        {PHOTO.formats.length > 1 && (
+          <span className={styles.format}>
+            {String(shownIndex + 1).padStart(2, '0')} / {PHOTO.formats[shownIndex].id}
+          </span>
+        )}
       </figcaption>
     </figure>
   )
