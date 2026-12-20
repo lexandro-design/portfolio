@@ -20,6 +20,7 @@ import resortBot from './data/scenes/resort-bot.json'
 import salonBooking from './data/scenes/salon-booking.json'
 import teamReports from './data/scenes/team-reports.json'
 import tgAssistant from './data/scenes/tg-assistant.json'
+import tsekh from './data/scenes/tsekh.json'
 import uniBot from './data/scenes/uni-bot.json'
 
 /**
@@ -48,6 +49,7 @@ const RU: Record<string, Data> = {
   'salon-booking': salonBooking,
   'team-reports': teamReports,
   'tg-assistant': tgAssistant,
+  tsekh,
   'uni-bot': uniBot,
 }
 

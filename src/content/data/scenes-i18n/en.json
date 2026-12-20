@@ -2868,5 +2868,134 @@
       "to": "Open screen",
       "scroll": "Scroll to chapter"
     }
+  },
+  "tsekh": {
+    "feed": {
+      "title": "feed",
+      "tick": "polled every 30–60 s",
+      "gate1": "rules",
+      "gate2": "model · take it?",
+      "pass": "next"
+    },
+    "posts": [
+      {
+        "tag": "calculations",
+        "text": "Spreadsheet calculation with notes, 6 pages",
+        "cut": null,
+        "take": true,
+        "note": "yes · bid"
+      },
+      {
+        "tag": "presentation",
+        "text": "A 15-slide presentation, needed today",
+        "cut": "deadline",
+        "take": null,
+        "note": ""
+      },
+      {
+        "tag": "diagram",
+        "text": "Process diagram with a description, brief attached",
+        "cut": null,
+        "take": true,
+        "note": "read the PDF · bid"
+      },
+      {
+        "tag": "text",
+        "text": "A report with calculations in special software",
+        "cut": "needs software",
+        "take": null,
+        "note": ""
+      },
+      {
+        "tag": "tables",
+        "text": "Put data into tables, 30 bids already",
+        "cut": "too many bids",
+        "take": null,
+        "note": ""
+      },
+      {
+        "tag": "text",
+        "text": "Need a text, details in DM",
+        "cut": null,
+        "take": false,
+        "note": "no · too little info"
+      }
+    ],
+    "totals": {
+      "note": "over the pilot, 21.10–11.11.2026",
+      "items": [
+        {
+          "l": "in the feed",
+          "v": "11,731"
+        },
+        {
+          "l": "filtered out",
+          "v": "83%"
+        },
+        {
+          "l": "bids",
+          "v": "1,348"
+        },
+        {
+          "l": "picked",
+          "v": "65"
+        }
+      ]
+    },
+    "line": {
+      "title": "one order",
+      "stations": [
+        {
+          "k": "bid",
+          "t": "In 3 minutes",
+          "n": "median 2.9 min from publication"
+        },
+        {
+          "k": "picked",
+          "t": "Order folder",
+          "n": "brief, attachments, status"
+        },
+        {
+          "k": "office",
+          "t": "Maker and checker",
+          "n": "checklist, fixes in rounds"
+        },
+        {
+          "k": "person",
+          "t": "Deliver the order?",
+          "n": "message and file go on a button"
+        },
+        {
+          "k": "delivered",
+          "t": "Delivered",
+          "n": "median 20 h from the pick"
+        }
+      ]
+    },
+    "office": {
+      "maker": "maker",
+      "checker": "checker",
+      "round": "round",
+      "back": "remarks",
+      "ok": "accepted"
+    },
+    "human": {
+      "yes": "✅ Yes",
+      "fix": "✍️ Edit"
+    },
+    "steps": [
+      "The agent polls the feed every 30–60 seconds and sees every new order.",
+      "Rules without the model cut what can’t be done or done in time: 83% of the feed never reaches the model.",
+      "The model decides whether to take it and reads attachments when needed. The bid goes out in 2.9 minutes (median).",
+      "The order is won: the agent builds a folder with the brief and attachments and hands it to the agent office.",
+      "The maker does the work, the checker reviews it against a checklist and sends it back for fixes.",
+      "Only what a person approved goes out: the message and file are delivered on their button."
+    ],
+    "rules": [
+      "to the client only after “Yes”",
+      "money and disputes go to a person",
+      "pause and stop with one button",
+      "$0.04 of model per bid"
+    ]
   }
 }

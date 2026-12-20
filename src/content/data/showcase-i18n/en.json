@@ -3324,5 +3324,91 @@
         ]
       }
     ]
+  },
+  "tsekh": {
+    "brief": {
+      "task": "The feed of document orders runs into thousands, and clients mostly pick those who bid within the first half hour. By hand you can neither sort it nor deliver on time.",
+      "did": [
+        "The agent reads the feed, rules filter out 83%, and only the rest goes to the model",
+        "Bids and checks whom the client picked",
+        "Runs a won order through an office of AI agents: maker, checker, fixes",
+        "Only what a person approved goes to the client and to delivery"
+      ],
+      "result": "In a three-week pilot: 1,348 bids, 65 orders won and 84 jobs delivered for $48 of model costs.",
+      "role": "Own project: architecture, code, rules and prompts. Sign-in, money, messages and delivery stay with a person.",
+      "process": [
+        "Two-layer filtering: rules without the model cut 83% of the feed, so the model costs about $0.04 per bid.",
+        "An analysis of 9,939 other bids showed that speed wins: 19 of 20 wins came from bids within the first 30 minutes.",
+        "Reply drafts collect “draft → what the person sent” pairs, 24 such pairs gathered to tune the prompt."
+      ],
+      "nums": [
+        {
+          "v": "1,348",
+          "l": "bids in the pilot"
+        },
+        {
+          "v": "65",
+          "l": "times we were picked"
+        },
+        {
+          "v": "84",
+          "l": "jobs delivered"
+        },
+        {
+          "v": "20 h",
+          "l": "median from pick to delivery"
+        }
+      ]
+    },
+    "blocks": [
+      {
+        "kind": "queue",
+        "section": 0,
+        "title": "The path of an order",
+        "stages": [
+          "feed",
+          "rules",
+          "model",
+          "bid",
+          "pick"
+        ],
+        "items": [
+          "spreadsheet calculation",
+          "presentation",
+          "process diagram",
+          "data into tables"
+        ]
+      },
+      {
+        "kind": "notify",
+        "section": 3,
+        "title": "Decisions on the phone",
+        "app": "Telegram",
+        "items": [
+          {
+            "text": "A reply draft for the client is ready",
+            "actions": [
+              "✅ Yes",
+              "✍️ Edit"
+            ]
+          },
+          {
+            "text": "A payment question: passed to you, the model doesn’t answer",
+            "actions": []
+          },
+          {
+            "text": "Order reviewed: message and file ready to deliver",
+            "actions": [
+              "📤 Deliver"
+            ]
+          }
+        ],
+        "replies": [
+          "button",
+          "text"
+        ],
+        "rule": "only approved messages reach the client"
+      }
+    ]
   }
 }

@@ -29,6 +29,7 @@ export const SCENES: Record<string, ComponentType<SceneProps>> = {
   'tg-assistant': dynamic(() => import('./tg-assistant/Scene').then((m) => m.Scene)),
   prosoft: dynamic(() => import('./prosoft/Scene').then((m) => m.Scene)),
   'relay-desk': dynamic(() => import('./relay-desk/Scene').then((m) => m.Scene)),
+  tsekh: dynamic(() => import('./tsekh/Scene').then((m) => m.Scene)),
 }
 
 export const hasScene = (slug: string) => slug in SCENES

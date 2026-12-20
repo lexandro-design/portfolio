@@ -65,6 +65,8 @@ const SCENES = {
   'brain-search': { sel: FLOW },
   'ai-console': { sel: FLOW },
   'call-recorder': { sel: FLOW },
+  /* Путь одного заказа: отклик, папка, офис, кнопка человека, сдано */
+  tsekh: { step: 5, sel: '[data-scene] [class*="__stage"]', vw: 1280, pad: 28 },
 }
 
 /** Фото бота стеной: прежняя плитка MiMiMi, с #882 там переписка из сцены */
@@ -142,8 +144,21 @@ async function wall(slug, names) {
   await render(slug, page(slug, `<div class="wall">${imgs.join('')}</div>`), 'tile')
 }
 
+/** vw — снять сцену на широком экране целиком (лента и путь заказа рядом), а не мобильную колонку */
+async function wide(vw) {
+  const c = await browser.newContext({ viewport: { width: vw, height: 1000 }, deviceScaleFactor: 2 })
+  await c.addInitScript(() => {
+    try {
+      localStorage.setItem('theme', 'dark')
+      localStorage.setItem('sky-ask', 'no')
+    } catch {}
+  })
+  return c
+}
+
 async function scene(slug, s, locale, ctx) {
-  const p = await ctx.newPage()
+  const own = s.vw ? await wide(s.vw) : null
+  const p = await (own ?? ctx).newPage()
   await p.goto(`${base}${locale === 'ru' ? '' : `${locale}/`}cases/${slug}/`, { waitUntil: 'load' })
   await p.waitForTimeout(700)
   if (s.step !== undefined) {
@@ -167,9 +182,15 @@ async function scene(slug, s, locale, ctx) {
           const top = Math.max(r.top, Math.min(...tops) - 28)
           return { x: r.left + scrollX, y: top + scrollY, width: r.width, height: r.bottom - top }
         })
-      : null
+      : s.pad
+        ? await l.evaluate((e, pad) => {
+            const r = e.getBoundingClientRect()
+            return { x: r.left + scrollX - pad, y: r.top + scrollY - pad, width: r.width + pad * 2, height: r.height + pad * 2 }
+          }, s.pad)
+        : null
   const buf = clip ? await p.screenshot({ clip, fullPage: true }) : await l.screenshot()
   await p.close()
+  await own?.close()
   const url = data(buf)
   const hdr = 150
   /* crop — срезать рамку телефона по краям кадра, в процентах ширины */

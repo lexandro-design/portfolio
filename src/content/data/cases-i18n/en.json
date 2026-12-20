@@ -1972,5 +1972,104 @@
       "Sheet M07: which flows play in the prototype and what Figma cannot show.",
       "File cover: 13 desktop screens, 4 mobile, 18 component families."
     ]
+  },
+  "tsekh": {
+    "title": "Workshop",
+    "tagline": "an order agent from feed to delivery",
+    "lead": "The agent finds document orders on a freelance marketplace by itself, decides whether to take them, bids and runs a won order through an office of AI agents up to delivery. A person approves everything that reaches the client. A three-week pilot.",
+    "client": "own project · pilot",
+    "sections": [
+      {
+        "title": "the task",
+        "body": [
+          "A marketplace of document orders: texts, calculations, spreadsheets, presentations, diagrams. The feed runs into thousands, and clients mostly pick the fast ones: in an analysis of 9,939 other bids on 474 orders, 19 of 20 wins came from bids placed within the first 30 minutes. By hand you can neither read the feed nor deliver on time."
+        ]
+      },
+      {
+        "title": "how it works",
+        "body": [
+          "The agent polls the feed every 30–60 seconds. Rules without the model filter orders by type, size, deadline, number of bids and required software, and only the rest reaches the model. The model decides whether to take an order and at what price, and if the description is thin it downloads and reads the attachments: PDFs, documents, photos.",
+          "The bid goes through the regular form in a browser, and success is checked by the bid appearing on the page, not by the click. Every 15 minutes the agent checks whom the client picked. In the pilot everything ran on a home computer, and the model was called only where text can’t be avoided."
+        ]
+      },
+      {
+        "title": "the agent office",
+        "body": [
+          "A won order becomes a folder: brief, all attachments and status. The dispatcher hands it to a desk in the office of AI agents: a maker does the work, an independent checker reviews it against one of nine checklists and sends it back for fixes. Two rounds were enough most often: 37 orders went that way, 12 in one round, 13 in three, 3 in four."
+        ]
+      },
+      {
+        "title": "what a person decides",
+        "body": [
+          "The agent does the routine and the drafts, a person is responsible for everything the client sees and for money. The model writes a reply to the client as a draft, and it goes out only after a “Yes” in Telegram. Topics about payment, disputes and cancellations are passed to a person by code before the model sees them. A person presses deliver after checking the message and the file.",
+          "A fuse: two errors in a row pause bidding for 60–90 minutes and one probe, then a full stop until a command. Pause and shutdown with one button in the remote on the phone."
+        ]
+      },
+      {
+        "title": "the pilot in numbers",
+        "body": [
+          "The pilot ran for three weeks, from October 21 to November 11, 2026. 11,731 orders passed through the feed, 83% were filtered out, 1,348 bids were sent, and we were picked 65 times, 4.8% of all bids. Peak: 225 bids a day. Median from an order being published to our bid: 2.9 minutes.",
+          "84 jobs were delivered, 21 of them came as a direct invitation from the client. Median from being picked to delivery: 20.2 hours, 2 of 84 late. The model cost $47.90 for the whole pilot over 3,554 calls, about $0.04 per bid. Code: 57 TypeScript files, 12,425 lines, 156 commits."
+        ]
+      }
+    ],
+    "captions": [],
+    "preview": {
+      "kind": "chat",
+      "bot": "Workshop · remote",
+      "lines": [
+        {
+          "from": "bot",
+          "text": "Order won · folder ready"
+        },
+        {
+          "from": "bot",
+          "text": "Review passed · deliver?"
+        },
+        {
+          "from": "user",
+          "text": "✅ Yes"
+        }
+      ]
+    },
+    "scheme": {
+      "kind": "pipeline",
+      "title": "an order in the feed → delivery after a person’s “Yes”",
+      "steps": [
+        {
+          "label": "feed",
+          "note": "polled every 30–60 s"
+        },
+        {
+          "label": "filter",
+          "note": "rules without the model, then the model"
+        },
+        {
+          "label": "agent office",
+          "note": "maker and checker"
+        },
+        {
+          "label": "delivery",
+          "note": "on a person’s button"
+        }
+      ],
+      "loop": {
+        "title": "safeguards",
+        "steps": [
+          {
+            "label": "money and disputes",
+            "note": "straight to a person, before the model"
+          },
+          {
+            "label": "fuse",
+            "note": "two errors in a row → pause"
+          },
+          {
+            "label": "corrections",
+            "note": "“draft → sent” pairs"
+          }
+        ]
+      }
+    }
   }
 }
