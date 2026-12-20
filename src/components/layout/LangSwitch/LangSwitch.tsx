@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { LOCALE_LABELS, LOCALES, localePath, type Locale } from '@/i18n/config'
+import { hasAi } from '@/content/ai'
 import styles from './LangSwitch.module.css'
 
 type Props = { locale: Locale; rest: string; label: string }
@@ -46,7 +47,7 @@ export function LangSwitch({ locale, rest, label }: Props) {
           {LOCALES.map((l) => (
             <li key={l}>
               <Link
-                href={localePath(l, rest)}
+                href={localePath(l, rest.startsWith('/ai') && !hasAi(l) ? '/' : rest)}
                 hrefLang={l}
                 lang={l}
                 className={styles.item}

@@ -18,6 +18,7 @@ import { Showcase, chapterId } from './Showcase/Showcase'
 import { CaseHero } from './CaseHero'
 import { Lightbox } from './Lightbox'
 import { NextCase } from './NextCase'
+import { AiTeaser } from '@/components/ai/AiTeaser'
 
 /** Разделы, которые почти дословно повторяют блок «Коротко»: дважды одно и то же не показываем */
 const SAID: Record<string, number[]> = { 'meeting-rooms': [2], lotus: [0], 'tg-assistant': [0], 'ai-console': [0] }
@@ -106,6 +107,7 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
           <Showcase data={show} item={item} t={t.case.show} pace={pace} part={WHOLE.has(slug) ? 'all' : 'rest'} />
         )}
         <CaseBody item={item} t={t.case} used={used} />
+        <AiTeaser locale={locale} slug={slug} />
         {cta}
         <NextCase
           item={next}
@@ -139,6 +141,7 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
       />
       {show && pace === 'show' && <Showcase data={show} item={item} t={t.case.show} pace={pace} part="lead" />}
       {show && <Brief brief={show.brief} t={t.case.brief} />}
+      <AiTeaser locale={locale} slug={slug} />
       {show && <Showcase data={show} item={item} t={t.case.show} pace={pace} part={pace === 'show' ? 'rest' : 'all'} cast={cast} />}
       <CaseBody item={item} t={t.case} used={used} />
       {chapters.length > 1 && <ChapterRail chapters={chapters} label={t.case.toc} />}

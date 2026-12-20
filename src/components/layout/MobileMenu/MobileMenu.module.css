@@ -48,7 +48,7 @@
   transform: rotate(-45deg);
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 1279px) {
   .trigger {
     display: block;
   }

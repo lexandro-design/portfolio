@@ -6,6 +6,7 @@ import { getShowcase } from '@/content/showcase'
 import { HTML_LANG, localePath, LOCALES, type Locale } from '@/i18n/config'
 import { getDict } from '@/i18n/dict'
 import { SectionHeader } from '@/components/ui/SectionHeader'
+import { AiTeaser } from '@/components/ai/AiTeaser'
 import { About } from './About'
 import { Contact } from './Contact'
 import { Hero } from './Hero'
@@ -101,6 +102,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             copy={{ ...t.sections.works, aside: `${items.length} · ${t.sections.works.aside}` }}
           />
           <Works items={items} flows={flows} facts={facts} t={t.works} base={base} />
+          <AiTeaser locale={locale} />
         </div>
       </section>
 

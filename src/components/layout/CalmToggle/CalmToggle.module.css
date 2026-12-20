@@ -55,7 +55,7 @@
   clip-path: inset(50%);
 }
 
-@media (max-width: 1359px) {
+@media (max-width: 1439px) {
   .toggle[data-place='nav'] {
     justify-content: center;
     inline-size: 44px;

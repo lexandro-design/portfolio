@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { contacts } from '@/content/site'
 import { LOCALE_LABELS, LOCALES, localePath, type Locale } from '@/i18n/config'
+import { hasAi } from '@/content/ai'
 import type { Dict } from '@/i18n/dict'
 import { CalmToggle } from '../CalmToggle'
 import styles from './MobileMenu.module.css'
@@ -91,7 +92,7 @@ export function MobileMenu({ links, locale, rest, t }: Props) {
             {LOCALES.map((l) => (
               <Link
                 key={l}
-                href={localePath(l, rest)}
+                href={localePath(l, rest.startsWith('/ai') && !hasAi(l) ? '/' : rest)}
                 hrefLang={l}
                 lang={l}
                 aria-current={l === locale ? 'true' : undefined}

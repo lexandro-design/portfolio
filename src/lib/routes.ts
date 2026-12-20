@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import { getCase, getCases } from '@/content/cases-i18n'
 import type { Locale } from '@/i18n/config'
 import { getDict } from '@/i18n/dict'
-import { pageMeta } from './meta'
+import { AI_LOCALES, aiUi } from '@/content/ai'
+import { localePath } from '@/i18n/config'
+import { absolute, pageMeta } from './meta'
 
 /** Метаданные главной и кейса — общие для русских страниц и страниц под /en, /zh, /ja */
 export function homeMeta(locale: Locale): Metadata {
@@ -47,3 +49,20 @@ export function caseMeta(locale: Locale, slug: string): Metadata {
 }
 
 export const caseSlugs = () => getCases('ru').map((c) => ({ slug: c.slug }))
+
+/** Раздел «ИИ-кейсы»: только русский и английский, ссылки на другие языки не даём */
+export function aiMeta(locale: Locale): Metadata {
+  const t = aiUi(locale)
+  const meta = pageMeta({ locale, path: '/ai/', title: t.meta.title, description: t.meta.description, image: '/og/home.png' })
+  return {
+    ...meta,
+    title: { absolute: t.meta.title },
+    alternates: {
+      canonical: absolute(localePath(locale, '/ai/')),
+      languages: {
+        ...Object.fromEntries(AI_LOCALES.map((l) => [l, absolute(localePath(l, '/ai/'))])),
+        'x-default': absolute('/ai/'),
+      },
+    },
+  }
+}
