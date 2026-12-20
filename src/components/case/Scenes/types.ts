@@ -14,7 +14,8 @@ export type SceneProps = {
   meta: { index: number; total: number; back: { href: string; label: string } }
   /** Факты шапки: клиент, год, направление, стек (и сайт, если есть) */
   facts: { label: string; value: string; href?: string }[]
-  brief: Brief
+  /** null — блок «Коротко» не нужен: у ИИ-кейсов его место занимает разбор с замерами */
+  brief: Brief | null
   t: Dict['case']
   /** Данные сцены из content/data/scenes/<slug>.json на языке страницы */
   data: Record<string, unknown>

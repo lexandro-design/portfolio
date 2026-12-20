@@ -1,35 +1,29 @@
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
-import { AI_SLUG, aiColor, aiUi, getAi } from '@/content/ai'
+import { AI_IDS, AI_SLUG, aiColor, aiUi } from '@/content/ai'
+import { getCase } from '@/content/cases-i18n'
 import { HTML_LANG, localePath, type Locale } from '@/i18n/config'
 import { Arrow } from '@/components/ui/Arrow'
 import { Button } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
-import { AiMotion } from './AiMotion'
+import { Shot } from '@/components/ui/Shot'
+import { pad } from './text'
 import styles from './AiPage.module.css'
-
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
-const html = (s: string) => ({ __html: s.replaceAll('%%BASE%%', BASE) })
-const pad = (n: number) => String(n).padStart(2, '0')
-const tint = (id: string) => ({ '--case-color': aiColor(id) }) as CSSProperties
-
-/** «Кейс 01 · в жилой квартире с октября 2026» → «в жилой квартире с октября 2026»: номер стоит отдельно */
-const kick = (s: string) => s.replace(/^(Кейс|Case)\s*\d+\s*·\s*/i, '')
+import hub from './AiHub.module.css'
 
 /**
- * Раздел «ИИ-кейсы»: первый экран с живой командой Хайку, оглавление из четырёх разборов
- * и сами разборы. Шапка, кнопки, подписи и сетка — те же, что у кейсов портфолио;
- * схемы и демо приходят разметкой из материалов кейсов и красятся токенами темы
+ * Раздел «ИИ-кейсы» — короткий обзор, который удобно отправить одной ссылкой: что это за раздел
+ * одной фразой и четыре карточки с превью, «что это» и «кому подходит». Разбор каждого
+ * со схемами и замерами — на странице его кейса, как у остальных работ портфолио
  */
 export function AiPage({ locale }: { locale: Locale }) {
-  const d = getAi(locale)
   const t = aiUi(locale)
+  const o = t.overview
   const home = localePath(locale, '/')
-  const total = d.cases.length
 
   return (
     <div lang={HTML_LANG[locale]} className={styles.root} data-ai>
-      <section className={styles.hero} data-case="" data-hero="" style={tint('haiku')}>
+      <section className={`${styles.hero} ${hub.hero}`} data-case="" style={{ '--case-color': aiColor('haiku') } as CSSProperties}>
         <div className="container">
           <Link href={`${home}#works`} className={styles.back}>
             <Arrow dir="left" />
@@ -37,92 +31,67 @@ export function AiPage({ locale }: { locale: Locale }) {
           </Link>
           <div className={styles.meta}>
             <span>
-              {t.label} · {d.hero.kicker.replace(/^[^·]*·\s*/, '')}
+              {t.label} · {o.kicker}
             </span>
-            <span>2026</span>
+            <span>{pad(AI_IDS.length)}</span>
           </div>
-          <div className={styles.heroGrid}>
-            <div className={styles.heroText}>
-              <h1 className={styles.h1}>
-                <span dangerouslySetInnerHTML={html(d.hero.h1a)} />{' '}
-                <span className={styles.h1b} dangerouslySetInnerHTML={html(d.hero.h1b)} />
-              </h1>
-              <p className={styles.lead} dangerouslySetInnerHTML={html(d.hero.lead)} />
-              <div className={styles.heroBtns}>
-                <Button href="#haiku">{d.hero.go}</Button>
-                <Button href="#cases" variant="ghost">
-                  {d.hero.all}
-                </Button>
-              </div>
-            </div>
-            <div className={styles.liveWrap} dangerouslySetInnerHTML={html(d.hero.live)} />
+          <div className={styles.heroText}>
+            <h1 className={styles.h1}>
+              {o.h1a} <span className={styles.h1b}>{o.h1b}</span>
+            </h1>
+            <p className={styles.lead}>{o.lead}</p>
           </div>
         </div>
       </section>
 
-      <section id="cases" className={styles.index}>
+      <section className={hub.cards}>
         <div className="container">
-          <Reveal className={styles.sectionHead}>
-            <span>
-              01 / {pad(total + 1)} · {t.cases}
-            </span>
-            <span>{pad(total)}</span>
-          </Reveal>
-          <ol className={styles.idx}>
-            {d.index.map((c, i) => (
-              <li key={c.id} data-case="" style={tint(c.id)} data-main={i === 0 ? '' : undefined}>
-                <a href={`#${c.id}`} className={styles.idxLink}>
-                  <span className={styles.idxN}>{c.n}</span>
-                  <span className={styles.idxTitle} dangerouslySetInnerHTML={html(c.title)} />
-                  <span className={styles.idxFigs}>
-                    {c.figs.map((f, k) => (
-                      <span key={k} className={styles.idxFig}>
-                        <span className={styles.idxV} dangerouslySetInnerHTML={html(f.v)} />
-                        <span className={styles.idxL} dangerouslySetInnerHTML={html(f.l)} />
+          <ol className={hub.grid}>
+            {AI_IDS.map((id, i) => {
+              const slug = AI_SLUG[id]
+              const item = getCase(locale, slug)
+              const card = t.cards[id]
+              const media = item?.card
+              return (
+                <li key={id} data-case="" style={{ '--case-color': aiColor(id) } as CSSProperties}>
+                  <Reveal className={hub.reveal}>
+                    <Link href={localePath(locale, `/cases/${slug}/`)} className={hub.card}>
+                      <span className={hub.media}>
+                        {media && <Shot shot={{ ...media, caption: card.name }} className={hub.image} eager={i < 2} />}
                       </span>
-                    ))}
-                  </span>
-                  <span className={styles.idxGo}>
-                    <Arrow dir="down" size={16} />
-                  </span>
-                </a>
-              </li>
-            ))}
+                      <span className={hub.cardMeta}>
+                        <span className={hub.cardN}>{pad(i + 1)}</span>
+                        <span>{card.tag}</span>
+                      </span>
+                      <span className={hub.cardTitle}>{card.name}</span>
+                      <span className={hub.rows}>
+                        <span className={hub.row}>
+                          <span className={hub.rowLabel}>{o.what}</span>
+                          <span className={hub.rowText}>{card.what}</span>
+                        </span>
+                        <span className={hub.row}>
+                          <span className={hub.rowLabel}>{o.who}</span>
+                          <span className={hub.rowText}>{card.who}</span>
+                        </span>
+                      </span>
+                      {card.figs.map((f) => (
+                        <span key={f.l} className={hub.fig}>
+                          <b>{f.v}</b>
+                          <span>{f.l}</span>
+                        </span>
+                      ))}
+                      <span className={hub.open}>
+                        {o.open}
+                        <Arrow />
+                      </span>
+                    </Link>
+                  </Reveal>
+                </li>
+              )
+            })}
           </ol>
         </div>
       </section>
-
-      {d.cases.map((c, i) => {
-        const slug = AI_SLUG[c.id]
-        return (
-          <section key={c.id} id={c.id} className={styles.case} data-case="" style={tint(c.id)}>
-            <div className="container">
-              <Reveal className={styles.sectionHead}>
-                <span>
-                  {pad(i + 2)} / {pad(total + 1)} · {kick(c.kicker)}
-                </span>
-                <span className={styles.caseNo}>{pad(i + 1)}</span>
-              </Reveal>
-              <Reveal className={styles.caseHead}>
-                <h2 className={styles.h2} dangerouslySetInnerHTML={html(c.title)} />
-                <p className={styles.caseLead} dangerouslySetInnerHTML={html(c.lead)} />
-              </Reveal>
-              <div className={styles.body} dangerouslySetInnerHTML={html(c.body)} />
-              {c.cta && (
-                <Reveal className={styles.cta}>
-                  <div>
-                    <p className={styles.ctaTitle} dangerouslySetInnerHTML={html(c.cta.title)} />
-                    <p className={styles.ctaText} dangerouslySetInnerHTML={html(c.cta.text)} />
-                  </div>
-                  <div className={styles.ctaBtns}>
-                    <Button href={`${home}?like=${slug}#brief`}>{c.cta.btn}</Button>
-                  </div>
-                </Reveal>
-              )}
-            </div>
-          </section>
-        )
-      })}
 
       <section className={styles.final}>
         <div className="container">
@@ -138,8 +107,6 @@ export function AiPage({ locale }: { locale: Locale }) {
           </Reveal>
         </div>
       </section>
-
-      <AiMotion locale={locale} />
     </div>
   )
 }

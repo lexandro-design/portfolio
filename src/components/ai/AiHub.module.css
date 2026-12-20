@@ -1,0 +1,348 @@
+/* Обзор /ai/ и серия «ИИ-кейсы» на страницах четырёх кейсов: те же линии, моно-подписи
+   и плитки 1216x860, что у кейсов на главной */
+
+/* ---------- Обзор: первый экран короче, чем у кейса ---------- */
+
+.hero {
+  padding-block-end: var(--space-2xl);
+}
+
+/* ---------- Четыре карточки ---------- */
+
+.cards {
+  padding-block-end: var(--space-2xl);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block-start: 1px solid var(--border-hair);
+  border-inline-start: 1px solid var(--border-hair);
+}
+
+.grid > li {
+  min-inline-size: 0;
+  border-inline-end: 1px solid var(--border-hair);
+  border-block-end: 1px solid var(--border-hair);
+}
+
+.reveal {
+  block-size: 100%;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  block-size: 100%;
+  padding: var(--space-md) var(--space-md) var(--space-lg);
+  transition: background-color var(--dur-base) var(--ease-out-quart);
+}
+
+.card:hover {
+  background: var(--bg-elevated);
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 1216 / 860;
+  overflow: hidden;
+  margin-block-end: var(--space-sm);
+  background: var(--bg-elevated);
+}
+
+.media::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 3px;
+  background: var(--case-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-slow) var(--ease-out-expo);
+}
+
+.card:hover .media::after,
+.card:focus-visible .media::after {
+  transform: scaleX(1);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out-expo);
+}
+
+.card:hover .image {
+  transform: scale(1.03);
+}
+
+.cardMeta {
+  display: flex;
+  gap: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-tertiary);
+}
+
+.cardN {
+  color: var(--case-accent);
+}
+
+.cardTitle {
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 450;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-xs);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 8.5em minmax(0, 1fr);
+  gap: var(--space-md);
+  padding-block-start: var(--space-sm);
+  border-block-start: 1px solid var(--border-hair);
+}
+
+.rowLabel {
+  padding-block-start: 3px;
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-tertiary);
+}
+
+.rowText {
+  font-size: var(--type-body);
+  line-height: 1.5;
+  color: var(--fg-secondary);
+  text-wrap: pretty;
+}
+
+.fig {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  margin-block-start: auto;
+  padding-block-start: var(--space-md);
+  border-block-start: 1px solid var(--border-hair);
+}
+
+.fig b {
+  flex: none;
+  font-size: clamp(32px, 3.2vw, 44px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--case-accent);
+}
+
+.fig span {
+  max-inline-size: 22em;
+  font-size: var(--type-small, 14px);
+  line-height: 1.4;
+  color: var(--fg-secondary);
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--type-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-primary);
+}
+
+.open svg {
+  transition: transform var(--dur-base) var(--ease-out-quart);
+}
+
+.card:hover .open svg {
+  transform: translateX(4px);
+}
+
+/* ---------- Хайку: настоящая команда из лога над разбором ---------- */
+
+.live {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-3xl);
+  align-items: end;
+  margin-block: var(--space-xl) var(--space-2xl);
+}
+
+.liveSay {
+  font-size: clamp(var(--type-h3, 32px), 4.4vw, var(--type-h2));
+  font-weight: 450;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* ---------- Серия на странице кейса ---------- */
+
+.series {
+  padding-block: var(--section-y) 0;
+}
+
+.seriesHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  margin-block-end: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--type-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-tertiary);
+}
+
+.seriesAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 44px;
+  color: var(--fg-primary);
+}
+
+.seriesAll svg {
+  transition: transform var(--dur-base) var(--ease-out-quart);
+}
+
+.seriesAll:hover svg {
+  transform: translateX(4px);
+}
+
+.seriesList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block-start: 1px solid var(--border-hair);
+  border-inline-start: 1px solid var(--border-hair);
+}
+
+.seriesList > li {
+  min-inline-size: 0;
+  border-inline-end: 1px solid var(--border-hair);
+  border-block-end: 1px solid var(--border-hair);
+}
+
+.seriesItem {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  block-size: 100%;
+  padding: var(--space-md);
+  transition: background-color var(--dur-base) var(--ease-out-quart);
+}
+
+.seriesItem::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: -1px;
+  block-size: 2px;
+  background: var(--case-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-slow) var(--ease-out-expo);
+}
+
+.seriesItem:hover {
+  background: var(--bg-elevated);
+}
+
+.seriesItem:hover::before,
+.seriesItem[aria-current]::before {
+  transform: scaleX(1);
+}
+
+.seriesItem[aria-current] {
+  background: var(--bg-elevated);
+}
+
+.seriesN {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-sm);
+  letter-spacing: 0.08em;
+  color: var(--case-accent);
+}
+
+.seriesName {
+  font-size: 20px;
+  font-weight: 450;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.seriesTag {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-tertiary);
+}
+
+.seriesItem[aria-current] .seriesTag {
+  color: var(--case-accent);
+}
+
+/* ---------- Планшет и телефон ---------- */
+
+@media (max-width: 1023px) {
+  .live {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .seriesList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    padding: var(--space-sm) var(--space-sm) var(--space-md);
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .fig {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .media::after,
+  .seriesItem::before,
+  .open svg,
+  .seriesAll svg {
+    transition: none;
+  }
+}

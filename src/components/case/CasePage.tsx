@@ -18,7 +18,8 @@ import { Showcase, chapterId } from './Showcase/Showcase'
 import { CaseHero } from './CaseHero'
 import { Lightbox } from './Lightbox'
 import { NextCase } from './NextCase'
-import { AiTeaser } from '@/components/ai/AiTeaser'
+import { AiStudy } from '@/components/ai/AiStudy'
+import { AI_IDS, AI_SLUG, aiIdOf, hasAi } from '@/content/ai'
 
 /** Разделы, которые почти дословно повторяют блок «Коротко»: дважды одно и то же не показываем */
 const SAID: Record<string, number[]> = { 'meeting-rooms': [2], lotus: [0], 'tg-assistant': [0], 'ai-console': [0] }
@@ -34,7 +35,10 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
   const t = getDict(locale)
   const items = getCases(locale)
   const index = items.findIndex((c) => c.slug === slug)
-  const next = items[(index + 1) % items.length]
+  // Четыре ИИ-кейса: вместо общего показа — разбор с замерами, «следующий кейс» ведёт по кругу внутри четырёх
+  const study = hasAi(locale) ? aiIdOf(slug) : undefined
+  const nextSlug = study ? AI_SLUG[AI_IDS[(AI_IDS.indexOf(study) + 1) % AI_IDS.length]] : undefined
+  const next = (nextSlug && items.find((c) => c.slug === nextSlug)) || items[(index + 1) % items.length]
   const show = getShowcase(locale, slug)
   const cast = getCast(locale, slug)
   const pace = paceOf(item, show)
@@ -99,15 +103,20 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
           item={item}
           meta={{ index: index + 1, total: items.length, back: { href: localePath(locale, '/#works'), label: t.case.back } }}
           facts={facts}
-          brief={show.brief}
+          brief={study ? null : show.brief}
           t={t.case}
           data={scene}
         />
-        {(WHOLE.has(slug) || show.blocks.length > 1) && (
-          <Showcase data={show} item={item} t={t.case.show} pace={pace} part={WHOLE.has(slug) ? 'all' : 'rest'} />
+        {study ? (
+          <AiStudy locale={locale} id={study} />
+        ) : (
+          <>
+            {(WHOLE.has(slug) || show.blocks.length > 1) && (
+              <Showcase data={show} item={item} t={t.case.show} pace={pace} part={WHOLE.has(slug) ? 'all' : 'rest'} />
+            )}
+            <CaseBody item={item} t={t.case} used={used} />
+          </>
         )}
-        <CaseBody item={item} t={t.case} used={used} />
-        <AiTeaser locale={locale} slug={slug} />
         {cta}
         <NextCase
           item={next}
@@ -136,15 +145,20 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
         t={t.case}
         directions={t.works.directions}
         backHref={localePath(locale, '/#works')}
-        chapters={chapters}
+        chapters={study ? [] : chapters}
         flow={liveOf(item, show, cast)}
       />
-      {show && pace === 'show' && <Showcase data={show} item={item} t={t.case.show} pace={pace} part="lead" />}
-      {show && <Brief brief={show.brief} t={t.case.brief} />}
-      <AiTeaser locale={locale} slug={slug} />
-      {show && <Showcase data={show} item={item} t={t.case.show} pace={pace} part={pace === 'show' ? 'rest' : 'all'} cast={cast} />}
-      <CaseBody item={item} t={t.case} used={used} />
-      {chapters.length > 1 && <ChapterRail chapters={chapters} label={t.case.toc} />}
+      {study ? (
+        <AiStudy locale={locale} id={study} />
+      ) : (
+        <>
+          {show && pace === 'show' && <Showcase data={show} item={item} t={t.case.show} pace={pace} part="lead" />}
+          {show && <Brief brief={show.brief} t={t.case.brief} />}
+          {show && <Showcase data={show} item={item} t={t.case.show} pace={pace} part={pace === 'show' ? 'rest' : 'all'} cast={cast} />}
+          <CaseBody item={item} t={t.case} used={used} />
+          {chapters.length > 1 && <ChapterRail chapters={chapters} label={t.case.toc} />}
+        </>
+      )}
       {cta}
       <NextCase
         item={next}

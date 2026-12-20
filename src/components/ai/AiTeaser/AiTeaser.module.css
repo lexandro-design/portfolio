@@ -59,13 +59,11 @@
   border-block-end-color: var(--fg-primary);
 }
 
-.cta svg,
-.go svg {
+.cta svg {
   transition: transform var(--dur-base) var(--ease-out-expo);
 }
 
-.head:hover .cta svg,
-.one:hover .go svg {
+.head:hover .cta svg {
   transform: translateX(4px);
 }
 
@@ -143,42 +141,6 @@
   color: var(--fg-secondary);
 }
 
-/* Ссылка со страницы кейса */
-.one .label {
-  grid-area: auto;
-}
-
-.one {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4fr) auto;
-  gap: var(--space-md) var(--space-xl);
-  align-items: baseline;
-  margin-block: 0 var(--space-3xl);
-  padding-block: var(--space-md);
-  border-block: 1px solid var(--border-hair);
-}
-
-.oneText {
-  font-size: var(--type-h4);
-  letter-spacing: -0.015em;
-}
-
-.oneFig {
-  font-size: var(--type-body-sm);
-  color: var(--fg-secondary);
-}
-
-.oneFig b {
-  margin-inline-end: 6px;
-  font-weight: 500;
-  color: var(--case-accent);
-  white-space: nowrap;
-}
-
-.go {
-  color: var(--fg-secondary);
-}
-
 @media (max-width: 1023px) {
   .head {
     grid-template-columns: minmax(0, 1fr);
@@ -204,22 +166,6 @@
 
   .list li:nth-child(n + 3) {
     border-block-start: 1px solid var(--border-hair);
-  }
-
-  .one {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .one .label,
-  .oneText,
-  .oneFig {
-    grid-column: 1;
-  }
-
-  .go {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    align-self: center;
   }
 }
 

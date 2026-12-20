@@ -1334,8 +1334,8 @@
     }
   },
   "lead-agent": {
-    "title": "Order Search",
-    "tagline": "a freelance agent in Telegram",
+    "title": "Inbound request agent",
+    "tagline": "orders from channels and boards in one card",
     "lead": "The agent reads order channels and a freelance exchange, picks the suitable ones and prepares a draft reply. Only a person writes to the client.",
     "client": "own project",
     "sections": [
@@ -1417,8 +1417,8 @@
     }
   },
   "rag-mentor": {
-    "title": "RAG Mentor",
-    "tagline": "a bot for new employees",
+    "title": "Onboarding mentor",
+    "tagline": "a bot that answers from the procedures",
     "lead": "A mentor for newcomers at a retail chain: answers from the company knowledge base, guides through the first-week program, trains on work situations. The training specialist sees where the knowledge base had no answer.",
     "client": "study project",
     "sections": [

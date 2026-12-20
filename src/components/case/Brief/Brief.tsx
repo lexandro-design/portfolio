@@ -10,7 +10,9 @@ import styles from './Brief.module.css'
  * Вторая строка той же таблицы: кем я был в проекте и как шла работа.
  * Она есть только там, где это подтверждено материалами кейса
  */
-export function Brief({ brief, t }: { brief: Data; t: Dict['case']['brief'] }) {
+export function Brief({ brief, t }: { brief: Data | null; t: Dict['case']['brief'] }) {
+  // У четырёх ИИ-кейсов блок «Коротко» заменяет разбор с замерами
+  if (!brief) return null
   const process = brief.process ?? []
   return (
     <section className={styles.root} aria-label={t.label}>
