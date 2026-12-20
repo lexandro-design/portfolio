@@ -156,7 +156,7 @@ export const cases = data as Case[]
 /**
  * Свой цвет кейса — взят с его же экранов (фирменный цвет продукта или
  * дизайн-системы). Им подсвечены номера глав, рельс и свечение в шапке;
- * у автоматизаций без экранов — общий «живой» зелёный
+ * у автоматизаций без экранов — подобран в тон их сценам (data/accents.json)
  */
 export const caseColor = (slug: string): string | undefined =>
   (accents as Record<string, string>)[slug]

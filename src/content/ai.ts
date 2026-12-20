@@ -38,13 +38,9 @@ export const AI_SLUG: Record<string, string> = {
   mentor: 'rag-mentor',
 }
 
-/** Цвет разбора: у кейса в общем списке он уже есть, у двух без цвета подобран в тон к ним */
-const OWN: Record<string, string> = { 'lead-agent': '#5b9be0', 'rag-mentor': '#d9806a' }
+/** Цвет разбора — цвет кейса в общем списке */
 const A: Record<string, string> = accents
-export const aiColor = (id: string) => {
-  const slug = AI_SLUG[id]
-  return A[slug] ?? OWN[slug] ?? '#8a8cf0'
-}
+export const aiColor = (id: string) => A[AI_SLUG[id]] ?? '#8a8cf0'
 
 /** Подписи страницы, которых нет в материалах кейсов */
 export const AI_UI: Record<'ru' | 'en', {

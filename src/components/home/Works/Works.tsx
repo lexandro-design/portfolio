@@ -27,17 +27,31 @@ type Props = {
 
 /**
  * Подборка на первом экране блока: самые сложные работы и сданные проекты настоящих заказчиков.
- * Порядок задан руками: первой Parfumeria, затем сайт, концепт, игра и бот, в конце проекты ТИТАН-2.
- * Из концептов здесь один, RELAY/DESK: он показывает систему и движение целиком
+ * Порядок задан руками: первой Parfumeria, сразу за ней четыре ассистента с подробными разборами
+ * и бот, затем сайт и концепт, в конце проекты ТИТАН-2. Ритм мозаики: один, два, три, два, три.
+ * Из концептов здесь один, RELAY/DESK: он показывает систему и движение целиком.
+ * «Огородные богатыри» с 20.12.2026 временно вне подборки, кейс остаётся во всех списках
  */
-const PICK = ['parfumeria', 'prosoft', 'relay-desk', 'garden-td', 'mimimibot', 'otrx', 'meeting-rooms', 'prof-study']
+const PICK = [
+  'parfumeria',
+  'haiku',
+  'ai-office',
+  'lead-agent',
+  'rag-mentor',
+  'mimimibot',
+  'prosoft',
+  'relay-desk',
+  'otrx',
+  'meeting-rooms',
+  'prof-study',
+]
 const GROUPS: Case['group'][] = ['titan', 'entersales', 'freelance', 'own']
 
 const pad = (n: number) => String(n).padStart(2, '0')
 const order = (i: number) => ({ '--i': i }) as CSSProperties
 
 /**
- * Кейсы на главной. По умолчанию — подборка из восьми проектов крупной
+ * Кейсы на главной. По умолчанию — подборка из одиннадцати проектов крупной
  * мозаикой, остальное открывается вкладками: все, по направлению, плюс
  * второй фильтр «где сделано» (ТИТАН-2, EnterSales, фриланс, свои) и вид
  * плиткой или списком. Список с превью под курсором — 37 кейсов за пару
@@ -163,7 +177,7 @@ export function Works({ items, flows, facts, t, base }: Props) {
                   href={href(c)}
                   flow={flows[c.slug]}
                   note={t.illustration}
-                  size={i === 0 ? 'hero' : i < 3 || i >= 6 ? 'wide' : 'base'}
+                  size={i === 0 ? 'hero' : i < 3 || i === 6 || i === 7 ? 'wide' : 'base'}
                   facts={i === 0 ? facts[c.slug] : undefined}
                   style={order(i)}
                   className={styles.cell}

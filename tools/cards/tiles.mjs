@@ -43,9 +43,9 @@ const SITES = {
   otrx: { shot: '03.jpg', x: 30, y: 545, w: 700 },
 }
 
-/** Сцены: шаг и что снимать. chat ставит шапку сверху и низ ленты под ней */
+/** Сцены: шаг и что снимать. chat ставит шапку сверху и низ ленты под ней.
+ * Четыре разбора /ai/ (haiku, ai-office, lead-agent, rag-mentor) собирает ai-tiles.mjs */
 const SCENES = {
-  'rag-mentor': { step: 1, chat: true },
   'fitness-bot': { step: 2, chat: true },
   'food-assistants': { step: 2, chat: true },
   'packaging-bots': { step: 2, chat: true },
@@ -53,19 +53,22 @@ const SCENES = {
   'uni-bot': { step: 3, chat: true },
   'dice-bots': { step: 4, chat: true },
   'tg-assistant': { step: 1, chat: true },
-  'lead-agent': { step: 3, chat: true },
   'channel-pipeline': { step: 3, chat: true },
+  /* Вместо постановочных фото: переписка из демо кейса */
+  'resort-bot': { step: 3, chat: true },
+  /* Переписка с ботом вместо веера сгенерированных портретов */
+  mimimibot: { step: 2, chat: true, crop: 2 },
+  'art-school': { step: 3, chat: true },
+  'salon-booking': { step: 2, chat: true },
   'mail-to-crm': { step: 2, sel: '[class*="__board"]' },
   'media-to-rag': { step: 3, sel: '[class*="__cards"]' },
-  'ai-office': { sel: FLOW },
-  haiku: { sel: FLOW },
   'brain-search': { sel: FLOW },
   'ai-console': { sel: FLOW },
   'call-recorder': { sel: FLOW },
 }
 
-/** Фото бота: те же кадры, что на стене в сцене */
-const WALL = { mimimibot: ['gold', 'grey', 'dark'] }
+/** Фото бота стеной: прежняя плитка MiMiMi, с #882 там переписка из сцены */
+const WALL = {}
 
 /** Составной кадр: экран сайта в окне, поверх него 3D из кейса, вырезанное из рендера (tools/cards/src) */
 const STAGE = {
@@ -146,22 +149,39 @@ async function scene(slug, s, locale, ctx) {
   if (s.step !== undefined) {
     await p.locator('[data-scene] ol button[aria-label]').nth(s.step).click({ timeout: 4000 }).catch(() => {})
     await p.waitForTimeout(3600)
+  } else {
+    /* Живая схема без шагов: дождаться, пока допишется запрос и встанут строки */
+    await p.waitForTimeout(5000)
   }
   const l = p.locator(s.chat ? CHAT : s.sel).first()
   await l.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }))
   await p.waitForTimeout(500)
-  const buf = await l.screenshot()
+  /* У живой схемы сверху пустое поле под анимацию: срезать до первой строки с текстом */
+  const clip =
+    s.sel === FLOW
+      ? await l.evaluate((root) => {
+          const r = root.getBoundingClientRect()
+          const tops = [...root.querySelectorAll('*')]
+            .filter((e) => e.childElementCount === 0 && e.textContent.trim() && e.getBoundingClientRect().height > 0)
+            .map((e) => e.getBoundingClientRect().top)
+          const top = Math.max(r.top, Math.min(...tops) - 28)
+          return { x: r.left + scrollX, y: top + scrollY, width: r.width, height: r.bottom - top }
+        })
+      : null
+  const buf = clip ? await p.screenshot({ clip, fullPage: true }) : await l.screenshot()
   await p.close()
   const url = data(buf)
   const hdr = 150
+  /* crop — срезать рамку телефона по краям кадра, в процентах ширины */
+  const edge = s.crop ? `;background-size:${100 + s.crop * 2}% auto;background-position-x:50%` : ''
   const body = s.chat
-    ? `<div class="win" style="--hdr:${hdr}px;background:#101114"><div class="top" style="height:${hdr}px;background-image:url(${url})"></div><div class="low" style="background-image:url(${url})"></div></div>`
+    ? `<div class="win" style="--hdr:${hdr}px;background:#101114"><div class="top" style="height:${hdr}px;background-image:url(${url})${edge}"></div><div class="low" style="background-image:url(${url})${edge}"></div></div>`
     : `<div class="win${s.sel === FLOW ? ' fit' : ''}" style="background:#101114"><img src="${url}"></div>`
   await render(slug, page(slug, body), locale === 'ru' ? 'tile' : `tile-${locale}`)
 }
 
 /* Обложки подборки собирает stage.mjs: здесь их не перезаписывать */
-const STAGED = ['prosoft', 'garden-td', 'otrx', 'meeting-rooms', 'mimimibot', 'osq', 'svarnoy52', 'prof-study', 'reckon']
+const STAGED = ['prosoft', 'garden-td', 'otrx', 'meeting-rooms', 'osq', 'svarnoy52', 'prof-study', 'reckon']
 const want = (s) => !STAGED.includes(s) && (!only.length || only.includes(s))
 for (const [slug, s] of Object.entries(SITES)) if (want(slug)) await site(slug, s)
 for (const [slug, n] of Object.entries(WALL)) if (want(slug)) await wall(slug, n)
