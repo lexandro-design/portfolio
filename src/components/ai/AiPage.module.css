@@ -953,6 +953,7 @@
 
 .body :global(.lat) {
   display: block;
+  overflow: visible;
   inline-size: 100%;
   block-size: auto;
 }

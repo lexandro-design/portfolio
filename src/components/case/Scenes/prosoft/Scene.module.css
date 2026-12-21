@@ -12,7 +12,7 @@
 
 /* Витрина на всю ширину окна: 3D не влезает в колонку текста, ей нужен воздух */
 .band {
-  margin-block-start: var(--space-xl);
+  margin-block-start: var(--space-lg);
   padding-inline: clamp(16px, 2.2vw, 40px);
   animation: rise var(--dur-reveal) var(--ease-out-expo) both;
 }

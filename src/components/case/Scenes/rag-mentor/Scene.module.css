@@ -693,6 +693,8 @@
     /* Иначе привязка ставит первый документ вплотную к краю экрана, мимо отступа */
     scroll-padding-inline: var(--space-md, 16px);
     scrollbar-width: none;
+    /* Полка листается пальцем: правый край растворяется, видно, что она продолжается */
+    mask-image: linear-gradient(to left, transparent, #000 56px);
   }
 
   .doc {

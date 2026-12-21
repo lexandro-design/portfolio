@@ -37,7 +37,7 @@ const hint = (b: Block, t: T) => {
     case 'browse':
       return t.hint.browse
     case 'compare':
-      return t.hint.compare
+      return b.side ? null : t.hint.compare
     case 'steps':
       return t.hint.steps
     case 'deck':
@@ -125,6 +125,7 @@ export function Showcase({
   t,
   pace,
   part,
+  from,
   cast,
 }: {
   data: Data
@@ -134,8 +135,12 @@ export function Showcase({
   /** Запись экрана заменяет демо первой главы */
   cast?: CastData | null
   part: 'all' | 'lead' | 'rest'
+  /** Сколько первых глав не показано вовсе */
+  from?: number
 }) {
-  const total = data.blocks.length
+  // Первую главу заменила сцена в шапке: счёт начинается со следующей, а не с «02»
+  const skip = part === 'rest' && from ? from : 0
+  const total = data.blocks.length - skip
   const solo = total === 1
   return (
     <>
@@ -163,14 +168,14 @@ export function Showcase({
                   <div className={styles.headText}>
                     {!solo && !lead && (
                       <span className={styles.n} aria-hidden="true">
-                        {pad(i + 1)}
+                        {pad(i + 1 - skip)}
                       </span>
                     )}
                     {solo ? (
                       h && <span className={styles.label}>{h}</span>
                     ) : (
                       <span className={styles.label}>
-                        {pad(i + 1)} / {pad(total)}
+                        {pad(i + 1 - skip)} / {pad(total)}
                         {h && <span className={styles.hint}> · {h}</span>}
                       </span>
                     )}

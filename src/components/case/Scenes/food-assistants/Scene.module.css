@@ -3,21 +3,40 @@
 }
 
 /*
- * Пять колонок: окно клиента, рельса, дорожки, рельса, окно сотрудника.
- * Первая строка центра - общий разбор, дальше четыре дорожки. Чаты тянутся
- * на все строки, рельсы стоят напротив своей дорожки
+ * 3D-склад во всю ширину. Над станциями их названия, по нижним углам два чата:
+ * лента склада уходит под них, сообщение выезжает из окна и возвращается в него.
+ * Склад снят на чёрном, поэтому сцена тёмная в любой теме
  */
 .stage {
   --accent-c: var(--case-color, var(--accent));
+  --stage: #0a0a0a;
+  --bg-base: #0a0a0a;
+  --bg-elevated: #121212;
+  --bg-subtle: #1a1a1a;
+  --fg-primary: #f5f5f2;
+  --fg-secondary: #a8a8a3;
+  --fg-tertiary: #8c8c88;
+  --fg-inverse: #0a0a0a;
+  --border-hair: rgb(245 245 242 / 0.1);
+  --border-hover: rgb(245 245 242 / 0.24);
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 3.3fr) 56px minmax(0, 4.4fr) 56px minmax(0, 3.3fr);
-  grid-template-rows: auto repeat(4, auto);
-  gap: var(--space-xs) 0;
-  interpolate-size: allow-keywords;
+  grid-template-columns: minmax(0, 27fr) minmax(0, 46fr) minmax(0, 27fr);
+  grid-template-rows: auto 1fr auto;
+  background: var(--stage);
+  color: var(--fg-primary);
+}
+
+:global([data-theme='space']) .stage {
+  --stage: #000;
+}
+
+:global(:is([data-theme='light'], [data-theme='calm'], [data-theme='steel'])) .stage {
+  padding: var(--space-md);
 }
 
 .table {
-  margin-block-start: var(--space-2xl);
+  margin-block-start: var(--space-xl);
   animation: rise var(--dur-reveal) var(--ease-out-expo) 240ms both;
 }
 
@@ -28,27 +47,121 @@
   }
 }
 
-/* Колонка окна не влияет на высоту ряда: её задаёт центр. Окно внутри растёт по содержимому */
-.col {
-  grid-row: 1 / -1;
+.view {
+  position: relative;
+  grid-row: 2 / 4;
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+  margin-block: -44px 72px;
+  overflow: hidden;
+}
+
+/* Края кадра уходят в фон сцены */
+.view::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, var(--stage), transparent 9% 91%, var(--stage)),
+    linear-gradient(to bottom, var(--stage), transparent 8% 78%, var(--stage));
+  pointer-events: none;
+}
+
+.reel {
+  position: absolute;
+  inset: 0;
+}
+
+.film {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 420ms linear;
+}
+
+.film[data-on] {
+  opacity: 1;
+  transition: none;
+}
+
+/* Названия станций стоят над станциями: доли ширины сняты с рендера */
+.lanes {
+  position: relative;
+  z-index: 1;
+  grid-row: 1;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 26fr 25fr 25fr 24fr;
+  padding-block-start: var(--space-sm);
+  list-style: none;
+}
+
+.lane {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 0 18px 0 14px;
+  border-inline-start: 1px solid var(--border-hair);
+  transition: border-color var(--dur-slow) var(--ease-out-quart);
+}
+
+.lane[data-hot],
+.lane[data-all] {
+  border-color: var(--accent-c);
+}
+
+.laneHead {
   display: flex;
-  align-items: flex-start;
+  align-items: baseline;
+  gap: 10px;
+  font-size: var(--type-body);
+  font-weight: 500;
+  color: var(--fg-secondary);
+  transition: color var(--dur-slow) var(--ease-out-quart);
+}
+
+.laneHead b {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono);
+  font-weight: 400;
+  color: var(--fg-tertiary);
+  transition: color var(--dur-slow);
+}
+
+.lane[data-hot] .laneHead,
+.lane[data-all] .laneHead {
+  color: var(--fg-primary);
+}
+
+.lane[data-hot] .laneHead b,
+.lane[data-all] .laneHead b {
+  color: var(--accent-c);
+}
+
+/* Название загорается, когда сообщение доезжает до станции */
+.lane[data-hot],
+.lane[data-hot] .laneHead,
+.lane[data-hot] .laneHead b {
+  transition-delay: 800ms;
+}
+
+.out {
+  font-size: var(--type-body-sm);
+  line-height: 1.35;
+  color: var(--fg-tertiary);
+}
+
+.col {
+  position: relative;
+  z-index: 1;
+  grid-row: 3;
+  align-self: end;
   min-inline-size: 0;
-  contain: size;
-}
-
-.chat {
-  flex: 1;
-  min-block-size: 300px;
-  max-block-size: 100%;
-  block-size: auto;
-  transition:
-    block-size 500ms var(--ease-out-quart),
-    opacity var(--dur-slow) var(--ease-out-quart);
-}
-
-.old {
-  opacity: 0.6;
+  background: var(--stage);
 }
 
 .left {
@@ -56,31 +169,39 @@
 }
 
 .right {
-  grid-column: 5;
+  grid-column: 3;
 }
 
-.lane[data-last] {
-  min-block-size: 150px;
+.chat {
+  block-size: 340px;
+  transition: opacity var(--dur-slow) var(--ease-out-quart);
 }
 
-/* Общий разбор: что понял бот и что записал в лид */
+.old {
+  opacity: 0.6;
+}
+
+/* Общий разбор под воротами: что понял бот и что записал в лид */
 .head {
   position: relative;
-  grid-column: 3;
-  grid-row: 1;
+  z-index: 1;
+  grid-row: 3;
+  grid-column: 2;
+  align-self: end;
   display: grid;
   align-content: start;
   gap: 6px;
-  padding: 14px 104px 14px 16px;
-  border: 1px solid var(--border-hair);
-  background: var(--bg-subtle);
+  min-block-size: 124px;
+  margin-inline: var(--space-md);
+  padding: 14px 104px 0 16px;
+  border-inline-start: 1px solid var(--accent-c);
 }
 
 .logo {
   --logo-size: 30px;
   position: absolute;
   inset-block-start: 12px;
-  inset-inline-end: 14px;
+  inset-inline-end: 0;
   color: var(--fg-primary);
 }
 
@@ -105,152 +226,11 @@
   font-family: var(--font-mono);
   font-size: var(--type-mono-sm);
   line-height: 1.4;
-  color: var(--fg-tertiary);
-}
-
-.lead[data-on] {
   color: var(--accent-c);
 }
 
-/* Дорожка: ряд из рельсы, карточки и рельсы; ряд растворяется в сетке сцены */
-.laneRow {
-  display: contents;
-}
-
-.railL,
-.railR {
-  grid-row: var(--row);
-}
-
-.railL {
-  grid-column: 2;
-}
-
-.railR {
-  grid-column: 4;
-  transform: scaleX(-1);
-}
-
-.rail {
-  position: relative;
-  align-self: center;
-  block-size: 9px;
-}
-
-.rail::before {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: 4px;
-  block-size: 1px;
-  background: var(--border-hair);
-  transition: background var(--dur-base);
-}
-
-.rail[data-hot]::before,
-.rail[data-all]::before {
-  background: var(--accent-c);
-}
-
-.rail i {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  inline-size: 9px;
-  block-size: 9px;
-  background: var(--accent-c);
-  opacity: 0;
-}
-
-/* Запрос едет к дорожке, на полпути ответ разворачивается обратно */
-.rail[data-hot] i {
-  animation: ride 2200ms var(--ease-in-out) both;
-}
-
-@keyframes ride {
-  0% {
-    inset-inline-start: 0;
-    opacity: 0;
-  }
-
-  6% {
-    opacity: 1;
-  }
-
-  34% {
-    inset-inline-start: calc(100% - 9px);
-    opacity: 1;
-  }
-
-  50% {
-    inset-inline-start: calc(100% - 9px);
-    opacity: 1;
-  }
-
-  80% {
-    inset-inline-start: 0;
-    opacity: 1;
-  }
-
-  100% {
-    inset-inline-start: 0;
-    opacity: 0;
-  }
-}
-
-.lane {
-  position: relative;
-  min-block-size: 116px;
-  grid-column: 3;
-  grid-row: var(--row);
-  display: grid;
-  align-content: center;
-  gap: 4px;
-  min-inline-size: 0;
-  padding: 12px 16px 14px;
-  overflow: hidden;
-  border: 1px solid var(--border-hair);
-  background: var(--bg-elevated);
-  transition:
-    border-color var(--dur-slow) var(--ease-out-quart),
-    background var(--dur-slow) var(--ease-out-quart);
-}
-
-.lane[data-hot] {
-  border-color: var(--accent-c);
-  background: color-mix(in oklab, var(--accent-c) 9%, var(--bg-elevated));
-}
-
-.lane[data-all] {
-  border-color: color-mix(in oklab, var(--accent-c) 60%, var(--border-hair));
-}
-
-.laneHead {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  font-size: var(--type-body-sm);
-  font-weight: 600;
-  color: var(--fg-primary);
-}
-
-.laneHead b {
-  font-family: var(--font-mono);
-  font-size: var(--type-mono);
-  font-weight: 400;
-  color: var(--fg-tertiary);
-  transition: color var(--dur-slow);
-}
-
-.lane[data-hot] .laneHead b,
-.lane[data-all] .laneHead b {
-  color: var(--accent-c);
-}
-
-.out {
-  font-size: var(--type-body-sm);
-  line-height: 1.35;
-  color: var(--fg-secondary);
+.lead:empty {
+  display: none;
 }
 
 .tags {
@@ -261,51 +241,11 @@
 
 .tags em {
   padding: 2px 8px;
-  border: 1px solid var(--border-hair);
+  border: 1px solid var(--border-hover);
   font-family: var(--font-mono);
   font-size: var(--type-mono-sm);
   font-style: normal;
-  color: var(--fg-tertiary);
-  transition:
-    color var(--dur-slow),
-    border-color var(--dur-slow);
-}
-
-.lane[data-hot] .tags em {
-  border-color: var(--border-hover);
   color: var(--fg-secondary);
-}
-
-.card {
-  font-family: var(--font-mono);
-  font-size: var(--type-mono-sm);
-  line-height: 1.4;
-  color: var(--fg-tertiary);
-  transition: color var(--dur-slow);
-}
-
-.lane[data-hot] .card {
-  color: var(--accent-c);
-}
-
-/* Полоса загорается слева направо, когда запрос доехал */
-.sweep {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  block-size: 2px;
-  background: var(--accent-c);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-.lane[data-hot] .sweep {
-  animation: sweep 900ms var(--ease-out-expo) 700ms both;
-}
-
-.lane[data-all] .sweep {
-  transform: scaleX(1);
-  opacity: 0.5;
 }
 
 /* Под сценой: подпись шага слева, панель справа, пометка про имитацию ниже */
@@ -336,40 +276,26 @@
   margin-block-start: 0;
 }
 
-@keyframes sweep {
-  to {
-    transform: scaleX(1);
-  }
-}
-
-/* Планшет: два окна рядом сверху, ниже разбор и дорожки в ширину */
+/* Планшет: склад во всю ширину, под ним два окна и разбор */
 @media (max-width: 1099px) {
   .stage {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto repeat(4, auto);
-    gap: var(--space-xs);
-    block-size: auto;
+    grid-template-rows: auto auto auto auto;
+    column-gap: var(--space-xs);
+  }
+
+  .view {
+    grid-row: 2;
+    margin-block: -20px 0;
+  }
+
+  .out {
+    display: none;
   }
 
   .left,
   .right {
-    grid-row: 1;
-    contain: none;
-    display: block;
-  }
-
-  .chat {
-    max-block-size: 420px;
-    block-size: auto;
-  }
-
-  .lane,
-  .lane[data-last] {
-    min-block-size: 0;
-  }
-
-  .left {
-    grid-column: 1;
+    grid-row: 3;
   }
 
   .right {
@@ -377,18 +303,9 @@
   }
 
   .head {
+    grid-row: 4;
     grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  .railL,
-  .railR {
-    display: none;
-  }
-
-  .lane {
-    grid-column: 1 / -1;
-    grid-row: calc(var(--row) + 1);
+    margin: var(--space-sm) 0 0;
   }
 
   .under {
@@ -400,51 +317,92 @@
   }
 }
 
-/* Телефон: окна по очереди, то, что пишет сейчас; дорожки в столбик */
+/* Телефон: склад шире экрана и едет к станции, название станции поверх, ниже окно того, кто пишет */
 @media (max-width: 767px) {
   .table {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
     margin-block-start: var(--space-lg);
   }
 
-  /* Порядок на телефоне: окно чата, подпись с панелью, разбор, дорожки */
   .stage {
-    display: contents;
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: calc(-1 * var(--bleed));
+    padding: 0 var(--bleed) !important;
   }
 
-  .left,
-  .right {
-    order: 1;
+  .view {
+    grid-row: 1;
+    aspect-ratio: auto;
+    block-size: 398px;
+    margin: 0 calc(-1 * var(--bleed));
   }
 
-  .under {
-    order: 2;
-    margin-block-start: var(--space-xs);
+  .view::after {
+    background: linear-gradient(to bottom, var(--stage), transparent 20% 84%, var(--stage));
   }
 
-  .head {
-    order: 3;
-    margin-block-start: var(--space-xs);
+  /* 180 % ширины экрана: видно станцию, ворота и ленту между ними */
+  .reel {
+    inset: 54px auto auto 0;
+    inline-size: 180%;
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+    mask-image: linear-gradient(to bottom, #000 78%, transparent 98%);
+    transform-origin: 0 0;
+    transform: translateX(-22.2%);
+    transition: transform 1100ms var(--ease-in-out);
+  }
+
+  .reel[data-pan='0'] {
+    transform: translateX(0);
+  }
+
+  .reel[data-pan='1'] {
+    transform: translateX(-9%);
+  }
+
+  .reel[data-pan='2'] {
+    transform: translateX(-35.4%);
+  }
+
+  .reel[data-pan='3'] {
+    transform: translateX(-44.4%);
+  }
+
+  /* Итог: камера отъезжает, склад виден целиком */
+  .reel[data-pan='all'] {
+    transform: translateY(64px) scale(0.5556);
+  }
+
+  .lanes {
+    grid-row: 1;
+    grid-column: 1;
+    align-self: start;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block-start: var(--space-xs);
   }
 
   .lane {
-    order: 4;
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity var(--dur-slow) var(--ease-out-quart);
+  }
+
+  .lane[data-hot] {
+    opacity: 1;
+  }
+
+  .out {
+    display: block;
   }
 
   .left,
   .right {
     grid-column: 1;
-    grid-row: 1;
-    contain: none;
-    display: block;
+    grid-row: 2;
   }
 
   .chat {
-    block-size: 380px;
-    min-block-size: 380px;
-    max-block-size: 380px;
+    block-size: 340px;
     opacity: 1 !important;
   }
 
@@ -453,35 +411,21 @@
     display: none;
   }
 
-  .lane {
-    padding-block: 10px;
+  .head {
+    grid-row: 3;
+    grid-column: 1;
+    min-block-size: 132px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .table,
-  .log,
-  .rail[data-hot] i,
-  .lane[data-hot] .sweep {
+  .log {
     animation: none;
   }
 
-  .chat {
+  .chat,
+  .reel {
     transition: none;
-  }
-
-  .lane[data-hot] .sweep {
-    transform: scaleX(1);
-  }
-
-  .rail[data-hot] i {
-    opacity: 0;
-  }
-}
-
-/* Узкий телефон: журнал и «лид» в шапке переносятся на лишнюю строку (замер 360 и 390), место держим под неё */
-@media (max-width: 560px) {
-  .head {
-    min-block-size: 112px;
   }
 }

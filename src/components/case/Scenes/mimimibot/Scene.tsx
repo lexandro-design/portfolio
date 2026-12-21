@@ -217,7 +217,7 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
             ))}
           </div>
 
-          <div ref={phone} className={styles.phone}>
+          <div ref={phone} className={styles.phone} data-lead={(step === 0 && (play.stopped || n < 4)) || undefined}>
             <Chat
               skin="tg"
               title={d.chat.title}
@@ -284,7 +284,7 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
                     </span>
                     <span className={styles.said}>{said(d.done.text)}</span>
                   </Msg>
-                  <Pad rows={[{ items: d.done.keys, stack: true, pressed: now(4) }]} />
+                  {shown === 4 && <Pad rows={[{ items: d.done.keys, stack: true, pressed: now(4) }]} />}
                 </>
               )}
               {shown >= 5 && (

@@ -58,6 +58,13 @@
   margin-inline: auto;
 }
 
+/* ПРО-СОФТ: белые экраны подряд сливались, каждый второй стоит на поле цвета кейса */
+:global([data-scene='prosoft']) .root[data-variant='one'] .item:nth-child(even) .media {
+  max-inline-size: none !important;
+  padding: clamp(16px, 5vw, 72px);
+  background: color-mix(in oklab, var(--case-color) 62%, #04102b);
+}
+
 /* Лист спрайтов: на плашке, в родном размере по центру */
 .root[data-variant='sheet'] .media {
   padding: var(--space-md);

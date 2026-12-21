@@ -3,7 +3,8 @@
 import { Fragment } from 'react'
 import type { SceneProps } from '../types'
 import { Back, Brief, Cap, Chat, Controls, Facts, Lead, Meta, Mono, Msg, Note, Reveal, Sys, Title, Typing, usePlay } from '../kit'
-import { beat, marksOf, schedule, useBeats } from '../packaging-bots/useBeats'
+import { beat, marksOf, useBeats } from '../packaging-bots/useBeats'
+import { Film } from './Film'
 import scene from '../Scene.module.css'
 import styles from './Scene.module.css'
 import { ClientLogo } from '@/components/ui/ClientLogo'
@@ -32,8 +33,13 @@ type Data = {
 }
 
 /** Шаги: телефон клиента, каталог, база знаний, готовый ответ, сотрудник, передача менеджеру, итог */
-const SPANS = [3600, 3000, 3000, 3000, 3000, 4200, 3000]
+const SPANS = [5200, 4600, 4600, 4600, 4600, 6600, 3400]
 
+/** Когда появляется каждая реплика, мс: ответ приходит, когда сообщение вернулось со склада по ленте */
+const TIMES = [[0, 3100, 4100], [0, 2800], [0, 2800], [0, 2800], [0, 2800], [0, 2400, 2600, 3750, 4900], []]
+
+/** Пятый шаг: с этой секунды сообщение едет уже к менеджеру, а не в каталог */
+const TO_MANAGER = 3750
 
 const pad = (n: number) => String(n + 1).padStart(2, '0')
 
@@ -63,10 +69,10 @@ function feed(steps: Step[], step: number, side: 'left' | 'right', fresh: string
 }
 
 /**
- * Один мозг, два окна. По краям два чата: клиент пишет Андрею, сотрудник
- * пишет Софье. Между ними общий разбор запроса и четыре дорожки: каталог,
- * база знаний, готовый ответ, менеджер. Запрос уезжает из своего окна по
- * рельсе к дорожке, дорожка загорается, ответ возвращается в тот же чат
+ * Один склад, два окна. По краям два чата: клиент пишет Андрею, сотрудник
+ * пишет Софье. Сообщение выезжает из окна на ленту 3D-склада, проходит ворота
+ * разбора и сворачивает к своей станции: стеллаж каталога, картотека базы
+ * знаний, пресс готовых ответов, стол менеджера. Ответ приезжает обратно в тот же чат
  */
 export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
   const d = data as unknown as Data
@@ -80,10 +86,14 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
 
   const act = cur.who === 'right' ? 'right' : 'left'
   const curLines = (cur[act] ?? []) as Line[]
-  const times = schedule(curLines.map((m) => m.k))
+  const times = TIMES[step]
   const clock = useBeats(step, play.inView && !play.stopped, curLines.flatMap((m, i) => marksOf(times[i], m.k === 'in')))
   const beats = curLines.map((m, i) => beat(clock, times[i], m.k === 'in'))
   const typing = beats.some((b) => b.typing || b.leaving)
+  // Передача менеджеру: сначала две поездки в каталог, потом дорожка человека
+  // Номер появляется в лиде, когда клиент его прислал
+  const known = step > 0 || clock >= TIMES[0][2]
+  const lane = step === 5 && clock < TO_MANAGER ? 0 : cur.lane
 
   const side = (s: 'left' | 'right') => {
     const dim = !all && cur.who !== s
@@ -125,15 +135,6 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
     )
   }
 
-  const rail = (i: number, s: 'l' | 'r') => {
-    const hot = cur.lane === i && cur.who === (s === 'l' ? 'left' : 'right')
-    return (
-      <span key={`${s}${i}-${hot ? step : 'x'}`} className={`${styles.rail} ${s === 'l' ? styles.railL : styles.railR}`} data-hot={hot || undefined} data-all={all || undefined} aria-hidden="true">
-        <i />
-      </span>
-    )
-  }
-
   return (
     <header ref={ref} className={`${scene.scene} ${styles.root}`}>
       <div className="container">
@@ -143,42 +144,42 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
 
         <div className={styles.table}>
         <div className={styles.stage} data-who={cur.who} data-final={all || undefined}>
-          {side('left')}
-
-          <div className={styles.head}>
-            {item.logo && <ClientLogo logo={item.logo} className={styles.logo} />}
-            <Mono>{d.head.title}</Mono>
-            <p key={step} className={styles.log}>
-              {all ? d.head.all : cur.log || d.head.idle}
-            </p>
-            <span className={styles.lead} data-on={cur.lead ? true : undefined}>
-              {cur.lead}
-            </span>
+          <div className={styles.view}>
+            <Film step={step} run={play.playing} pan={all ? 'all' : lane < 0 ? 'mid' : String(lane)} />
           </div>
 
-          {d.lanes.map((l, i) => {
-            const hot = cur.lane === i
-            return (
-              <div key={l.label} className={styles.laneRow} style={{ ['--row' as string]: i + 2 }}>
-                {rail(i, 'l')}
-                <div className={styles.lane} data-hot={hot || undefined} data-all={all || undefined} data-last={i === d.lanes.length - 1 || undefined}>
+          <ol className={styles.lanes}>
+            {d.lanes.map((l, i) => {
+              const hot = lane === i
+              return (
+                <li key={l.label} className={styles.lane} data-hot={hot || undefined} data-all={all || undefined}>
                   <span className={styles.laneHead}>
                     <b>{pad(i)}</b>
                     {l.label}
                   </span>
                   <span className={styles.out}>{l.out}</span>
-                  <span className={styles.tags}>
-                    {l.tags.map((g) => (
-                      <em key={g}>{g}</em>
-                    ))}
-                  </span>
-                  {l.card && <span className={styles.card}>{l.card}</span>}
-                  <i key={hot ? step : 'x'} className={styles.sweep} aria-hidden="true" />
-                </div>
-                {rail(i, 'r')}
-              </div>
-            )
-          })}
+                </li>
+              )
+            })}
+          </ol>
+
+          {side('left')}
+
+          <div className={styles.head}>
+            {item.logo && <ClientLogo logo={item.logo} className={styles.logo} />}
+            <Mono>{d.head.title}</Mono>
+            <p key={`${step}${known}`} className={styles.log}>
+              {all ? d.head.all : (known && cur.log) || d.head.idle}
+            </p>
+            <span className={styles.lead} data-on={cur.lead ? true : undefined}>
+              {known && cur.lead}
+            </span>
+            <span className={styles.tags}>
+              {(d.lanes[lane]?.tags ?? []).map((g) => (
+                <em key={g}>{g}</em>
+              ))}
+            </span>
+          </div>
 
           {side('right')}
         </div>

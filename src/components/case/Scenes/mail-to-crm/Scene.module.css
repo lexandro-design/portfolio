@@ -602,20 +602,27 @@
     order: 4;
   }
 
+  /* Четыре письма видны сразу, сеткой два на два: ничего не уходит за край */
   .ribbon {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-  }
-
-  .ribbon::-webkit-scrollbar {
-    display: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .mail {
-    flex: 0 0 72%;
-    scroll-snap-align: start;
+    align-content: start;
+    padding: 12px 10px 12px 24px;
+  }
+
+  .mail:nth-child(2n) {
+    border-inline-end: 0;
+  }
+
+  .mail:nth-child(n + 3) {
+    border-block-start: 1px solid var(--border-hair);
+  }
+
+  .dot {
+    inset-inline-start: 10px;
+    inset-block-start: 18px;
   }
 
   /* Ниже 768 строки переносятся плотнее: высота растёт к узкому экрану (замер 390 и 767) */

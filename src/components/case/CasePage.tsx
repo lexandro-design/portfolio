@@ -115,7 +115,7 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
         ) : (
           <>
             {(WHOLE.has(slug) || show.blocks.length > 1) && (
-              <Showcase data={show} item={item} t={t.case.show} pace={pace} part={WHOLE.has(slug) ? 'all' : 'rest'} />
+              <Showcase data={show} item={item} t={t.case.show} pace={pace} part={WHOLE.has(slug) ? 'all' : 'rest'} from={1} />
             )}
             <CaseBody item={item} t={t.case} used={used} />
           </>

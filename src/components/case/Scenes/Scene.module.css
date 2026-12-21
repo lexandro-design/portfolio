@@ -2,7 +2,7 @@
 .scene {
   position: relative;
   overflow: hidden;
-  padding-block: var(--space-2xl) var(--space-xl);
+  padding-block: var(--space-lg) var(--space-xl);
 }
 
 .scene > :global(.container) {

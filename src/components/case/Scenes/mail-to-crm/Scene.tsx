@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { SceneProps } from '../types'
 import { Back, Brief, Cap, Controls, Facts, Lead, Meta, Mono, Note, Progress, Reveal, Title, usePlay } from '../kit'
 import scene from '../Scene.module.css'
@@ -42,15 +42,6 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
   }, [step])
   const late = settled === step
 
-  // На узком экране лента листается: активное письмо подкатываем в поле зрения
-  const ribbon = useRef<HTMLOListElement>(null)
-  useEffect(() => {
-    const el = ribbon.current
-    const tile = el?.children[Math.min(step, 3)] as HTMLElement | undefined
-    if (!el || !tile || el.scrollWidth <= el.clientWidth) return
-    el.scrollTo({ left: tile.offsetLeft - el.offsetLeft, behavior: 'smooth' })
-  }, [step])
-
   const active = step <= 3 ? step : -1
   const final = step === 4
   // Письмо i разобрано, когда прошёл его шаг (или ответ уже дошёл до сделки)
@@ -73,7 +64,7 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
               <Mono>{d.inbox.title}</Mono>
               <span className={styles.sub}>{d.inbox.sub}</span>
             </div>
-            <ol ref={ribbon} className={styles.ribbon}>
+            <ol className={styles.ribbon}>
               {d.letters.map((l, i) => (
                 <li
                   key={l.subject}

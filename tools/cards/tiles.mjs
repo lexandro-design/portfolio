@@ -14,6 +14,9 @@ const W = 1216
 const H = 860
 const SIDE = 88
 const TOP = 148
+/* У чатов окно выше: в него входят только целые сообщения */
+const CHAT_TOP = 96
+const CHAT_W = 860
 const LOCALES = ['ru', 'en', 'zh', 'ja']
 const LIVE = '#2f9e6e'
 
@@ -45,19 +48,18 @@ const SITES = {
  * Четыре разбора /ai/ (haiku, ai-office, lead-agent, rag-mentor) собирает ai-tiles.mjs */
 const SCENES = {
   'fitness-bot': { step: 2, chat: true },
-  'food-assistants': { step: 2, chat: true },
   'packaging-bots': { step: 2, chat: true },
   'team-reports': { step: 1, chat: true },
   'uni-bot': { step: 3, chat: true },
   'dice-bots': { step: 4, chat: true },
   'tg-assistant': { step: 1, chat: true },
-  'channel-pipeline': { step: 3, chat: true },
+  'channel-pipeline': { step: 3, chat: true, w: 580, tall: 560 },
   /* Вместо постановочных фото: переписка из демо кейса */
   'resort-bot': { step: 3, chat: true },
-  /* Переписка с ботом вместо веера сгенерированных портретов */
-  mimimibot: { step: 2, chat: true, crop: 2 },
+  /* Два телефона из сцены: селфи отправлены, кадр готов. Корпус целиком, со скруглёнными углами */
+  mimimibot: { steps: [2, 4], phones: true },
   'art-school': { step: 3, chat: true },
-  'salon-booking': { step: 2, chat: true },
+  'salon-booking': { step: 2, chat: true, tall: 460 },
   'mail-to-crm': { step: 2, sel: '[class*="__board"]' },
   'media-to-rag': { step: 3, sel: '[class*="__cards"]' },
   'brain-search': { sel: FLOW },
@@ -99,6 +101,9 @@ html,body{width:${W}px;height:${H}px;overflow:hidden}
 .win img{display:block;width:100%}
 .top,.low{background-repeat:no-repeat;background-size:100% auto}
 .top{background-position:top}.low{position:absolute;inset:var(--hdr) 0 40px;background-position:bottom}
+.chat{top:${CHAT_TOP}px;left:${(W - CHAT_W) / 2}px;right:${(W - CHAT_W) / 2}px}.chat .low{inset-block-end:40px}
+.phone{position:absolute;width:440px;overflow:hidden;border-radius:32px;box-shadow:0 0 0 7px #08090c,0 0 0 9px #a4a8ad,0 50px 110px -10px rgb(0 0 0/.65),0 12px 30px rgb(0 0 0/.3)}
+.phone img{display:block;width:100%}
 .fit{bottom:64px;border-radius:20px;display:grid;place-items:center}.fit img{width:100%;height:100%;object-fit:contain}
 .wall{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#0b0c10}
 .wall img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
@@ -154,7 +159,38 @@ async function wide(vw) {
   return c
 }
 
+/** Телефоны рядом: каждый шаг сцены отдельным снимком, углы скругляет сама плитка */
+async function phones(slug, s, locale, ctx) {
+  const shots = []
+  for (const step of s.steps) {
+    const p = await ctx.newPage()
+    await p.goto(`${base}${locale === 'ru' ? '' : `${locale}/`}cases/${slug}/`, { waitUntil: 'load' })
+    await p.waitForTimeout(700)
+    await p.locator('[data-scene] ol button[aria-label]').nth(step).click({ timeout: 4000 })
+    await p.waitForTimeout(2600)
+    const l = p.locator(CHAT).first()
+    await l.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    /* Корпус ниже настоящего: оба телефона входят в плитку целиком, вместе со строкой ввода */
+    await p.addStyleTag({ content: `${CHAT}{block-size:644px!important}` })
+    await p.addStyleTag({ content: 'body > *:not(main), header[class*="Header"], [class*="ProgressBar"] { visibility: hidden !important }' })
+    await p.waitForTimeout(400)
+    await l.evaluate((root) => {
+      const ol = root.querySelector('ol')
+      const edge = ol.getBoundingClientRect().top
+      ;[...ol.children].forEach((e) => {
+        if (e.getBoundingClientRect().top < edge - 6) e.style.visibility = 'hidden'
+      })
+    })
+    shots.push(data(await l.screenshot()))
+    await p.close()
+  }
+  const at = ['left:128px;top:102px', 'right:128px;top:28px']
+  const body = shots.map((u, i) => `<div class="phone" style="${at[i]}"><img src="${u}"></div>`).join('')
+  await render(slug, page(slug, body), locale === 'ru' ? 'tile' : `tile-${locale}`)
+}
+
 async function scene(slug, s, locale, ctx) {
+  if (s.phones) return phones(slug, s, locale, ctx)
   const own = s.vw ? await wide(s.vw) : null
   const p = await (own ?? ctx).newPage()
   await p.goto(`${base}${locale === 'ru' ? '' : `${locale}/`}cases/${slug}/`, { waitUntil: 'load' })
@@ -167,8 +203,26 @@ async function scene(slug, s, locale, ctx) {
     await p.waitForTimeout(5000)
   }
   const l = p.locator(s.chat ? CHAT : s.sel).first()
+  /* tall — на телефоне окно чата ниже плитки: дотянуть, иначе шапка попадёт в кадр дважды */
+  if (s.tall) await p.addStyleTag({ content: `${CHAT}{block-size:${s.tall}px!important}` })
   await l.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }))
   await p.waitForTimeout(500)
+  /* Чат: видны последние сообщения, которые входят в окно целиком; обрезанных шапкой нет */
+  const head = s.chat
+    ? await l.evaluate((root, [room, width]) => {
+        const k = width / root.getBoundingClientRect().width
+        const top = root.firstElementChild
+        const hdr = Math.round(top.getBoundingClientRect().height * k)
+        const items = [...root.querySelector('ol').children]
+        const end = items.at(-1).getBoundingClientRect().bottom
+        const free = (room - hdr) / k - 16
+        items.slice(0, -1).forEach((e) => {
+          if (end - e.getBoundingClientRect().top > free - 8) e.style.visibility = 'hidden'
+        })
+        return { hdr, over: Math.round(end - items.at(-1).getBoundingClientRect().top - free) }
+      }, [H - CHAT_TOP, s.w ?? CHAT_W])
+    : null
+  if (head?.over > 0) console.log('последнее сообщение выше окна', slug, locale, head.over)
   /* У живой схемы сверху пустое поле под анимацию: срезать до первой строки с текстом */
   const clip =
     s.sel === FLOW
@@ -190,17 +244,15 @@ async function scene(slug, s, locale, ctx) {
   await p.close()
   await own?.close()
   const url = data(buf)
-  const hdr = 150
-  /* crop — срезать рамку телефона по краям кадра, в процентах ширины */
-  const edge = s.crop ? `;background-size:${100 + s.crop * 2}% auto;background-position-x:50%` : ''
+  const hdr = head?.hdr ?? 150
   const body = s.chat
-    ? `<div class="win" style="--hdr:${hdr}px;background:#101114"><div class="top" style="height:${hdr}px;background-image:url(${url})${edge}"></div><div class="low" style="background-image:url(${url})${edge}"></div></div>`
+    ? `<div class="win chat" style="${s.w ? `left:${(W - s.w) / 2}px;right:${(W - s.w) / 2}px;` : ''}--hdr:${hdr}px;background:#101114"><div class="top" style="height:${hdr}px;background-image:url(${url})"></div><div class="low" style="background-image:url(${url})"></div></div>`
     : `<div class="win${s.sel === FLOW ? ' fit' : ''}" style="background:#101114"><img src="${url}"></div>`
   await render(slug, page(slug, body), locale === 'ru' ? 'tile' : `tile-${locale}`)
 }
 
-/* Обложки подборки собирает stage.mjs, обложка игры приходит готовой из её арта: здесь их не перезаписывать */
-const STAGED = ['prosoft', 'garden-td', 'otrx', 'meeting-rooms', 'osq', 'svarnoy52', 'prof-study', 'reckon']
+/* Обложки подборки собирает stage.mjs, обложки игры и дистрибьютора приходят готовыми из арта и 3D-сцены: здесь их не перезаписывать */
+const STAGED = ['prosoft', 'garden-td', 'food-assistants', 'otrx', 'meeting-rooms', 'osq', 'svarnoy52', 'prof-study', 'reckon']
 const want = (s) => !STAGED.includes(s) && (!only.length || only.includes(s))
 for (const [slug, s] of Object.entries(SITES)) if (want(slug)) await site(slug, s)
 for (const [slug, n] of Object.entries(WALL)) if (want(slug)) await wall(slug, n)

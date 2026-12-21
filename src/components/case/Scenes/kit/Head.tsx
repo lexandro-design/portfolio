@@ -30,7 +30,7 @@ export function Meta({ item, meta, className }: Pick<SceneProps, 'item' | 'meta'
       </span>
       <span className={hero.metaEnd}>
         {item.logo && <ClientLogo logo={item.logo} label={item.client} className={hero.logo} />}
-        {item.year}
+        <span data-year>{item.year}</span>
       </span>
     </div>
   )

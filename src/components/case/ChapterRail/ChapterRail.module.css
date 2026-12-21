@@ -58,7 +58,7 @@
 
 /* Название главы — по наведению: рельс стоит в поле справа и не наезжает на демо */
 .title {
-  max-inline-size: 220px;
+  max-inline-size: 340px;
   padding: 6px 10px;
   background: var(--bg-elevated);
   font-size: 13px;
