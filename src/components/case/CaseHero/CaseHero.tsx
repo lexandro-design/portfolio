@@ -1,10 +1,12 @@
 import Link from 'next/link'
 import type { Case } from '@/content/cases'
 import type { Flow } from '@/content/flows'
+import { getStage } from '@/content/stage'
 import type { Dict } from '@/i18n/dict'
 import { Arrow } from '@/components/ui/Arrow'
 import { ClientLogo } from '@/components/ui/ClientLogo'
 import { FlowCard } from '@/components/ui/FlowCard'
+import { HeroStage } from '../HeroStage'
 import styles from './CaseHero.module.css'
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -26,8 +28,8 @@ type Props = {
 /**
  * Шапка кейса: назад, мета, заголовок, лид и оглавление глав, факты строкой.
  * У автоматизаций справа вместо оглавления крутится схема «как работает».
- * Большой обложки нет: первым кадром работает сама первая глава, так
- * страница не начинается с «одной большой картинки»
+ * У дизайн-кейсов рядом с лидом объёмная сцена из экранов (content/stage.ts):
+ * работа видна на первом экране, оглавление уходит строкой под неё
  */
 export function CaseHero({ item, index, total, t, directions, back, chapters, flow }: Props) {
   const facts = [
@@ -54,8 +56,10 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
     </nav>
   )
 
+  const stage = getStage(item.slug)
+
   return (
-    <header className={styles.hero}>
+    <header className={styles.hero} data-stage={stage ? (stage.film ? 'film' : '3d') : undefined}>
       <div className="container">
         <Link href={back.href} className={styles.back}>
           <Arrow dir="left" />
@@ -77,7 +81,7 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
           <span className={styles.tagline}>{item.tagline}</span>
         </h1>
 
-        <div className={styles.intro} data-flow={flow ? '' : undefined}>
+        <div className={styles.intro} data-flow={flow ? '' : undefined} data-stage={stage ? '' : undefined}>
           <div className={styles.lead}>
             <p>{item.lead}</p>
             {item.credit && (
@@ -90,7 +94,11 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
             {flow && toc}
           </div>
 
-          {flow ? (
+          {stage ? (
+            <div className={styles.stage}>
+              <HeroStage stage={stage} label={`${item.title}: ${item.tagline}`} />
+            </div>
+          ) : flow ? (
             <div className={styles.flow}>
               <FlowCard flow={flow} size="big" />
             </div>
@@ -98,6 +106,8 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
             toc
           )}
         </div>
+
+        {stage && toc}
 
         <dl className={styles.facts}>
           {facts.map((f) => (

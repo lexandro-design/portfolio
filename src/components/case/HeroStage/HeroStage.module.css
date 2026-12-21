@@ -1,0 +1,286 @@
+/* Ширина сцены 1000 единиц, всё внутри считается от неё */
+.root {
+  container-type: inline-size;
+  inline-size: 100%;
+}
+
+.view {
+  --u: calc(100cqi / 1000);
+  position: relative;
+  block-size: calc(var(--h) * var(--u));
+  perspective: calc(1900 * var(--u));
+}
+
+.world,
+.plane,
+.lift {
+  transform-style: preserve-3d;
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(calc(var(--tx) - var(--my, 0) * 4deg)) rotateY(calc(var(--ty) + var(--mx, 0) * 6deg)) rotateZ(var(--tz));
+  animation: assemble 1.5s var(--ease-out-expo) both;
+}
+
+/* Экран сначала лежит плашмя к зрителю, потом разворачивается в объём */
+@keyframes assemble {
+  from {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+}
+
+.plane {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translateZ(var(--z)) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
+  animation: come 1.5s var(--ease-out-expo) calc(var(--i) * 90ms) both;
+}
+
+@keyframes come {
+  from {
+    transform: translateZ(0);
+  }
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--r);
+  background-color: #fff;
+  background-repeat: no-repeat;
+}
+
+/* Прозрачность только у самого кадра: на плоскости она сплющила бы объём */
+.plane > .face {
+  animation: show 0.7s var(--ease-out-quart) calc(var(--i) * 90ms) both;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+.plane[data-dim] > .face {
+  filter: brightness(0.62);
+}
+
+.body {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r);
+}
+
+.plane > .body:last-of-type {
+  box-shadow: 0 calc(40 * var(--u)) calc(90 * var(--u)) rgb(0 0 0 / 0.45);
+}
+
+/* Поднятый кусок экрана */
+.lift {
+  position: absolute;
+  transform: translateZ(var(--z));
+  animation: lift 1.2s var(--ease-out-expo) calc(420ms + var(--i) * 45ms) both;
+}
+
+@keyframes lift {
+  from {
+    transform: translateZ(0.5px);
+  }
+}
+
+.lift > .face {
+  box-shadow: 0 calc(10 * var(--u)) calc(34 * var(--u)) rgb(10 20 50 / 0.28);
+}
+
+.lift[data-solid] > .face {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* След на экране под поднятым куском: без него содержимое видно дважды */
+.hole {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r);
+  transform: translateZ(calc(var(--z) * -1 + 2px));
+}
+
+/* Торцы бруска: правый и нижний, их видно при повороте сцены */
+.sideX,
+.sideL,
+.sideY {
+  position: absolute;
+  backface-visibility: visible;
+}
+
+.sideX {
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: var(--z);
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg);
+  filter: brightness(0.72);
+}
+
+.sideL {
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--z);
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+  filter: brightness(0.86);
+}
+
+.sideY {
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: var(--z);
+  transform-origin: 50% 100%;
+  transform: rotateX(90deg);
+}
+
+/* Линия проверки едет вниз и открывает второй кадр: был «не пройдена», стал «пройдена» */
+.next,
+.nextLast {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+}
+
+.next {
+  animation: wipe 9s linear 1.6s infinite both;
+}
+
+.nextLast {
+  animation: flip 9s linear 1.6s infinite both;
+}
+
+.scan {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: calc(3 * var(--u));
+  background: var(--case-color);
+  box-shadow: 0 0 calc(26 * var(--u)) calc(6 * var(--u)) var(--case-color);
+  animation: scan 9s linear 1.6s infinite both;
+}
+
+@keyframes wipe {
+  0%,
+  8% {
+    clip-path: inset(0 0 100% 0);
+  }
+  38%,
+  94% {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0);
+    opacity: 0;
+  }
+}
+
+@keyframes flip {
+  0%,
+  37% {
+    opacity: 0;
+  }
+  39%,
+  94% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes scan {
+  0%,
+  7% {
+    opacity: 0;
+    inset-block-start: 0;
+  }
+  8% {
+    opacity: 1;
+    inset-block-start: 0;
+  }
+  38% {
+    opacity: 1;
+    inset-block-start: 100%;
+  }
+  39%,
+  100% {
+    opacity: 0;
+    inset-block-start: 100%;
+  }
+}
+
+/* Готовый ролик: в тёмной теме его края растворяются в фоне страницы */
+.film {
+  position: relative;
+  block-size: 100%;
+}
+
+.video {
+  vertical-align: top;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 12% 50%;
+}
+
+@media (max-width: 1023px) {
+  /* На телефоне сцена чуть крупнее; где рядом стоит телефон, она целиком в окне */
+  .view {
+    --u: calc(100cqi / 990);
+  }
+
+  .world {
+    inset-inline: calc(-5 * var(--u));
+  }
+
+  .root[data-wide] .view {
+    --u: calc(100cqi / 1020);
+  }
+
+  .root[data-wide] .world {
+    inset-inline: calc(10 * var(--u));
+  }
+
+  .film {
+    block-size: auto;
+  }
+
+  .video {
+    block-size: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world,
+  .plane,
+  .lift,
+  .face,
+  .next,
+  .nextLast,
+  .scan {
+    animation: none;
+  }
+
+  .scan {
+    display: none;
+  }
+}
+
+:global([data-theme='calm']) :is(.world, .plane, .lift, .face, .next, .nextLast, .scan) {
+  animation: none;
+}
+
+:global([data-theme='calm']) .scan {
+  display: none;
+}
