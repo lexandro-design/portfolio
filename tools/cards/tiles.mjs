@@ -48,7 +48,6 @@ const SITES = {
  * Четыре разбора /ai/ (haiku, ai-office, lead-agent, rag-mentor) собирает ai-tiles.mjs */
 const SCENES = {
   'fitness-bot': { step: 2, chat: true },
-  'food-assistants': { step: 2, chat: true },
   'packaging-bots': { step: 2, chat: true },
   'team-reports': { step: 1, chat: true },
   'uni-bot': { step: 3, chat: true },
@@ -252,8 +251,8 @@ async function scene(slug, s, locale, ctx) {
   await render(slug, page(slug, body), locale === 'ru' ? 'tile' : `tile-${locale}`)
 }
 
-/* Обложки подборки собирает stage.mjs, обложка игры приходит готовой из её арта: здесь их не перезаписывать */
-const STAGED = ['prosoft', 'garden-td', 'otrx', 'meeting-rooms', 'osq', 'svarnoy52', 'prof-study', 'reckon']
+/* Обложки подборки собирает stage.mjs, обложки игры и дистрибьютора приходят готовыми из арта и 3D-сцены: здесь их не перезаписывать */
+const STAGED = ['prosoft', 'garden-td', 'food-assistants', 'otrx', 'meeting-rooms', 'osq', 'svarnoy52', 'prof-study', 'reckon']
 const want = (s) => !STAGED.includes(s) && (!only.length || only.includes(s))
 for (const [slug, s] of Object.entries(SITES)) if (want(slug)) await site(slug, s)
 for (const [slug, n] of Object.entries(WALL)) if (want(slug)) await wall(slug, n)

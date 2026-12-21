@@ -1077,8 +1077,7 @@
       "src": "/cases/food-assistants/tile.jpg",
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "assistant"
   },
