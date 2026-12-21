@@ -1,6 +1,6 @@
 {
   "sky": {
-    "title": "Take off for space?",
+    "title": "Alexey Sveshnikov · UX/UI designer, code and AI agents",
     "text": "This theme renders the Moon and stars live in your browser. Phones and slower computers may stutter.",
     "note": "One button in the corner brings you back.",
     "enable": "Turn on",
@@ -45,18 +45,17 @@
   },
   "hero": {
     "metaLeft": [
-      "LEXANDRO · saint petersburg",
+      "LEXANDRO · saint petersburg · remote",
       "ux/ui · design systems · websites · automation"
     ],
     "title": [
-      "Design, code",
-      "and AI agents,",
-      "end to end,"
+      "UX/UI designer"
     ],
     "accent": [
-      "in one pair of hands."
+      "with code",
+      "and AI agents."
     ],
-    "body": "I design the product and its design system, build a clean front end, write the back end, set up the database and server and wire in AI agents. The whole product, from idea to launch.",
+    "body": "I design interfaces and design systems: online stores, internal services, websites. I build the front end myself and wire in AI agents, so the product gets from idea to launch with nothing lost in handoffs.",
     "primary": "discuss a project",
     "secondary": "see the work",
     "ticker": "end to end:",

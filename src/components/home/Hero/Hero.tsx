@@ -66,9 +66,9 @@ export function Hero({ t, calm, locale, works }: Props) {
         <p className={styles.lead}>{t.body}</p>
         <div className={styles.actions}>
           <div className={styles.buttons}>
-            <Button href={localePath(locale, '/#contact')}>{t.primary}</Button>
-            <Button href={localePath(locale, '/#works')} variant="ghost">
-              {t.secondary}
+            <Button href={localePath(locale, '/#works')}>{t.secondary}</Button>
+            <Button href={localePath(locale, '/#contact')} variant="ghost">
+              {t.primary}
             </Button>
           </div>
           <CalmToggle t={calm} place="hero" />

@@ -155,13 +155,11 @@
     flex: 1 1 auto;
   }
 
-  .foot {
-    align-items: center;
-  }
-
-  .scroll {
-    min-block-size: 44px;
-    align-items: center;
+  /* До первой работы на телефоне близко: координаты, бегущая строка и «листайте вниз» её только отодвигают */
+  .meta > .metaEnd,
+  .foot,
+  .actions > :last-child:not(.buttons) {
+    display: none;
   }
 }
 

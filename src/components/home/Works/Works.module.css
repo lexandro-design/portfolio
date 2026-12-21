@@ -183,32 +183,34 @@
   border-inline-start: 1px solid var(--border-hair);
 }
 
-/* Ритм подборки: один, два, три, два, три */
+/* Ритм подборки: дизайн один, два, три, под ним автоматизация два, три */
 .bento {
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
-.bento > :nth-child(1) {
-  grid-column: 1 / -1;
-}
-
-.bento > :nth-child(2),
-.bento > :nth-child(3) {
-  grid-column: span 3;
-}
-
-.bento > :nth-child(n + 4) {
+.bento > [data-size='base'] {
   grid-column: span 2;
 }
 
-/* Седьмая и восьмая: по половине ряда, дальше снова по три. Если карточек семь, седьмая идёт во всю ширину */
-.bento > :nth-child(7),
-.bento > :nth-child(8) {
+.bento > [data-size='wide'] {
   grid-column: span 3;
 }
 
-.bento > :nth-child(7):last-child {
+.bento > :is(.group, [data-size='hero']) {
   grid-column: 1 / -1;
+}
+
+/* Метка группы: строка таблицы над её работами */
+.group {
+  max-inline-size: none;
+  padding: 14px var(--space-md);
+  border-inline-end: 1px solid var(--border-hair);
+  border-block-end: 1px solid var(--border-hair);
+  font-family: var(--font-mono);
+  font-size: var(--type-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-secondary);
 }
 
 .grid {
@@ -314,11 +316,12 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .bento > :nth-child(n + 2) {
+  .bento > :is([data-size='wide'], [data-size='base']) {
     grid-column: span 1;
   }
 
-  .bento > :nth-child(even):last-child {
+  /* В обеих группах по пять работ без крупной: первая из них на всю ширину, остальные парами */
+  .bento > :is([data-size='hero'] + [data-size='wide'], .group + [data-size='wide']) {
     grid-column: 1 / -1;
   }
 
@@ -376,6 +379,10 @@
   }
 
   /* Подборка: первый кейс на всю ширину, остальные парами, иначе одиннадцать карточек растягивают страницу на шесть экранов */
+  .group {
+    padding: 12px;
+  }
+
   .moreDir {
     flex-direction: column;
     align-items: start;

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, type CSSProperties } from 'react'
+import { Fragment, useEffect, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import type { Case, Direction } from '@/content/cases'
 import type { Flow } from '@/content/flows'
@@ -26,25 +26,38 @@ type Props = {
 }
 
 /**
- * Подборка на первом экране блока: самые сложные работы и сданные проекты настоящих заказчиков.
- * Порядок задан руками: первой Parfumeria, сразу за ней четыре ассистента с подробными разборами
- * и бот, затем сайт и концепт, в конце проекты ТИТАН-2. Ритм мозаики: один, два, три, два, три.
+ * Подборка: сначала дизайн, потом автоматизация. С 21.12.2026 сайт в первую очередь для вакансий
+ * UX/UI-дизайнера, а четыре ассистента сразу за Parfumeria читались как портфолио по ИИ.
+ * Первая работа группы дизайна крупная, на телефоне во всю ширину стоит и первая из каждой группы после неё.
+ * Ритм мозаики: один, два, три и ниже, под своей меткой, два, три.
  * Из концептов здесь один, RELAY/DESK: он показывает систему и движение целиком.
  * «Огородные богатыри» с 20.12.2026 временно вне подборки, кейс остаётся во всех списках
  */
-const PICK = [
-  'parfumeria',
-  'haiku',
-  'ai-office',
-  'lead-agent',
-  'rag-mentor',
-  'mimimibot',
-  'prosoft',
-  'relay-desk',
-  'otrx',
-  'meeting-rooms',
-  'prof-study',
+type Size = 'hero' | 'wide' | 'base'
+const PICK: { dir: Direction; cases: [slug: string, size: Size][] }[] = [
+  {
+    dir: 'design',
+    cases: [
+      ['parfumeria', 'hero'],
+      ['prosoft', 'wide'],
+      ['otrx', 'wide'],
+      ['meeting-rooms', 'base'],
+      ['relay-desk', 'base'],
+      ['prof-study', 'base'],
+    ],
+  },
+  {
+    dir: 'ai',
+    cases: [
+      ['haiku', 'wide'],
+      ['ai-office', 'wide'],
+      ['lead-agent', 'base'],
+      ['rag-mentor', 'base'],
+      ['mimimibot', 'base'],
+    ],
+  },
 ]
+const PICK_COUNT = PICK.reduce((n, g) => n + g.cases.length, 0)
 const GROUPS: Case['group'][] = ['titan', 'entersales', 'freelance', 'own']
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -73,15 +86,12 @@ export function Works({ items, flows, facts, t, base }: Props) {
   }, [])
 
   const numbered = items.map((c, i) => ({ c, index: i + 1 }))
-  const byTab = (f: Tab) =>
-    f === 'pick'
-      ? PICK.map((slug) => numbered.find(({ c }) => c.slug === slug)).filter((x) => x !== undefined)
-      : numbered.filter(({ c }) => f === 'all' || c.directions.includes(f))
-  const inTab = byTab(tab)
-  const shown = tab === 'pick' ? inTab : inTab.filter(({ c }) => where === 'any' || c.group === where)
+  const byTab = (f: Direction | 'all') => numbered.filter(({ c }) => f === 'all' || c.directions.includes(f))
+  const inTab = tab === 'pick' ? [] : byTab(tab)
+  const shown = inTab.filter(({ c }) => where === 'any' || c.group === where)
 
   const tabs: { id: Tab; label: string; n: number }[] = [
-    { id: 'pick', label: t.pick, n: byTab('pick').length },
+    { id: 'pick', label: t.pick, n: PICK_COUNT },
     { id: 'all', label: t.all, n: items.length },
     ...(Object.keys(t.directions) as Direction[]).map((id) => ({
       id,
@@ -169,19 +179,28 @@ export function Works({ items, flows, facts, t, base }: Props) {
         {tab === 'pick' && (
           <>
             <div className={styles.bento}>
-              {shown.map(({ c, index }, i) => (
-                <WorkCard
-                  key={c.slug}
-                  item={c}
-                  index={index}
-                  href={href(c)}
-                  flow={flows[c.slug]}
-                  note={t.illustration}
-                  size={i === 0 ? 'hero' : i < 3 || i === 6 || i === 7 ? 'wide' : 'base'}
-                  facts={i === 0 ? facts[c.slug] : undefined}
-                  style={order(i)}
-                  className={styles.cell}
-                />
+              {PICK.map(({ dir, cases }) => (
+                <Fragment key={dir}>
+                  <p className={styles.group}>{t.directions[dir]}</p>
+                  {cases.map(([slug, size], i) => {
+                    const found = numbered.find(({ c }) => c.slug === slug)
+                    if (!found) return null
+                    return (
+                      <WorkCard
+                        key={slug}
+                        item={found.c}
+                        index={found.index}
+                        href={href(found.c)}
+                        flow={flows[slug]}
+                        note={t.illustration}
+                        size={size}
+                        facts={size === 'hero' ? facts[slug] : undefined}
+                        style={order(i)}
+                        className={styles.cell}
+                      />
+                    )
+                  })}
+                </Fragment>
               ))}
             </div>
             <div className={styles.more}>

@@ -30,7 +30,7 @@ const EXAMPLES: { slug: string; did?: number }[] = [
 ]
 const GROUPS = ['own', 'freelance', 'titan', 'entersales'] as const
 /** Спокойный вид: три работы прямо на первом экране */
-const CALM_WORKS = ['parfumeria', 'prosoft', 'garden-td']
+const CALM_WORKS = ['parfumeria', 'prosoft', 'otrx']
 
 /** Главная на любом языке: одни и те же секции, тексты из словаря */
 export function HomePage({ locale }: { locale: Locale }) {
