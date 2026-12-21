@@ -37,7 +37,7 @@ const hint = (b: Block, t: T) => {
     case 'browse':
       return t.hint.browse
     case 'compare':
-      return t.hint.compare
+      return b.side ? null : t.hint.compare
     case 'steps':
       return t.hint.steps
     case 'deck':

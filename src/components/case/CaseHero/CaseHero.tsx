@@ -68,7 +68,7 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
           </span>
           <span className={styles.metaEnd}>
             {item.logo && <ClientLogo logo={item.logo} label={item.client} className={styles.logo} />}
-            {item.year}
+            <span data-year>{item.year}</span>
           </span>
         </div>
 

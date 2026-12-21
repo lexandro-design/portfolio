@@ -268,7 +268,24 @@
   }
 
   .meta {
+    gap: var(--space-sm);
+    align-items: center;
     margin-block: var(--space-xl) var(--space-md);
+    letter-spacing: 0.04em;
+  }
+
+  .logo {
+    --logo-size: 24px;
+  }
+
+  /* Рядом с логотипом год не помещается в строку; он есть ниже, в таблице фактов */
+  .logo + [data-year] {
+    display: none;
+  }
+
+  .metaEnd {
+    flex: none;
+    white-space: nowrap;
   }
 
   .intro {

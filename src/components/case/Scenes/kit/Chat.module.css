@@ -97,6 +97,11 @@
   list-style: none;
 }
 
+/* Старое сообщение у верхнего края растворяется под шапкой, а не режется линейкой */
+.chat:not([data-fit]) .feed {
+  mask-image: linear-gradient(to bottom, transparent, #000 28px);
+}
+
 /* fit: лента занимает ровно своё содержимое, пустоты сверху нет */
 .chat[data-fit] .feed {
   flex: none;
@@ -516,7 +521,8 @@
   --bub-r: 16px;
   --tg-r: 32px;
   --tg-edge: 6px;
-  --tg-glass: rgb(19 21 27 / 0.82);
+  /* Сплошной фон, без backdrop-filter: размытие рисуется прямоугольником и торчит за скруглённые углы корпуса */
+  --tg-glass: #15171d;
   overflow: visible;
   border: 0;
   border-radius: var(--tg-r);
@@ -564,12 +570,12 @@
   z-index: 2;
   gap: 12px;
   min-block-size: 62px;
+  padding-block: 8px;
   padding-inline: 16px 18px;
   border-block-end: 1px solid var(--border-hair);
   border-start-start-radius: var(--tg-r);
   border-start-end-radius: var(--tg-r);
   background: var(--tg-glass);
-  backdrop-filter: blur(14px);
 }
 
 .back {
@@ -629,6 +635,7 @@
 
 .chat[data-skin='tg'] .feed {
   gap: 6px;
+  mask-image: linear-gradient(to bottom, transparent, #000 14px);
   padding: 12px 12px 10px;
 }
 
@@ -693,7 +700,6 @@
   border-end-start-radius: var(--tg-r);
   border-end-end-radius: var(--tg-r);
   background: var(--tg-glass);
-  backdrop-filter: blur(14px);
   color: var(--fg-tertiary);
 }
 
@@ -752,15 +758,9 @@
     --tg-edge: 4px;
   }
 
-  /* Телефон: кромка стоит на месте, блюра нет: окно не должно тормозить прокрутку */
+  /* Телефон: кромка стоит на месте: окно не должно тормозить прокрутку */
   .chat[data-skin='tg']::before {
     animation: none;
-  }
-
-  .chat[data-skin='tg'] .top,
-  .bar {
-    backdrop-filter: none;
-    background: #15171d;
   }
 
   .chat[data-skin='tg'] .key {

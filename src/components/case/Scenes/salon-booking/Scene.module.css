@@ -246,7 +246,7 @@
 .chat {
   grid-column: 2;
   grid-row: 1;
-  margin-inline-start: calc(var(--lap) * -1 - 24px);
+  margin-inline-start: calc(var(--lap) * -1);
   margin-block-start: 120px;
   block-size: 360px;
   position: relative;

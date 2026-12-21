@@ -22,13 +22,16 @@
 /* Стена: шесть колонок, средние две спрятаны под чатом. Колонки сдвинуты, как доска пинов */
 .wall {
   position: absolute;
-  inset: 0 0 158px;
+  inset: -48px -8px 158px;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--g);
   align-items: start;
-  /* Нижний ряд обрезается над подписью. Сверху запас под параллакс и рамку активного кадра */
-  clip-path: inset(-48px -8px 0);
+  /* Поля: запас под параллакс и рамку активного кадра */
+  padding: 48px 8px 0;
+  overflow: hidden;
+  /* Нижний ряд уходит в фон над подписью, без линии среза */
+  mask-image: linear-gradient(to top, transparent, #000 128px);
 }
 
 /* Блик по стене: широкая полоса света идёт редко и медленно, как отражение на металле */
@@ -334,6 +337,17 @@
   object-position: 50% 14%;
 }
 
+/* Готовый кадр: вместе с меню под ним помещается в окно целиком */
+.media[data-glint] .shot {
+  aspect-ratio: 8 / 7;
+  object-position: 50% 6%;
+}
+
+/* Первое сообщение выше окна: пока видна обложка, нижние кнопки растворяются над строкой ввода */
+.phone.phone.phone[data-lead] ol {
+  mask-image: linear-gradient(to top, transparent, #000 72px);
+}
+
 @keyframes swap {
   from {
     opacity: 0;
@@ -550,7 +564,9 @@
   .wall {
     position: relative;
     inset: auto;
-    clip-path: none;
+    padding: 0;
+    overflow: visible;
+    mask-image: none;
     grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 8px;
     inline-size: 100%;
@@ -584,6 +600,10 @@
 
   .tile {
     outline-offset: 2px;
+  }
+
+  .media[data-glint] .shot {
+    aspect-ratio: 32 / 25;
   }
 
   .phone {

@@ -481,7 +481,7 @@
 /* ───────── Телефон ───────── */
 @media (max-width: 767px) {
   .root {
-    --lab: 92px;
+    --lab: 78px;
     --h-meal: 112px;
     --h-train: 84px;
     --h-weight: 72px;
@@ -495,7 +495,22 @@
   }
 
   .ribbon {
-    min-inline-size: 600px;
+    min-inline-size: 0;
+    padding-inline-end: 4px;
+  }
+
+  /* Вся неделя в ширину экрана: число под днём, значки мельче */
+  .dayHead {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding-block-start: 6px;
+    letter-spacing: 0.02em;
+    line-height: 16px;
+  }
+
+  .cell[data-bot] {
+    gap: 0;
   }
 
   .corner,
@@ -504,7 +519,8 @@
   }
 
   .chip {
-    inline-size: 22px;
+    inline-size: 13px;
+    font-size: 11px;
   }
 
   .lab > span {
