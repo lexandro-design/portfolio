@@ -2644,13 +2644,26 @@
     "brief": {
       "task": "A game for Yandex Games needed its own world, characters and interface that read on a small phone screen.",
       "did": [
-        "A Figma layout: screens, a design system and the battle HUD",
-        "Heroes, hybrids, enemies and bosses by suit and rarity",
-        "The Gardener with looks and weapons, chapter backgrounds, icons"
+        "The interface: screens, a Figma design system and the battle HUD",
+        "Heroes, hybrids, enemies and bosses of seven chapters",
+        "The Gardener with outfits and weapons, chapter backgrounds, seasonal fields, icons"
       ],
-      "result": "Screens and characters share one style, and the game was checked against the layout screen by screen. The game is being prepared for release on Yandex Games.",
+      "result": "Screens, heroes and hybrids share one style, and the game was checked against the layout screen by screen. The game is being prepared for release on Yandex Games.",
       "role": "On the team I do design and art: the Figma layout and design system, heroes, enemies, bosses, the Gardener, chapter backgrounds and icons. The code is written by another team member.",
-      "nums": []
+      "nums": [
+        {
+          "v": "7",
+          "l": "chapters"
+        },
+        {
+          "v": "14",
+          "l": "hybrids"
+        },
+        {
+          "v": "10",
+          "l": "waves in a battle"
+        }
+      ]
     },
     "blocks": [
       {
@@ -2661,43 +2674,42 @@
         "items": [
           {
             "shot": 0,
-            "title": "Chapter 1: Nightingale the Robber enters"
+            "title": "Summer field, wave 6"
           },
           {
             "shot": 1,
-            "title": "Chapter 1: the fight with Nightingale the Robber"
+            "title": "Autumn field"
           },
           {
             "shot": 2,
-            "title": "Chapter 1: wave 10"
+            "title": "Winter field with hybrids in line"
           },
           {
             "shot": 3,
-            "title": "Chapter 2, the swamp: Gorynych's fire stream"
+            "title": "Night battle"
           },
           {
             "shot": 4,
-            "title": "Chapter 3, Koschei's forest: wave 10"
-          },
+            "title": "Wave 10: the fight with Kikimora"
+          }
+        ]
+      },
+      {
+        "kind": "frames",
+        "variant": "phones-3",
+        "title": "Home",
+        "items": [
           {
             "shot": 5,
-            "title": "Chapter 4: the boss Baba Metelitsa"
+            "title": "Chapter 1, Village Garden"
           },
           {
             "shot": 6,
-            "title": "Chapter 4: a volley from the heroes"
+            "title": "Chapter 3, Koschei's Forest"
           },
           {
             "shot": 7,
-            "title": "Chapter 5: wave 10"
-          },
-          {
-            "shot": 8,
-            "title": "Chapter 6: Gorynych's fire"
-          },
-          {
-            "shot": 9,
-            "title": "Chapter 1: heroes merge"
+            "title": "Chapter 5, Underwater Kingdom"
           }
         ]
       },
@@ -2707,27 +2719,8 @@
         "title": "Heroes",
         "items": [
           {
-            "shot": 10,
-            "title": "Common and rare"
-          },
-          {
-            "shot": 11,
-            "title": "Rare and legendary"
-          },
-          {
-            "shot": 12,
-            "title": "Legendary and mythical"
-          }
-        ]
-      },
-      {
-        "kind": "frames",
-        "variant": "one",
-        "title": "Ranks",
-        "items": [
-          {
-            "shot": 13,
-            "title": "A rank-one hero and the same hero at rank four"
+            "shot": 8,
+            "title": "Vegetables, berries and flowers as characters of Russian tales"
           }
         ]
       },
@@ -2737,8 +2730,8 @@
         "title": "Hybrids",
         "items": [
           {
-            "shot": 14,
-            "title": "Fairy-tale characters made from two heroes"
+            "shot": 9,
+            "title": "Fourteen fairy-tale characters, each made from two heroes"
           }
         ]
       },
@@ -2746,11 +2739,38 @@
         "kind": "frames",
         "variant": "one",
         "section": 2,
-        "title": "Enemies and bosses",
+        "title": "Bosses",
         "items": [
           {
+            "shot": 10,
+            "title": "Chapter bosses and strong enemies"
+          }
+        ]
+      },
+      {
+        "kind": "frames",
+        "variant": "phones",
+        "title": "A boss enters",
+        "items": [
+          {
+            "shot": 11,
+            "title": "Nightingale the Robber"
+          },
+          {
+            "shot": 12,
+            "title": "Kikimora"
+          },
+          {
+            "shot": 13,
+            "title": "Baba Metelitsa"
+          },
+          {
+            "shot": 14,
+            "title": "The Sea Tsar"
+          },
+          {
             "shot": 15,
-            "title": "Regular, flying, elites and chapter bosses"
+            "title": "Koschei the Deathless"
           }
         ]
       },
@@ -2761,66 +2781,66 @@
         "items": [
           {
             "shot": 16,
-            "title": "Looks and weapons of the main character"
-          }
-        ]
-      },
-      {
-        "kind": "frames",
-        "variant": "phones-2",
-        "section": 1,
-        "title": "The Figma layout",
-        "items": [
-          {
-            "shot": 17,
-            "title": "The title screen"
-          },
-          {
-            "shot": 18,
-            "title": "A plant card"
+            "title": "The main character and his outfits"
           }
         ]
       },
       {
         "kind": "frames",
         "variant": "phones",
-        "title": "The rest of the layout",
+        "title": "Outfits in the game",
         "items": [
           {
+            "shot": 17,
+            "title": "Knight Kitty"
+          },
+          {
+            "shot": 18,
+            "title": "Pumpkin Guard"
+          },
+          {
             "shot": 19,
-            "title": "Home, the Battle tab"
+            "title": "Mech Warrior"
           },
           {
             "shot": 20,
-            "title": "Chapter select"
+            "title": "Fairy-tale Bogatyr"
           },
           {
             "shot": 21,
-            "title": "Level card"
-          },
+            "title": "Disco 2000"
+          }
+        ]
+      },
+      {
+        "kind": "frames",
+        "variant": "phones",
+        "section": 1,
+        "title": "Yard, collection and modes",
+        "items": [
           {
             "shot": 22,
-            "title": "Battle"
+            "title": "Yard: garden beds and the house"
           },
           {
             "shot": 23,
-            "title": "Battle: wave, elite, boss"
+            "title": "Plant collection"
           },
           {
             "shot": 24,
-            "title": "Spell choice"
+            "title": "The breeding book"
           },
           {
             "shot": 25,
-            "title": "Victory"
-          },
-          {
-            "shot": 26,
             "title": "Summon"
           },
           {
+            "shot": 26,
+            "title": "Deck"
+          },
+          {
             "shot": 27,
-            "title": "Summon result"
+            "title": "Chapter select"
           },
           {
             "shot": 28,
@@ -2828,15 +2848,15 @@
           },
           {
             "shot": 29,
-            "title": "The Gardener"
-          },
-          {
-            "shot": 30,
             "title": "The fair"
           },
           {
+            "shot": 30,
+            "title": "The Gardener's talents"
+          },
+          {
             "shot": 31,
-            "title": "Hero, look"
+            "title": "Wardrobe"
           }
         ]
       }

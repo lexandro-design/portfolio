@@ -32,8 +32,6 @@ const SITES = {
   'pix-bi': { shot: '01.jpg', x: 330, y: 60, w: 900 },
   /* Без лица героини страницы */
   'ubiray-rf': { shot: '06.jpg', x: 30, y: 1262, w: 1000 },
-  /* Заглавный экран игры */
-  'garden-td': { shot: 'title.webp', x: 0, y: 120, w: 780 },
   'vacation-plan': { shot: '01.jpg', x: 20, y: 0, w: 850 },
   tetrasis: { shot: '03.jpg', x: 40, y: 0, w: 900 },
   reckon: { shot: '02.jpg', x: 150, y: 30, w: 1100 },
@@ -201,7 +199,7 @@ async function scene(slug, s, locale, ctx) {
   await render(slug, page(slug, body), locale === 'ru' ? 'tile' : `tile-${locale}`)
 }
 
-/* Обложки подборки собирает stage.mjs: здесь их не перезаписывать */
+/* Обложки подборки собирает stage.mjs, обложка игры приходит готовой из её арта: здесь их не перезаписывать */
 const STAGED = ['prosoft', 'garden-td', 'otrx', 'meeting-rooms', 'osq', 'svarnoy52', 'prof-study', 'reckon']
 const want = (s) => !STAGED.includes(s) && (!only.length || only.includes(s))
 for (const [slug, s] of Object.entries(SITES)) if (want(slug)) await site(slug, s)

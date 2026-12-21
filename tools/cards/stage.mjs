@@ -41,24 +41,6 @@ const SCENES = {
     ${light('inset:0;z-index:3;background:radial-gradient(52% 36% at 100% 0%,rgb(4 23 58/.96) 30%,transparent 100%)')}`
   },
 
-  /* Герои и экраны из текущей сборки игры */
-  'garden-td': () => {
-    const hero = (n, x, y, w, z = 3, rot = 0) =>
-      pic(s(`gt-${n}.webp`), `left:${x}px;top:${y}px;width:${w}px;z-index:${z};transform:rotate(${rot}deg);filter:drop-shadow(0 22px 24px rgb(20 10 50/.6))`)
-    return `<img src="${s('gt-bg.webp')}" style="position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;object-position:50% 40%;filter:blur(2px) saturate(1.1)">
-    ${light('inset:0;z-index:1;background:linear-gradient(180deg,rgb(24 14 60/.42) 0%,rgb(24 14 60/.02) 44%,rgb(16 8 44/.72) 100%)')}
-    ${light('inset:0;z-index:1;background:radial-gradient(44% 38% at 50% 56%,rgb(255 196 90/.5),transparent 74%)')}
-    ${screen(s('gt-battle.webp'), { x: 56, y: 216, w: 310, h: 671, r: 34, z: 2, rot: 'rotate(-7deg)' })}
-    ${screen(s('gt-home.webp'), { x: 850, y: 216, w: 310, h: 671, r: 34, z: 2, rot: 'rotate(7deg)' })}
-    ${pic(s('gt-logo.webp'), 'left:358px;top:44px;width:500px;z-index:6;filter:drop-shadow(0 16px 24px rgb(20 10 50/.6))')}
-    ${hero('gorynych', 300, 400, 250, 3, -4)}
-    ${hero('tomat', 668, 420, 226, 3, 4)}
-    ${hero('chudo', 452, 318, 312, 4)}
-    ${hero('tykva', 236, 610, 250, 5, -3)}
-    ${hero('lyagushka', 722, 610, 220, 5, 3)}
-    ${hero('morkov', 498, 590, 214, 6)}`
-  },
-
   /* Экран реестра, поверх него расписание и окно брони: три уровня одного сервиса */
   'meeting-rooms': () => `<div style="position:absolute;inset:0;background:radial-gradient(80% 90% at 20% 0%,#4d9ae6 0%,#2466b8 42%,#0d2c5e 100%)"></div>
     ${light('inset:0;background:radial-gradient(40% 34% at 76% 22%,rgb(255 255 255/.34),transparent 72%)')}
