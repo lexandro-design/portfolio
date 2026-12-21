@@ -1,6 +1,6 @@
 {
   "sky": {
-    "title": "Alexey Sveshnikov · UX/UI designer, code and AI agents",
+    "title": "Take off for space?",
     "text": "This theme renders the Moon and stars live in your browser. Phones and slower computers may stutter.",
     "note": "One button in the corner brings you back.",
     "enable": "Turn on",
@@ -12,8 +12,8 @@
     "hide": "Hide"
   },
   "meta": {
-    "title": "Alexey Sveshnikov · design, code and AI end to end",
-    "description": "Designer and developer: analysis, design systems and interfaces in Figma, websites built on that design and automation with AI agents. End to end, one pair of hands.",
+    "title": "Alexey Sveshnikov · UX/UI designer, design systems and websites",
+    "description": "UX/UI designer: interfaces and design systems in Figma for online stores, internal services and websites. I build the front end from my own layouts. Remote.",
     "caseTitle": "Alexey Sveshnikov"
   },
   "nav": {
@@ -46,16 +46,16 @@
   "hero": {
     "metaLeft": [
       "LEXANDRO · saint petersburg · remote",
-      "ux/ui · design systems · websites · automation"
+      "ux/ui · design systems · websites"
     ],
     "title": [
       "UX/UI designer"
     ],
     "accent": [
-      "with code",
-      "and AI agents."
+      "from layout",
+      "to code."
     ],
-    "body": "I design interfaces and design systems: online stores, internal services, websites. I build the front end myself and wire in AI agents, so the product gets from idea to launch with nothing lost in handoffs.",
+    "body": "I design interfaces and design systems: online stores, internal services, websites. I build the front end from my own layouts, so the product gets from idea to launch with nothing lost in handoffs.",
     "primary": "discuss a project",
     "secondary": "see the work",
     "ticker": "end to end:",
@@ -67,8 +67,6 @@
       "back end",
       "database",
       "server",
-      "ai agents",
-      "crm integrations",
       "launch"
     ],
     "scroll": "scroll down",
@@ -176,7 +174,7 @@
     "directions": {
       "design": "design",
       "web": "web",
-      "ai": "automation / ai"
+      "ai": "automation"
     },
     "read": "read the case",
     "rest": "smaller automations",

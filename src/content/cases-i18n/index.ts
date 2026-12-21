@@ -1,4 +1,5 @@
 import type { Locale } from '@/i18n/config'
+import { linkOnly } from '../ai'
 import { cases, type Case } from '../cases'
 import stack from '../data/cases-i18n/stack.json'
 import { en } from './en'
@@ -38,6 +39,9 @@ export function getCases(locale: Locale): Case[] {
     }
   })
 }
+
+/** Кейсы, которые сайт показывает сам: без тех, что открываются только по прямой ссылке */
+export const getListed = (locale: Locale) => getCases(locale).filter((c) => !linkOnly(c.slug))
 
 export const getCase = (locale: Locale, slug: string) =>
   getCases(locale).find((c) => c.slug === slug) ?? null

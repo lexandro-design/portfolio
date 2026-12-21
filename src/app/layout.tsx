@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { Footer } from '@/components/layout/Footer'
 import { Nav } from '@/components/layout/Nav'
 import { CommandPalette, type PaletteCase } from '@/components/layout/CommandPalette/CommandPalette'
-import { getCases } from '@/content/cases-i18n'
+import { getListed } from '@/content/cases-i18n'
 import { features } from '@/content/site'
 import { Steel } from '@/components/layout/Steel'
 import { Sky } from '@/components/layout/Sky'
@@ -30,7 +30,7 @@ export const viewport: Viewport = {
 const paletteIndex = Object.fromEntries(
   LOCALES.map((l) => [
     l,
-    getCases(l).map((c): PaletteCase => ({
+    getListed(l).map((c): PaletteCase => ({
       slug: c.slug,
       title: c.title,
       tagline: c.tagline,

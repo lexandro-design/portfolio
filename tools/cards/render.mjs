@@ -94,22 +94,22 @@ const TOTAL = cases.length
 
 const OG_HOME = {
   ru: {
-    meta: 'LEXANDRO · санкт-петербург',
-    title: 'Дизайн, код<br>и AI-агенты —<br>под ключ<br><span>в одних руках.</span>',
-    who: 'Алексей Свешников · дизайн, код и ai',
+    meta: 'LEXANDRO · санкт-петербург · удалённо',
+    title: 'UX/UI-дизайнер<br><span>от макета<br>до кода.</span>',
+    who: 'Алексей Свешников · дизайн-системы и сайты',
     status: 'открыт к проектам',
     size: 96,
   },
   en: {
-    meta: 'LEXANDRO · saint petersburg',
-    title: 'Design, code<br>and AI agents,<br>end to end,<br><span>in one pair of hands.</span>',
-    who: 'Alexey Sveshnikov · design, code and ai',
+    meta: 'LEXANDRO · saint petersburg · remote',
+    title: 'UX/UI designer<br><span>from layout<br>to code.</span>',
+    who: 'Alexey Sveshnikov · design systems and websites',
     status: 'open to projects',
     size: 90,
   },
   zh: {
     meta: 'LEXANDRO · 圣彼得堡',
-    title: '设计、代码<br>与 AI 智能体，<br><span>一人全包。</span>',
+    title: 'UX/UI 设计师，<br><span>从设计稿<br>到代码。</span>',
     who: 'Alexey Sveshnikov · ux/ui 与开发',
     status: '可接项目',
     size: 96,
@@ -117,11 +117,29 @@ const OG_HOME = {
   },
   ja: {
     meta: 'LEXANDRO · サンクトペテルブルク',
-    title: 'デザイン、コード、<br>AI エージェントまで、<br><span>ひとりで一貫して。</span>',
+    title: 'UX/UI デザイナー。<br><span>デザインから<br>コードまで。</span>',
     who: 'Alexey Sveshnikov · ux/ui と開発',
     status: '案件受付中',
-    size: 74,
+    size: 70,
     ls: 0,
+  },
+}
+
+// Страница /ai/ по прямой ссылке для откликов: та же вёрстка, что у главной
+const OG_AI = {
+  ai: {
+    meta: 'LEXANDRO · ии-кейсы',
+    title: 'Четыре<br>проекта с ИИ.<br><span>Каждый решает<br>свою задачу.</span>',
+    who: 'Алексей Свешников · голос, агенты, наставник',
+    status: 'открыт к проектам',
+    size: 88,
+  },
+  'ai-en': {
+    meta: 'LEXANDRO · ai cases',
+    title: 'Four projects<br>with AI.<br><span>Each one solves<br>its own job.</span>',
+    who: 'Alexey Sveshnikov · voice, agents, mentor',
+    status: 'open to projects',
+    size: 88,
   },
 }
 
@@ -577,15 +595,11 @@ const OUT = process.env.OG_OUT ?? join(ROOT, 'public/og')
 const mode = process.argv[2]
 if (!mode || mode === 'og') {
   await mkdir(OUT, { recursive: true })
-  // node tools/cards/render.mjs og slug,slug — только эти кейсы, остальные превью не трогать
+  // node tools/cards/render.mjs og slug,slug — только эти превью (кейсы, home, home-en, ai, ai-en), остальные не трогать
   const only = process.argv[3]?.split(',')
-  for (const [l, copy] of only ? [] : Object.entries(OG_HOME))
-    await shot(
-      ogHome(THEMES.dark, copy),
-      1200,
-      630,
-      join(OUT, `home${l === 'ru' ? '' : '-' + l}.png`),
-    )
+  const pages = { ...Object.fromEntries(Object.entries(OG_HOME).map(([l, copy]) => [l === 'ru' ? 'home' : `home-${l}`, copy])), ...OG_AI }
+  for (const [name, copy] of Object.entries(pages).filter(([name]) => !only || only.includes(name)))
+    await shot(ogHome(THEMES.dark, copy), 1200, 630, join(OUT, `${name}.png`))
   for (const c of cases.filter((c) => !only || only.includes(c.slug)))
     await shot(ogCase(THEMES.dark, c), 1200, 630, join(OUT, `${c.slug}.jpg`))
 }

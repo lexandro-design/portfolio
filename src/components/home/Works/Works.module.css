@@ -183,7 +183,7 @@
   border-inline-start: 1px solid var(--border-hair);
 }
 
-/* Ритм подборки: дизайн один, два, три, под ним автоматизация два, три */
+/* Ритм подборки: один, два, три */
 .bento {
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }
@@ -196,21 +196,8 @@
   grid-column: span 3;
 }
 
-.bento > :is(.group, [data-size='hero']) {
+.bento > [data-size='hero'] {
   grid-column: 1 / -1;
-}
-
-/* Метка группы: строка таблицы над её работами */
-.group {
-  max-inline-size: none;
-  padding: 14px var(--space-md);
-  border-inline-end: 1px solid var(--border-hair);
-  border-block-end: 1px solid var(--border-hair);
-  font-family: var(--font-mono);
-  font-size: var(--type-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fg-secondary);
 }
 
 .grid {
@@ -320,8 +307,8 @@
     grid-column: span 1;
   }
 
-  /* В обеих группах по пять работ без крупной: первая из них на всю ширину, остальные парами */
-  .bento > :is([data-size='hero'] + [data-size='wide'], .group + [data-size='wide']) {
+  /* После крупной пять работ: первая из них на всю ширину, остальные парами */
+  .bento > [data-size='hero'] + [data-size='wide'] {
     grid-column: 1 / -1;
   }
 
@@ -376,11 +363,6 @@
 
   .grid > .cell {
     border-inline-end: 0;
-  }
-
-  /* Подборка: первый кейс на всю ширину, остальные парами, иначе одиннадцать карточек растягивают страницу на шесть экранов */
-  .group {
-    padding: 12px;
   }
 
   .moreDir {

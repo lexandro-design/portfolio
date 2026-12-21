@@ -38,11 +38,18 @@ export const AI_SLUG: Record<string, string> = {
   mentor: 'rag-mentor',
 }
 
-/** Порядок четырёх кейсов на обзоре /ai/ и в серии на страницах кейсов: тот же, что в подборке на главной */
+/** Порядок четырёх кейсов на обзоре /ai/ и в серии на страницах кейсов */
 export const AI_IDS = ['haiku', 'office', 'leads', 'mentor'] as const
 export type AiId = (typeof AI_IDS)[number]
 /** Кейс в общем списке → его разбор, если он из четырёх */
 export const aiIdOf = (slug: string): AiId | undefined => AI_IDS.find((id) => AI_SLUG[id] === slug)
+
+/**
+ * Четыре ИИ-кейса открываются только по прямой ссылке на /ai/ (для откликов): в меню, на главной,
+ * в палитре, в «следующем кейсе» и в карте сайта их нет, в поиске закрыты. Сайт в первую очередь
+ * для вакансий UX/UI-дизайнера, решение Lexandro от 21.12.2026
+ */
+export const linkOnly = (slug: string) => aiIdOf(slug) !== undefined
 
 /** Цвет разбора — цвет кейса в общем списке */
 const A: Record<string, string> = accents
@@ -50,12 +57,9 @@ export const aiColor = (id: string) => A[AI_SLUG[id]] ?? '#8a8cf0'
 
 /** Подписи страницы, которых нет в материалах кейсов */
 export const AI_UI: Record<'ru' | 'en', {
-  nav: string
   back: string
   label: string
-  cases: string
   meta: { title: string; description: string }
-  teaser: { label: string; title: string; text: string; go: string }
   contact: { title: string; text: string; btn: string }
   /** Обзор /ai/: одна фраза, что это за раздел, и карточка на каждый кейс */
   overview: { kicker: string; h1a: string; h1b: string; lead: string; open: string; what: string; who: string }
@@ -64,20 +68,12 @@ export const AI_UI: Record<'ru' | 'en', {
   series: { label: string; here: string; all: string; study: string }
 }> = {
   ru: {
-    nav: 'ИИ-кейсы',
     back: 'Все кейсы',
     label: 'ИИ-кейсы',
-    cases: 'Четыре разбора',
     meta: {
       title: 'ИИ-кейсы · голосовой помощник, агент заявок, офис агентов · LEXANDRO',
       description:
         'Четыре системы с ИИ: голосовой помощник Хайку, агент входящих заявок, офис ИИ-агентов и наставник для новичков. Схемы, живые демо и замеры с датами.',
-    },
-    teaser: {
-      label: 'ИИ-кейсы · 4 проекта',
-      title: 'Голос, агенты и наставник: как устроено и сколько намерено',
-      text: 'Схемы, живая команда из лога и цифры с датами замеров.',
-      go: 'Все четыре проекта',
     },
     contact: {
       title: 'Нужна такая система у вас?',
@@ -131,20 +127,12 @@ export const AI_UI: Record<'ru' | 'en', {
     },
   },
   en: {
-    nav: 'AI cases',
     back: 'All cases',
     label: 'AI cases',
-    cases: 'Four case studies',
     meta: {
       title: 'AI cases · voice assistant, request agent, agent office · LEXANDRO',
       description:
         'Four AI systems: the Haiku voice assistant, an inbound request agent, an office of AI agents and an onboarding mentor. Diagrams, live demos and dated measurements.',
-    },
-    teaser: {
-      label: 'AI cases · 4 projects',
-      title: 'Voice, agents and a mentor: how they work and what was measured',
-      text: 'Diagrams, a real command from the log and figures with measurement dates.',
-      go: 'All four projects',
     },
     contact: {
       title: 'Want a system like this?',

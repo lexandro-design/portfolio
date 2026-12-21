@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { getCase, getCases } from '@/content/cases-i18n'
 import type { Locale } from '@/i18n/config'
 import { getDict } from '@/i18n/dict'
-import { AI_LOCALES, aiUi } from '@/content/ai'
+import { AI_LOCALES, aiUi, linkOnly } from '@/content/ai'
 import { localePath } from '@/i18n/config'
 import { absolute, pageMeta } from './meta'
 
@@ -45,18 +45,20 @@ export function caseMeta(locale: Locale, slug: string): Metadata {
       image: `/og/${slug}.jpg`,
     }),
     title: { absolute: title },
+    ...(linkOnly(slug) ? { robots: { index: false } } : {}),
   }
 }
 
 export const caseSlugs = () => getCases('ru').map((c) => ({ slug: c.slug }))
 
-/** Раздел «ИИ-кейсы»: только русский и английский, ссылки на другие языки не даём */
+/** Страница «ИИ-кейсы» по прямой ссылке, в поиск не идёт: только русский и английский, ссылки на другие языки не даём */
 export function aiMeta(locale: Locale): Metadata {
   const t = aiUi(locale)
-  const meta = pageMeta({ locale, path: '/ai/', title: t.meta.title, description: t.meta.description, image: '/og/home.png' })
+  const meta = pageMeta({ locale, path: '/ai/', title: t.meta.title, description: t.meta.description, image: locale === 'ru' ? '/og/ai.png' : '/og/ai-en.png' })
   return {
     ...meta,
     title: { absolute: t.meta.title },
+    robots: { index: false },
     alternates: {
       canonical: absolute(localePath(locale, '/ai/')),
       languages: {

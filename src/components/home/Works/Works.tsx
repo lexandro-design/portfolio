@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import type { Case, Direction } from '@/content/cases'
 import type { Flow } from '@/content/flows'
@@ -26,48 +26,31 @@ type Props = {
 }
 
 /**
- * Подборка: сначала дизайн, потом автоматизация. С 21.12.2026 сайт в первую очередь для вакансий
- * UX/UI-дизайнера, а четыре ассистента сразу за Parfumeria читались как портфолио по ИИ.
- * Первая работа группы дизайна крупная, на телефоне во всю ширину стоит и первая из каждой группы после неё.
- * Ритм мозаики: один, два, три и ниже, под своей меткой, два, три.
+ * Подборка: только дизайн, сайт в первую очередь для вакансий UX/UI-дизайнера.
+ * Ритм мозаики один, два, три: крупная, две широкие, три обычные.
  * Из концептов здесь один, RELAY/DESK: он показывает систему и движение целиком.
- * «Огородные богатыри» с 20.12.2026 временно вне подборки, кейс остаётся во всех списках
+ * «Огородные богатыри» с 20.12.2026 временно вне подборки, кейс остаётся во всех списках.
+ * Автоматизации стоят в своей вкладке, четыре ИИ-кейса только на /ai/ по прямой ссылке
  */
 type Size = 'hero' | 'wide' | 'base'
-const PICK: { dir: Direction; cases: [slug: string, size: Size][] }[] = [
-  {
-    dir: 'design',
-    cases: [
-      ['parfumeria', 'hero'],
-      ['prosoft', 'wide'],
-      ['otrx', 'wide'],
-      ['meeting-rooms', 'base'],
-      ['relay-desk', 'base'],
-      ['prof-study', 'base'],
-    ],
-  },
-  {
-    dir: 'ai',
-    cases: [
-      ['haiku', 'wide'],
-      ['ai-office', 'wide'],
-      ['lead-agent', 'base'],
-      ['rag-mentor', 'base'],
-      ['mimimibot', 'base'],
-    ],
-  },
+const PICK: [slug: string, size: Size][] = [
+  ['parfumeria', 'hero'],
+  ['prosoft', 'wide'],
+  ['otrx', 'wide'],
+  ['meeting-rooms', 'base'],
+  ['relay-desk', 'base'],
+  ['prof-study', 'base'],
 ]
-const PICK_COUNT = PICK.reduce((n, g) => n + g.cases.length, 0)
 const GROUPS: Case['group'][] = ['titan', 'entersales', 'freelance', 'own']
 
 const pad = (n: number) => String(n).padStart(2, '0')
 const order = (i: number) => ({ '--i': i }) as CSSProperties
 
 /**
- * Кейсы на главной. По умолчанию — подборка из одиннадцати проектов крупной
+ * Кейсы на главной. По умолчанию — подборка из шести проектов крупной
  * мозаикой, остальное открывается вкладками: все, по направлению, плюс
  * второй фильтр «где сделано» (ТИТАН-2, EnterSales, фриланс, свои) и вид
- * плиткой или списком. Список с превью под курсором — 37 кейсов за пару
+ * плиткой или списком. Список с превью под курсором — все кейсы за пару
  * экранов вместо двадцати. Номер кейса — его место в общем списке.
  */
 export function Works({ items, flows, facts, t, base }: Props) {
@@ -91,7 +74,7 @@ export function Works({ items, flows, facts, t, base }: Props) {
   const shown = inTab.filter(({ c }) => where === 'any' || c.group === where)
 
   const tabs: { id: Tab; label: string; n: number }[] = [
-    { id: 'pick', label: t.pick, n: PICK_COUNT },
+    { id: 'pick', label: t.pick, n: PICK.length },
     { id: 'all', label: t.all, n: items.length },
     ...(Object.keys(t.directions) as Direction[]).map((id) => ({
       id,
@@ -179,29 +162,24 @@ export function Works({ items, flows, facts, t, base }: Props) {
         {tab === 'pick' && (
           <>
             <div className={styles.bento}>
-              {PICK.map(({ dir, cases }) => (
-                <Fragment key={dir}>
-                  <p className={styles.group}>{t.directions[dir]}</p>
-                  {cases.map(([slug, size], i) => {
-                    const found = numbered.find(({ c }) => c.slug === slug)
-                    if (!found) return null
-                    return (
-                      <WorkCard
-                        key={slug}
-                        item={found.c}
-                        index={found.index}
-                        href={href(found.c)}
-                        flow={flows[slug]}
-                        note={t.illustration}
-                        size={size}
-                        facts={size === 'hero' ? facts[slug] : undefined}
-                        style={order(i)}
-                        className={styles.cell}
-                      />
-                    )
-                  })}
-                </Fragment>
-              ))}
+              {PICK.map(([slug, size], i) => {
+                const found = numbered.find(({ c }) => c.slug === slug)
+                if (!found) return null
+                return (
+                  <WorkCard
+                    key={slug}
+                    item={found.c}
+                    index={found.index}
+                    href={href(found.c)}
+                    flow={flows[slug]}
+                    note={t.illustration}
+                    size={size}
+                    facts={size === 'hero' ? facts[slug] : undefined}
+                    style={order(i)}
+                    className={styles.cell}
+                  />
+                )
+              })}
             </div>
             <div className={styles.more}>
               <button type="button" className={styles.moreAll} onClick={() => setTab('all')}>

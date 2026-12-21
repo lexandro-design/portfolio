@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { useEffect } from 'react'
 import { contacts, features } from '@/content/site'
 import { HTML_LANG, localePath } from '@/i18n/config'
-import { aiUi, hasAi } from '@/content/ai'
 import { Button } from '@/components/ui/Button'
 import { PaletteButton } from '../CommandPalette/CommandPalette'
 import { CalmToggle } from '../CalmToggle'
@@ -25,7 +24,6 @@ export function Nav() {
   const { locale, rest, t } = useLocale()
   const links = [
     { href: localePath(locale, '/#works'), label: t.nav.works },
-    ...(hasAi(locale) ? [{ href: localePath(locale, '/ai/'), label: aiUi(locale).nav }] : []),
     { href: localePath(locale, '/#services'), label: t.nav.services },
     { href: localePath(locale, '/#process'), label: t.sections.process.label },
     { href: localePath(locale, '/#about'), label: t.nav.about },

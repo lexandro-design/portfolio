@@ -1,5 +1,5 @@
 import { sectionIndex, THEMES } from '@/content/site'
-import { getCases } from '@/content/cases-i18n'
+import { getCases, getListed } from '@/content/cases-i18n'
 import { AI_LOCALES } from '@/content/ai'
 import { CAST_COUNT, getCast } from '@/content/casts'
 import { previewOf } from '@/content/flows'
@@ -8,7 +8,6 @@ import { HTML_LANG, localePath, LOCALES, type Locale } from '@/i18n/config'
 import { getDict } from '@/i18n/dict'
 import { agree } from '@/lib/plural'
 import { SectionHeader } from '@/components/ui/SectionHeader'
-import { AiTeaser } from '@/components/ai/AiTeaser'
 import { About } from './About'
 import { Contact } from './Contact'
 import { Hero } from './Hero'
@@ -35,7 +34,9 @@ const CALM_WORKS = ['parfumeria', 'prosoft', 'otrx']
 /** Главная на любом языке: одни и те же секции, тексты из словаря */
 export function HomePage({ locale }: { locale: Locale }) {
   const t = getDict(locale)
-  const items = getCases(locale)
+  const all = getCases(locale)
+  // Четыре ИИ-кейса на главной не показываем: они открываются по прямой ссылке /ai/
+  const items = getListed(locale)
   const base = localePath(locale, '').replace(/\/$/, '')
   // Автоматизации в карточках показывают, как работают, — схема из их же демо
   const flows = Object.fromEntries(items.map((c) => [c.slug, previewOf(c, getShowcase(locale, c.slug), getCast(locale, c.slug))]))
@@ -45,7 +46,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   const n = t.system.stack.numbers
   // Главная и кейсы на каждом языке плюс обзор /ai/ там, где он есть
-  const pages = (items.length + 1) * LOCALES.length + AI_LOCALES.length
+  const pages = (all.length + 1) * LOCALES.length + AI_LOCALES.length
   const count = (v: number, l: string) => agree(locale, v, l)
   const numbers = [
     { v: items.length, l: count(items.length, n.cases) },
@@ -64,7 +65,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   // Заявка из кейса: услуги по направлениям кейса и готовая фраза «хочу такой же …»
   const likes = Object.fromEntries(
-    items.map((c) => [
+    all.map((c) => [
       c.slug,
       {
         codes: t.services.filter((s) => c.directions.includes(s.filter)).map((s) => s.code),
@@ -93,7 +94,6 @@ export function HomePage({ locale }: { locale: Locale }) {
             copy={{ ...t.sections.works, aside: `${items.length} · ${t.sections.works.aside}` }}
           />
           <Works items={items} flows={flows} facts={facts} t={t.works} base={base} />
-          <AiTeaser locale={locale} />
         </div>
       </section>
 

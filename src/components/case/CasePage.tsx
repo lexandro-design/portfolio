@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import type { CSSProperties } from 'react'
 import { caseColor } from '@/content/cases'
-import { getCase, getCases } from '@/content/cases-i18n'
+import { getCase, getListed } from '@/content/cases-i18n'
 import { HTML_LANG, localePath, type Locale } from '@/i18n/config'
 import { getDict } from '@/i18n/dict'
 import { liveOf } from '@/content/flows'
@@ -19,7 +19,7 @@ import { CaseHero } from './CaseHero'
 import { Lightbox } from './Lightbox'
 import { NextCase } from './NextCase'
 import { AiStudy } from '@/components/ai/AiStudy'
-import { AI_IDS, AI_SLUG, aiIdOf, hasAi } from '@/content/ai'
+import { AI_IDS, AI_SLUG, aiIdOf, aiUi, hasAi, linkOnly } from '@/content/ai'
 
 /** Разделы, которые почти дословно повторяют блок «Коротко»: дважды одно и то же не показываем */
 const SAID: Record<string, number[]> = { 'meeting-rooms': [2], lotus: [0], 'tg-assistant': [0], 'ai-console': [0] }
@@ -33,12 +33,15 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
   if (!item) notFound()
 
   const t = getDict(locale)
-  const items = getCases(locale)
+  // Четыре ИИ-кейса — свой круг: номер, «следующий» и «назад» ведут внутри него, остальной сайт их не показывает
+  const items = linkOnly(slug) ? AI_IDS.flatMap((id) => getCase(locale, AI_SLUG[id]) ?? []) : getListed(locale)
   const index = items.findIndex((c) => c.slug === slug)
-  // Четыре ИИ-кейса: вместо общего показа — разбор с замерами, «следующий кейс» ведёт по кругу внутри четырёх
+  const next = items[(index + 1) % items.length]
+  // Вместо общего показа у них разбор с замерами, он есть на русском и английском
   const study = hasAi(locale) ? aiIdOf(slug) : undefined
-  const nextSlug = study ? AI_SLUG[AI_IDS[(AI_IDS.indexOf(study) + 1) % AI_IDS.length]] : undefined
-  const next = (nextSlug && items.find((c) => c.slug === nextSlug)) || items[(index + 1) % items.length]
+  const back = study
+    ? { href: localePath(locale, '/ai/'), label: aiUi(locale).label }
+    : { href: localePath(locale, '/#works'), label: t.case.back }
   const show = getShowcase(locale, slug)
   const cast = getCast(locale, slug)
   const pace = paceOf(item, show)
@@ -101,7 +104,7 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
       >
         <Scene
           item={item}
-          meta={{ index: index + 1, total: items.length, back: { href: localePath(locale, '/#works'), label: t.case.back } }}
+          meta={{ index: index + 1, total: items.length, back }}
           facts={facts}
           brief={study ? null : show.brief}
           t={t.case}
@@ -144,7 +147,7 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
         total={items.length}
         t={t.case}
         directions={t.works.directions}
-        backHref={localePath(locale, '/#works')}
+        back={back}
         chapters={study ? [] : chapters}
         flow={liveOf(item, show, cast)}
       />

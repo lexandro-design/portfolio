@@ -15,8 +15,8 @@ type Props = {
   total: number
   t: Dict['case']
   directions: Dict['works']['directions']
-  /** Куда ведёт «все кейсы» — главная на своём языке */
-  backHref: string
+  /** «Все кейсы» — главная на своём языке, у ИИ-кейсов страница /ai/ */
+  back: { href: string; label: string }
   /** Главы раскрытия — оглавление справа от лида, ссылки на якоря блоков */
   chapters: { id: string; title: string }[]
   /** У автоматизаций справа живая схема «как работает», оглавление уходит под лид */
@@ -29,7 +29,7 @@ type Props = {
  * Большой обложки нет: первым кадром работает сама первая глава, так
  * страница не начинается с «одной большой картинки»
  */
-export function CaseHero({ item, index, total, t, directions, backHref, chapters, flow }: Props) {
+export function CaseHero({ item, index, total, t, directions, back, chapters, flow }: Props) {
   const facts = [
     { label: t.facts.client, value: item.client },
     { label: t.facts.year, value: item.year },
@@ -57,9 +57,9 @@ export function CaseHero({ item, index, total, t, directions, backHref, chapters
   return (
     <header className={styles.hero}>
       <div className="container">
-        <Link href={backHref} className={styles.back}>
+        <Link href={back.href} className={styles.back}>
           <Arrow dir="left" />
-          {t.back}
+          {back.label}
         </Link>
 
         <div className={styles.meta}>
