@@ -24,10 +24,10 @@ import styles from './Nav.module.css'
 export function Nav() {
   const { locale, rest, t } = useLocale()
   const links = [
-    { href: localePath(locale, '/#services'), label: t.nav.services },
     { href: localePath(locale, '/#works'), label: t.nav.works },
     ...(hasAi(locale) ? [{ href: localePath(locale, '/ai/'), label: aiUi(locale).nav }] : []),
-    { href: localePath(locale, '/#system'), label: t.nav.system },
+    { href: localePath(locale, '/#services'), label: t.nav.services },
+    { href: localePath(locale, '/#process'), label: t.sections.process.label },
     { href: localePath(locale, '/#about'), label: t.nav.about },
     { href: localePath(locale, '/#contact'), label: t.nav.contact },
   ]

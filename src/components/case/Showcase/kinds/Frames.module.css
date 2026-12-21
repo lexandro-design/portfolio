@@ -202,6 +202,16 @@
     gap: var(--space-md) var(--space-sm);
   }
 
+  /* Нечётный последний экран занимает ряд целиком: кадр той же ширины, подпись справа от него */
+  .root:is([data-variant='phones'], [data-variant='phones-3']) .item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .root:is([data-variant='phones'], [data-variant='phones-3']) .item:last-child:nth-child(odd) .fig {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
   .root[data-variant='sheet'] .media {
     padding: var(--space-sm);
   }

@@ -38,8 +38,8 @@ export const AI_SLUG: Record<string, string> = {
   mentor: 'rag-mentor',
 }
 
-/** Порядок четырёх кейсов: на обзоре /ai/, в серии на страницах кейсов и в строке на главной */
-export const AI_IDS = ['haiku', 'leads', 'office', 'mentor'] as const
+/** Порядок четырёх кейсов на обзоре /ai/ и в серии на страницах кейсов: тот же, что в подборке на главной */
+export const AI_IDS = ['haiku', 'office', 'leads', 'mentor'] as const
 export type AiId = (typeof AI_IDS)[number]
 /** Кейс в общем списке → его разбор, если он из четырёх */
 export const aiIdOf = (slug: string): AiId | undefined => AI_IDS.find((id) => AI_SLUG[id] === slug)

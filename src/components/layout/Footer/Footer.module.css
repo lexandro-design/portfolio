@@ -44,6 +44,20 @@
   justify-items: end;
 }
 
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg-primary);
+}
+
+.dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--signal-live);
+}
+
 @media (max-width: 767px) {
   .inner {
     grid-template-columns: 1fr;

@@ -34,6 +34,10 @@ export function Footer() {
           ))}
         </ul>
         <div className={`${styles.col} ${styles.end}`}>
+          <span className={styles.status}>
+            <span className={styles.dot} />
+            {t.nav.status}
+          </span>
           <span>© 2026</span>
           <span>next.js · github pages</span>
         </div>

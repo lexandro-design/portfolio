@@ -35,12 +35,12 @@ const noop = () => () => {}
 export const openPalette = () => window.dispatchEvent(new Event(OPEN_EVENT))
 
 const SECTION_IDS = [
-  'services',
   'works',
-  'system',
+  'services',
   'process',
-  'about',
+  'system',
   'principles',
+  'about',
   'contact',
 ] as const
 const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е')

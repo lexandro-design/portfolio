@@ -249,9 +249,30 @@
 }
 
 @media (max-width: 767px) {
-  /* Подборка на телефоне: линии идут по всей колонке, а картинка и текст стоят внутри с боковым отступом */
+  /* Подборка на телефоне: таблица в две колонки, картинка и текст внутри ячейки с одним отступом */
   .link {
-    padding: var(--space-md) var(--space-sm);
+    padding: 12px;
+  }
+
+  .card[data-size]:not([data-size='hero']) .text {
+    padding-block-start: 12px;
+    padding-inline-end: 0;
+  }
+
+  .card[data-size]:not([data-size='hero']) .title {
+    margin-block-start: 2px;
+    font-size: 17px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+
+  .card[data-size]:not([data-size='hero']) .tagline {
+    font-size: 13px;
+  }
+
+  .card[data-size]:not([data-size='hero']) :is(.arrow, .chip) {
+    display: none;
   }
 
   .link:hover {

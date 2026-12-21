@@ -1,7 +1,7 @@
 /* Вход в «ИИ-кейсы»: строка на линиях под кейсами главной и ссылка со страницы кейса */
 .root {
-  margin-block-start: var(--space-3xl);
-  border-block-start: 1px solid var(--border-hair);
+  margin-block-start: var(--space-2xl);
+  border-block: 1px solid var(--border-hair);
 }
 
 .head {
@@ -67,80 +67,6 @@
   transform: translateX(4px);
 }
 
-.list {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-block: 1px solid var(--border-hair);
-  list-style: none;
-}
-
-.list li {
-  min-inline-size: 0;
-  border-inline-start: 1px solid var(--border-hair);
-}
-
-.list li:first-child {
-  border-inline-start: 0;
-}
-
-.item {
-  position: relative;
-  display: grid;
-  grid-template-rows: auto auto 1fr auto;
-  gap: 10px;
-  block-size: 100%;
-  padding: var(--space-lg);
-}
-
-.list li:first-child .item {
-  padding-inline-start: 0;
-}
-
-.item::before {
-  content: '';
-  position: absolute;
-  inset-block-start: -1px;
-  inset-inline: 0;
-  block-size: 1px;
-  background: var(--case-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--dur-slow) var(--ease-out-expo);
-}
-
-.item:hover::before,
-.item:focus-visible::before {
-  transform: none;
-}
-
-.n {
-  font-family: var(--font-mono);
-  font-size: var(--type-mono);
-  color: var(--case-accent);
-}
-
-.name {
-  font-size: var(--type-body);
-  line-height: 1.35;
-}
-
-.v {
-  align-self: end;
-  padding-block-start: var(--space-md);
-  font-size: 44px;
-  font-weight: 450;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
-  color: var(--case-accent);
-}
-
-.l {
-  font-size: var(--type-body-sm);
-  line-height: 1.4;
-  color: var(--fg-secondary);
-}
-
 @media (max-width: 1023px) {
   .head {
     grid-template-columns: minmax(0, 1fr);
@@ -152,64 +78,10 @@
     margin-block-start: var(--space-sm);
   }
 
-  .list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .list li:nth-child(3) {
-    border-inline-start: 0;
-  }
-
-  .list li:nth-child(3) .item {
-    padding-inline-start: 0;
-  }
-
-  .list li:nth-child(n + 3) {
-    border-block-start: 1px solid var(--border-hair);
-  }
 }
 
 @media (max-width: 767px) {
   .root {
-    margin-block-start: var(--space-2xl);
-  }
-
-  .list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .list li,
-  .list li:nth-child(3) {
-    border-inline-start: 0;
-  }
-
-  .list li + li {
-    border-block-start: 1px solid var(--border-hair);
-  }
-
-  .item,
-  .list li:nth-child(3) .item {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: auto auto;
-    padding: var(--space-md) 0;
-  }
-
-  .n {
-    grid-column: 1;
-  }
-
-  .name {
-    grid-column: 1;
-  }
-
-  .v {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    padding-block-start: 0;
-    font-size: 32px;
-  }
-
-  .l {
-    grid-column: 1 / -1;
+    margin-block-start: var(--space-xl);
   }
 }

@@ -1,10 +1,12 @@
 import { sectionIndex, THEMES } from '@/content/site'
 import { getCases } from '@/content/cases-i18n'
+import { AI_LOCALES } from '@/content/ai'
 import { CAST_COUNT, getCast } from '@/content/casts'
 import { previewOf } from '@/content/flows'
 import { getShowcase } from '@/content/showcase'
 import { HTML_LANG, localePath, LOCALES, type Locale } from '@/i18n/config'
 import { getDict } from '@/i18n/dict'
+import { agree } from '@/lib/plural'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { AiTeaser } from '@/components/ai/AiTeaser'
 import { About } from './About'
@@ -42,12 +44,15 @@ export function HomePage({ locale }: { locale: Locale }) {
   const facts = Object.fromEntries(items.map((c) => [c.slug, getShowcase(locale, c.slug)?.brief.nums ?? []]))
 
   const n = t.system.stack.numbers
+  // Главная и кейсы на каждом языке плюс обзор /ai/ там, где он есть
+  const pages = (items.length + 1) * LOCALES.length + AI_LOCALES.length
+  const count = (v: number, l: string) => agree(locale, v, l)
   const numbers = [
-    { v: items.length, l: n.cases },
+    { v: items.length, l: count(items.length, n.cases) },
     { v: LOCALES.length, l: n.langs },
     { v: THEMES.length, l: n.themes },
-    { v: CAST_COUNT, l: n.casts },
-    { v: (items.length + 1) * LOCALES.length, l: n.pages },
+    { v: CAST_COUNT, l: count(CAST_COUNT, n.casts) },
+    { v: pages, l: count(pages, n.pages) },
   ]
   const examples = EXAMPLES.map(({ slug, did }) => {
     const brief = getShowcase(locale, slug)?.brief
@@ -81,6 +86,17 @@ export function HomePage({ locale }: { locale: Locale }) {
         })}
       />
 
+      <section id="works" className={styles.section}>
+        <div className="container">
+          <SectionHeader
+            index={sectionIndex('works')}
+            copy={{ ...t.sections.works, aside: `${items.length} · ${t.sections.works.aside}` }}
+          />
+          <Works items={items} flows={flows} facts={facts} t={t.works} base={base} />
+          <AiTeaser locale={locale} />
+        </div>
+      </section>
+
       <section id="services" className={styles.section}>
         <div className="container">
           <SectionHeader index={sectionIndex('services')} copy={t.sections.services} />
@@ -95,14 +111,10 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section id="works" className={styles.section}>
+      <section id="process" className={styles.section}>
         <div className="container">
-          <SectionHeader
-            index={sectionIndex('works')}
-            copy={{ ...t.sections.works, aside: `${items.length} · ${t.sections.works.aside}` }}
-          />
-          <Works items={items} flows={flows} facts={facts} t={t.works} base={base} />
-          <AiTeaser locale={locale} />
+          <SectionHeader index={sectionIndex('process')} copy={t.sections.process} />
+          <Process t={t.process} examples={examples} />
         </div>
       </section>
 
@@ -113,24 +125,17 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section id="process" className={styles.section}>
+      <section id="principles" className={styles.section}>
         <div className="container">
-          <SectionHeader index={sectionIndex('process')} copy={t.sections.process} />
-          <Process t={t.process} examples={examples} />
+          <SectionHeader index={sectionIndex('principles')} copy={t.sections.principles} />
+          <Principles items={t.principles} />
         </div>
       </section>
 
       <section id="about" className={styles.section}>
         <div className="container">
           <SectionHeader index={sectionIndex('about')} copy={t.sections.about} />
-          <About t={t.about} where={t.works.where} counts={counts} />
-        </div>
-      </section>
-
-      <section id="principles" className={styles.section}>
-        <div className="container">
-          <SectionHeader index={sectionIndex('principles')} copy={t.sections.principles} />
-          <Principles items={t.principles} />
+          <About t={{ ...t.about, sources: { ...t.about.sources, title: agree(locale, items.length, t.about.sources.title) } }} where={t.works.where} counts={counts} />
         </div>
       </section>
 

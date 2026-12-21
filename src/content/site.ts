@@ -36,15 +36,16 @@ export const DEFAULT_THEME = (THEMES as string[]).includes(data.defaultTheme)
 /** Цвета акцента, которые можно выбрать в песочнице блока «Система» */
 export const SANDBOX_ACCENTS: string[] = data.sandbox.accents
 
-/** Разделы главной по порядку — для меток «02 / 08» */
+/** Разделы главной по порядку — для меток «02 / 08»: сначала работы, потом услуги и как идёт работа,
+    последним перед контактами стоит человек. Меню и палитра идут в том же порядке */
 export const SECTIONS = [
   'intro',
-  'services',
   'works',
-  'system',
+  'services',
   'process',
-  'about',
+  'system',
   'principles',
+  'about',
   'contact',
 ] as const
 export const SECTION_COUNT = SECTIONS.length

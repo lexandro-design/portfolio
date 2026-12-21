@@ -52,8 +52,8 @@
 }
 
 .tab[aria-selected='true'] .dot {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--signal-live);
+  background: var(--signal-live);
 }
 
 .count {
@@ -365,33 +365,31 @@
     flex: none;
   }
 
-  /* На телефоне одна колонка, линии только между строками */
-  .bento,
+  /* Полный список на телефоне в одну колонку, линии только между строками */
   .grid {
     grid-template-columns: minmax(0, 1fr);
     border-inline-start: 0;
   }
 
-  .bento > :nth-child(n) {
-    grid-column: auto;
-  }
-
-  .cell {
+  .grid > .cell {
     border-inline-end: 0;
   }
 
-  .more {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
+  /* Подборка: первый кейс на всю ширину, остальные парами, иначе одиннадцать карточек растягивают страницу на шесть экранов */
   .moreDir {
-    border-inline-start: 0;
-    border-block-start: 1px solid var(--border-hair);
-    min-block-size: 56px;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    padding-block: 14px;
+    gap: 4px;
+    padding-inline: 12px;
+    font-size: 10px;
+    letter-spacing: 0.02em;
   }
 
   .moreAll {
-    border-block-end: 0;
+    min-block-size: 60px;
+    padding-inline: 12px;
   }
 
   .moreN {

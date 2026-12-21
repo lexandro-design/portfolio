@@ -2,8 +2,7 @@
   display: grid;
 }
 
-.label,
-.foot {
+.label {
   font-family: var(--font-mono);
   font-size: var(--type-mono);
   letter-spacing: 0.08em;
@@ -109,6 +108,7 @@
 
 .time {
   grid-column: 1 / -1;
+  max-inline-size: none;
   min-block-size: 1.6em;
   padding: 10px var(--space-lg);
   font-family: var(--font-mono);
@@ -117,47 +117,6 @@
   text-transform: uppercase;
   background: var(--bg-base);
   color: var(--fg-tertiary);
-}
-
-.links {
-  display: inline-flex;
-  gap: var(--space-md);
-}
-
-.links a {
-  /* Зона касания 44 при той же строке текста */
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 44px;
-  margin-block: -12px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color var(--dur-base) var(--ease-out-quart);
-}
-
-.links a:hover {
-  color: var(--fg-primary);
-}
-
-.foot {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-md);
-  margin-block-start: var(--space-xl);
-}
-
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--fg-primary);
-}
-
-.dot {
-  inline-size: 6px;
-  block-size: 6px;
-  border-radius: 50%;
-  background: var(--signal-live);
 }
 
 /* Планшет: Telegram на всю ширину, почта и заявка парой ниже, иначе адрес режется */
@@ -210,9 +169,5 @@
 
   .time {
     padding-inline: var(--space-md);
-  }
-
-  .foot {
-    flex-direction: column;
   }
 }

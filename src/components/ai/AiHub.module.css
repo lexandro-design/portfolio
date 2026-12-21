@@ -152,6 +152,7 @@
 
 .fig span {
   max-inline-size: 22em;
+  min-block-size: 2.8em;
   font-size: var(--type-small, 14px);
   line-height: 1.4;
   color: var(--fg-secondary);
@@ -334,6 +335,10 @@
   .fig {
     flex-direction: column;
     gap: 6px;
+  }
+
+  .fig span {
+    min-block-size: 0;
   }
 }
 

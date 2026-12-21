@@ -1,4 +1,4 @@
-import { contacts, features, SECTION_COUNT } from '@/content/site'
+import { features, SECTION_COUNT } from '@/content/site'
 import type { Dict } from '@/i18n/dict'
 import { Reveal } from '@/components/ui/Reveal'
 import { Brief, type Likes } from './Brief'
@@ -26,22 +26,6 @@ export function Contact({ t, label, services, steps, likes }: Props) {
       <Ways t={t.ways} hello={t.brief.hello} />
 
       {features.brief && <Brief t={t.brief} services={services} steps={steps} likes={likes} />}
-
-      <div className={styles.foot}>
-        <span>{t.location}</span>
-        <span className={styles.links}>
-          <a href={contacts.behance} target="_blank" rel="noopener noreferrer">
-            {t.behance}
-          </a>
-          <a href={contacts.github} target="_blank" rel="noopener noreferrer">
-            {t.github}
-          </a>
-        </span>
-        <span className={styles.status}>
-          <span className={styles.dot} />
-          {t.status}
-        </span>
-      </div>
     </Reveal>
   )
 }
