@@ -20,15 +20,21 @@ function Clip({ src, at, on, run }: { src: string; at: number; on: boolean; run:
   const ref = useRef<HTMLVideoElement>(null)
   useEffect(() => {
     const v = ref.current
-    if (!v || !on) return void v?.pause()
-    v.playbackRate = RATE[at]
-    if (run) {
-      v.currentTime = 0
-      void v.play().catch(() => {})
-    } else {
+    if (!v) return
+    if (!on) {
       v.pause()
-      v.currentTime = STILL[at]
+      return
     }
+    // Прыжок на шаг, который ещё не загружен: перемотка сработает только после метаданных
+    const start = () => {
+      v.playbackRate = RATE[at]
+      v.currentTime = run ? 0 : STILL[at]
+      if (run) void v.play().catch(() => {})
+      else v.pause()
+    }
+    if (v.readyState >= 1) start()
+    else v.addEventListener('loadedmetadata', start, { once: true })
+    return () => v.removeEventListener('loadedmetadata', start)
   }, [on, run, at])
   return <video ref={ref} className={styles.film} src={src} data-on={on || undefined} muted playsInline preload="auto" aria-hidden="true" tabIndex={-1} />
 }
