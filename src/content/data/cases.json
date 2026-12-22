@@ -2349,6 +2349,7 @@
     "note": "Все скриншоты на демо-данных.",
     "card": {
       "src": "/cases/vacation-plan/tile.jpg",
+      "live": "/cases/vacation-plan/tile.mp4",
       "caption": "",
       "w": 1216,
       "h": 860
@@ -2954,6 +2955,7 @@
     },
     "card": {
       "src": "/cases/ubiray-rf/tile.jpg",
+      "live": "/cases/ubiray-rf/tile.mp4",
       "caption": "",
       "w": 1216,
       "h": 860
