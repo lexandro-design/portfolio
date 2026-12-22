@@ -69,6 +69,10 @@ const STAGES: Record<string, Stage> = {
   'channel-pipeline': { world: { src: '/cases/channel-pipeline/3d', color: '#f59a1c', focus: 0.5, cut: true } },
   'prof-study': { world: { src: '/cases/prof-study/3d', color: '#1b62c4', focus: 0.5, cut: true } },
   'svarka-3d': { world: { src: '/cases/svarka-3d/3d', color: '#e07b1f', focus: 0.5, cut: true } },
+  'resort-bot': { world: { src: '/cases/resort-bot/3d', color: '#f2a07a', focus: 0.5, wide: 58, cut: true } },
+  tetrasis: { world: { src: '/cases/tetrasis/3d', color: '#8fbf4f', focus: 0.5, cut: true } },
+  'fitness-bot': { world: { src: '/cases/fitness-bot/3d', color: '#0fa9bd', focus: 0.5, cut: true } },
+  'uni-bot': { world: { src: '/cases/uni-bot/3d', color: '#5fbf95', focus: 0.5, wide: 59, cut: true } },
   'garden-td': { model: { src: '/cases/garden-td/3d/zmey.bin', poster: '/cases/garden-td/3d/zmey.webp' } },
 }
 
