@@ -7,6 +7,7 @@ import { CasePreview } from '@/components/ui/CasePreview'
 import { ClientLogo } from '@/components/ui/ClientLogo'
 import { FlowCard } from '@/components/ui/FlowCard'
 import { Shot } from '@/components/ui/Shot'
+import { LiveCard } from './LiveCard'
 import styles from './WorkCard.module.css'
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -57,8 +58,10 @@ export function WorkCard({ item, index, href, flow, note, size, facts, style, cl
               preview={item.preview}
             />
           )}
+          {!flow && item.card?.live && <LiveCard src={item.card.live} />}
           <span className={styles.chip}>{item.label}</span>
-          {item.card && item.logo && <ClientLogo logo={item.logo} className={styles.logo} />}
+          {/* На живой сцене логотип лёг бы поверх предметов */}
+          {item.card && !item.card.live && item.logo && <ClientLogo logo={item.logo} className={styles.logo} />}
           {item.card?.illustration && note && <span className={styles.note}>{note}</span>}
         </div>
 
