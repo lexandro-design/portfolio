@@ -75,32 +75,7 @@ const STAGES: Record<string, Stage> = {
       mobile: { src: '/cases/parfumeria/hero-mobile.mp4', poster: '/cases/parfumeria/hero-mobile.jpg' },
     },
   },
-  otrx: {
-    h: 600,
-    tilt: { rx: 20, ry: -24, rz: 5 },
-    planes: [
-      {
-        src: '/cases/otrx/01.jpg',
-        size: [1600, 760],
-        crop: { x: 0, y: 0, w: 1600, h: 760 },
-        at: { x: -50, y: -120, z: -260, w: 860 },
-        r: 14,
-        dim: true,
-      },
-      {
-        src: '/cases/otrx/02.jpg',
-        size: [1600, 1257],
-        crop: { x: 36, y: 547, w: 1528, h: 674 },
-        at: { x: -20, y: 60, z: 40, w: 860 },
-        r: 14,
-        to: { src: '/cases/otrx/03.jpg', size: [1600, 1202], crop: { x: 36, y: 542, w: 1528, h: 659 } },
-        lifts: [
-          { x: 1275, y: 547, w: 289, h: 37, z: 44, r: 6, hole: '#0056a6', to: { x: 1275, y: 542, w: 289, h: 37 }, last: true },
-          { x: 58, y: 626, w: 667, h: 450, z: 36, r: 14, hole: '#eef2f8', to: { x: 58, y: 621, w: 667, h: 450 } },
-        ],
-      },
-    ],
-  },
+  otrx: { world: { src: '/cases/otrx/3d', color: '#05346b', focus: 0.62 } },
   'meeting-rooms': {
     h: 640,
     tilt: { rx: 48, ry: 0, rz: -26 },
