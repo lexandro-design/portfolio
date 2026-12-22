@@ -34,6 +34,8 @@ export type Stage = {
   wide?: boolean
   /** Живая 3D-модель (Змей из игры) */
   model?: { src: string; poster: string }
+  /** Свой мир кейса: 3D-ролик с картой глубины, цвет шапки и точка кадра, которая остаётся на телефоне */
+  world?: { src: string; color: string; focus?: number }
   /** Готовый 3D-ролик во всю сцену */
   film?: { src: string; poster: string; mobile: { src: string; poster: string } }
 }
@@ -63,16 +65,6 @@ const rooms = [
 const bars = [849, 821, 808, 794, 752, 738, 752, 766, 794, 807, 821, 835].map(
   (y, i): Lift => ({ x: 453 + i * 43.3, y, w: 37, h: 877 - y, z: 18 + (877 - y) * 0.38, side: '#4b3686' }),
 )
-
-const phone = (src: string, x: number, at: Plane['at'], color: string, lifts?: Lift[]): Plane => ({
-  src,
-  size: [1600, 1100],
-  crop: { x, y: 100, w: 415, h: 900 },
-  r: 52,
-  at,
-  body: { d: 22, color },
-  lifts,
-})
 
 const STAGES: Record<string, Stage> = {
   parfumeria: {
@@ -124,18 +116,7 @@ const STAGES: Record<string, Stage> = {
       },
     ],
   },
-  saldo: {
-    h: 620,
-    tilt: { rx: 8, ry: -22, rz: 3 },
-    planes: [
-      phone('/cases/saldo/01.jpg', 844, { x: -335, y: 70, z: -40, w: 236 }, '#cfcdc2'),
-      phone('/cases/saldo/04.jpg', 341, { x: 300, y: 70, z: -40, w: 236 }, '#cfcdc2'),
-      phone('/cases/saldo/04.jpg', 844, { x: 0, y: 40, z: 60, w: 262 }, '#2a2f2e', [
-        { x: 861, y: 265, w: 381, h: 183, z: 38, r: 18, hole: '#0d0f10' },
-        { x: 861, y: 563, w: 381, h: 235, z: 22, r: 18, hole: '#0d0f10' },
-      ]),
-    ],
-  },
+  saldo: { world: { src: '/cases/saldo/3d', color: '#135936', focus: 0.5 } },
   'pix-bi': {
     h: 620,
     tilt: { rx: 46, ry: 0, rz: -22 },

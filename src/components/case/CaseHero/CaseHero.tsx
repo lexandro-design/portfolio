@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import type { Case } from '@/content/cases'
 import type { Flow } from '@/content/flows'
@@ -57,9 +58,14 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
   )
 
   const stage = getStage(item.slug)
+  const kind = stage && (stage.world ? 'world' : stage.film ? 'film' : stage.model ? 'model' : '3d')
 
   return (
-    <header className={styles.hero} data-stage={stage ? (stage.film ? 'film' : stage.model ? 'model' : '3d') : undefined}>
+    <header
+      className={styles.hero}
+      data-stage={kind}
+      style={stage?.world ? ({ '--world': stage.world.color } as CSSProperties) : undefined}
+    >
       <div className="container">
         <Link href={back.href} className={styles.back}>
           <Arrow dir="left" />

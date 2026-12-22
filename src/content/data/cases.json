@@ -1395,6 +1395,7 @@
     "note": "Концепт: данные в макетах вымышленные.",
     "card": {
       "src": "/cases/saldo/tile.jpg",
+      "live": "/cases/saldo/tile.mp4",
       "caption": "",
       "w": 1216,
       "h": 860

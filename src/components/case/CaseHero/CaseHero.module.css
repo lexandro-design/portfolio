@@ -265,6 +265,52 @@
   mask-composite: intersect;
 }
 
+/* Свой мир кейса: шапка целиком в его цвете, сцена стоит справа и растворяется в нём */
+.hero[data-stage='world'] {
+  --bg-base: var(--world);
+  --bg-elevated: color-mix(in oklab, var(--world) 88%, #fff);
+  --fg-primary: #fff;
+  --fg-secondary: rgb(255 255 255 / 0.8);
+  --fg-tertiary: rgb(255 255 255 / 0.66);
+  --border-hair: rgb(255 255 255 / 0.18);
+  --border-hover: rgb(255 255 255 / 0.4);
+  isolation: isolate;
+  background: var(--world);
+  color: var(--fg-primary);
+}
+
+.hero[data-stage='world']::before {
+  display: none;
+}
+
+.hero[data-stage='world'] .intro {
+  min-block-size: 372px;
+}
+
+/* Заголовок держится левой колонки и не ложится на сцену */
+@media (min-width: 1024px) {
+  .hero[data-stage='world'] .title {
+    max-inline-size: min(7.2em, 44%);
+  }
+
+  /* Справа вверху сама сцена: логотип лёг бы поверх неё */
+  .hero[data-stage='world'] .logo {
+    display: none;
+  }
+}
+
+.hero[data-stage='world'] .stage {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: calc(var(--space-lg) * -1);
+  inset-inline-end: calc((100vw - 100%) / -2);
+  inline-size: min(68vw, 1500px);
+  block-size: clamp(620px, 47vw, 940px);
+  margin: 0;
+  mask-image: linear-gradient(to right, transparent, #000 26%), linear-gradient(to top, transparent, #000 16%);
+  mask-composite: intersect;
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -361,6 +407,7 @@
   }
 
   .hero[data-stage='film'] .stage,
+  .hero[data-stage='world'] .stage,
   .hero[data-stage='model'] .stage {
     position: static;
     inline-size: auto;
@@ -368,6 +415,12 @@
     mask-image: none;
   }
 
+  .hero[data-stage='world'] .stage {
+    margin-inline: calc((100vw - 100%) / -2);
+    mask-image: linear-gradient(to top, transparent, #000 14%);
+  }
+
+  .hero[data-stage='world'] .intro,
   .hero[data-stage='model'] .intro {
     min-block-size: 0;
   }
