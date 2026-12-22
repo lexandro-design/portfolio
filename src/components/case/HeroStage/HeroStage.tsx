@@ -6,6 +6,7 @@ import { asset } from '@/lib/asset'
 import { stillMotion } from '@/lib/still'
 import { LoopVideo } from '@/components/ui/Shot/LoopVideo'
 import styles from './HeroStage.module.css'
+import { World } from './World'
 import { Zmey } from './Zmey'
 
 type Vars = CSSProperties & Record<`--${string}`, string | number>
@@ -121,6 +122,8 @@ export function HeroStage({ stage, label, hint }: { stage: Stage; label: string;
   }, [stage])
 
   if (stage.model) return <Zmey src={stage.model.src} poster={stage.model.poster} label={label} hint={hint} />
+
+  if (stage.world) return <World src={stage.world.src} focus={stage.world.focus} label={label} />
 
   if (stage.film) {
     const f = stage.film

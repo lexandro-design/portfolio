@@ -1,0 +1,78 @@
+/**
+ * Кадр ролика сложен по высоте: сверху цвет (две трети), снизу карта глубины (треть),
+ * белое ближе. Для каждой точки идём от ближнего слоя к дальнему и берём первый,
+ * который её закрывает: так ближние предметы честно перекрывают дальние
+ */
+const VERT = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x,-a.y)*.5+.5;gl_Position=vec4(a,0.,1.);}'
+const FRAG = `precision highp float;
+varying vec2 v;uniform sampler2D t;uniform vec4 fit;uniform vec2 m;
+float deep(vec2 p){p=clamp(p,.002,.998);return texture2D(t,vec2(p.x,(2.+p.y)/3.)).r;}
+void main(){
+  vec2 p=v*fit.xy+fit.zw;
+  float z=1.,dz=1./20.,gap=0.;vec2 q=p;
+  for(int i=0;i<21;i++){
+    q=p+m*(z-.55);float d=deep(q)-z;
+    if(d>=0.){float k=d/max(d-gap,.0001);q=p+m*(z+dz*clamp(k,0.,1.)-.55);break;}
+    gap=d;z-=dz;
+  }
+  q=clamp(q,.001,.997);
+  gl_FragColor=vec4(texture2D(t,vec2(q.x,q.y*2./3.)).rgb,1.);
+}`
+
+/** Пропорции снятого кадра */
+const RATIO = 1536 / 1080
+/** Наибольший сдвиг ближнего слоя, доля ширины кадра */
+const SHIFT = 0.055
+
+type View = { w: number; h: number; focus: number; zoom: number }
+
+export function loadWorld(canvas: HTMLCanvasElement) {
+  const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' })
+  if (!gl) return null
+  const program = gl.createProgram()
+  for (const [type, code] of [
+    [gl.VERTEX_SHADER, VERT],
+    [gl.FRAGMENT_SHADER, FRAG],
+  ] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) return null
+    gl.shaderSource(shader, code)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+  }
+  gl.linkProgram(program)
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null
+  gl.useProgram(program)
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+  gl.enableVertexAttribArray(0)
+  gl.bindAttribLocation(program, 0, 'a')
+  gl.vertexAttribPointer(gl.getAttribLocation(program, 'a'), 2, gl.FLOAT, false, 0, 0)
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
+  for (const [key, value] of [
+    [gl.TEXTURE_MIN_FILTER, gl.LINEAR],
+    [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
+    [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
+    [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+  ])
+    gl.texParameteri(gl.TEXTURE_2D, key, value)
+  const fit = gl.getUniformLocation(program, 'fit')
+  const move = gl.getUniformLocation(program, 'm')
+
+  /** x и y от -1 до 1: откуда смотрим. frame — новый кадр ролика, если он сменился */
+  return (frame: HTMLVideoElement | null, x: number, y: number, { w, h, focus, zoom }: View) => {
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w
+      canvas.height = h
+      gl.viewport(0, 0, w, h)
+    }
+    if (frame) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, frame)
+    // Кадр закрывает холст целиком, лишнее уходит за край вокруг точки focus
+    const wide = w / h / RATIO
+    const sx = Math.min(1, wide) / zoom
+    const sy = Math.min(1, 1 / wide) / zoom
+    gl.uniform4f(fit, sx, sy, (1 - sx) * (wide < 1 ? focus : 0.5), (1 - sy) / 2)
+    gl.uniform2f(move, x * SHIFT, y * SHIFT * 0.6)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+  }
+}

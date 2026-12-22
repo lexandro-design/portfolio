@@ -1,0 +1,59 @@
+.root {
+  position: relative;
+  block-size: 100%;
+  overflow: hidden;
+  animation: enter 1s var(--ease-out-expo) both;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+  }
+}
+
+.poster,
+.canvas,
+.video {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.poster {
+  object-fit: cover;
+  object-position: var(--focus) 50%;
+  transform: scale(1.05);
+}
+
+/* Ролик только кормит холст: в нём под цветом лежит глубина, показывать его самого нельзя */
+.video {
+  inline-size: 2px;
+  block-size: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.canvas {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.root[data-ready] .canvas {
+  opacity: 1;
+}
+
+@media (max-width: 1023px) {
+  .root {
+    aspect-ratio: 1.2;
+    block-size: auto;
+    inline-size: 100%;
+    max-block-size: 640px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    animation: none;
+  }
+}
