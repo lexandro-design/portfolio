@@ -354,7 +354,7 @@
 .hero[data-cut] .stage > * {
   block-size: auto;
   aspect-ratio: 1.42;
-  mask-image: linear-gradient(to right, transparent, #000 10%), linear-gradient(to top, transparent, #000 3%);
+  mask-image: linear-gradient(to right, transparent, #000 3%), linear-gradient(to top, transparent, #000 3%);
   mask-composite: intersect;
 }
 

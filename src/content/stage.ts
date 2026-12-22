@@ -57,12 +57,13 @@ const STAGES: Record<string, Stage> = {
   'pix-bi': { world: { src: '/cases/pix-bi/3d', color: '#5b3fd6', focus: 0.5, wide: 62, cut: true } },
   'vacation-plan': { world: { src: '/cases/vacation-plan/3d', color: '#f0a93a', focus: 0.5, wide: 60, cut: true } },
   'meg-site': { world: { src: '/cases/meg-site/3d', color: '#4f95dc', focus: 0.5, wide: 56, cut: true } },
-  lotus: { world: { src: '/cases/lotus/3d', color: '#120304', focus: 0.5 } },
-  'ubiray-rf': { world: { src: '/cases/ubiray-rf/3d', color: '#ff9130', focus: 0.45, light: true, wide: 60 } },
+  lotus: { world: { src: '/cases/lotus/3d', color: '#b3202a', focus: 0.5, wide: 62, cut: true } },
+  'ubiray-rf': { world: { src: '/cases/ubiray-rf/3d', color: '#ffa21f', focus: 0.5, wide: 60, cut: true } },
   'ai-translator': { world: { src: '/cases/ai-translator/3d', color: '#2f63e0', focus: 0.5, cut: true } },
   'packaging-bots': { world: { src: '/cases/packaging-bots/3d', color: '#1f917b', focus: 0.5 } },
   tsekh: { world: { src: '/cases/tsekh/3d', color: '#d9471f', focus: 0.5, wide: 60, cut: true } },
   osq: { world: { src: '/cases/osq/3d', color: '#1fb68c', focus: 0.5, cut: true } },
+  'tg-assistant': { world: { src: '/cases/tg-assistant/3d', color: '#2f6fc8', focus: 0.5, cut: true } },
   'garden-td': { model: { src: '/cases/garden-td/3d/zmey.bin', poster: '/cases/garden-td/3d/zmey.webp' } },
 }
 
