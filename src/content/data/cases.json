@@ -992,10 +992,10 @@
     },
     "card": {
       "src": "/cases/mimimibot/tile.jpg",
+      "live": "/cases/mimimibot/tile.mp4",
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "bot"
   },
@@ -1075,6 +1075,7 @@
     },
     "card": {
       "src": "/cases/food-assistants/tile.jpg",
+      "live": "/cases/food-assistants/tile.mp4",
       "caption": "",
       "w": 1216,
       "h": 860

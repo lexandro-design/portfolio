@@ -44,7 +44,7 @@ function checkShot(s, where) {
   if (s.video !== undefined && (!str(s.video) || !s.video.endsWith('.mp4'))) {
     fail(where, 'video — путь к .mp4')
   }
-  for (const src of [s.src, s.dark, s.video].filter(Boolean)) {
+  for (const src of [s.src, s.dark, s.video, s.live].filter(Boolean)) {
     if (!existsSync(new URL(`public${src}`, root))) fail(where, `нет файла public${src}`)
   }
   if (s.mobile) checkShot({ caption: '', ...s.mobile }, `${where}.mobile`)
