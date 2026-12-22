@@ -72,21 +72,6 @@
   inset: 0;
 }
 
-.film {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 420ms linear;
-}
-
-.film[data-on] {
-  opacity: 1;
-  transition: none;
-}
-
 /* Названия станций стоят над станциями: доли ширины сняты с рендера */
 .lanes {
   position: relative;

@@ -3,21 +3,14 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { asset } from '@/lib/asset'
 import type { SceneProps } from '../types'
-import { Back, Brief, Cap, Chat, Controls, Facts, Keys, Lead, Meta, Mono, Msg, Note, Progress, Reveal, Title, usePlay } from '../kit'
+import { Back, Brief, Cap, Chat, Controls, Facts, Keys, Lead, Meta, Mono, Msg, Note, Progress, Reel, Reveal, Title, usePlay } from '../kit'
 import scene from '../Scene.module.css'
 import styles from './Scene.module.css'
 import { stillMotion } from '@/lib/still'
 
-/** Готовый кадр есть только у шаблона из сценария: остальные на стене просто шаблоны. tall: кадр 9:16 целиком */
-type Tile = { id: string; src: string; you?: string; tall?: boolean }
 type Data = {
   chat: { title: string; sub: string; typing: string; menu: string; field: string }
   note: string
-  wall: { title: string; note: string }
-  tiles: Tile[]
-  cols: string[][]
-  fill: string[][]
-  tag: { look: string; pick: string; gen: string; you: string }
   selfies: string[]
   start: { time: string; text: string[]; pager: string[]; keys: string[]; more: { row: string[]; keys: string[] } }
   demo: { text: string[]; pager: string[]; keys: string[] }
@@ -29,13 +22,16 @@ type Data = {
   steps: { cap: string; log: string }[]
 }
 
-type State = 'idle' | 'look' | 'pick' | 'gen' | 'you'
-
 /** Шаги: старт, листание, выбор, селфи, генерация, готовый кадр, меню. Последний держится */
-const SPANS = [3600, 3000, 3000, 3200, 3000, 3200]
+const SPANS = [3600, 3000, 3600, 3200, 3800, 3200]
 
 /** Метки внутри шага, мс: «печатает» гаснет, ответ, продолжение, нажатие кнопки */
 const MARKS = [400, 600, 1300, 1800]
+/** Готовый кадр приходит в чат, когда снимок вышел из камеры и проявился */
+const MARKS_DONE = [1700, 2000, 2200, 3000]
+
+/** Кадр ролика на паузе, с */
+const STILLS = [3.3, 2.7, 2.1, 2.2, 3.6, 2.4]
 
 /** Условное время сообщений: идёт вперёд по сценарию */
 const CLOCK = ['12:01', '12:02', '12:03', '12:03', '12:05', '12:06']
@@ -43,32 +39,11 @@ const CLOCK = ['12:01', '12:02', '12:03', '12:03', '12:05', '12:06']
 /** Проезд ленты, как в Telegram: новое снизу, старое уезжает вверх */
 const GLIDE = 'cubic-bezier(0.22, 1, 0.36, 1)'
 
-/** Какой плитке стены что происходит на каком шаге */
-function stateOf(id: string, step: number): State {
-  if (id === 'red') return step === 0 ? 'idle' : step === 1 ? 'look' : step === 2 ? 'pick' : step === 3 ? 'gen' : 'you'
-  return 'idle'
-}
-
-/** Ширина плитки стены: четверть экрана на телефоне, восьмая на планшете, шестая на компьютере */
-const WALL_SIZES = '(max-width: 599px) 25vw, (max-width: 1099px) 13vw, 18vw'
-
-/** Кадр в чате и на стене. Пустой alt: подпись и смысл несёт текст рядом. У кадров стены два размера */
-function Pic({ src, className, style, lazy }: { src: string; className?: string; style?: CSSProperties; lazy?: boolean }) {
-  const set = src.endsWith('-960.webp') ? `${asset(src.replace('-960.webp', '-480.webp'))} 480w, ${asset(src)} 960w` : undefined
+/** Кадр в чате. Пустой alt: подпись и смысл несёт текст рядом */
+function Pic({ src, className, style }: { src: string; className?: string; style?: CSSProperties }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- статическая выгрузка, оптимизатора next/image нет
-    <img
-      className={className}
-      src={asset(src)}
-      srcSet={set}
-      sizes={set ? WALL_SIZES : undefined}
-      alt=""
-      width={600}
-      height={800}
-      style={style}
-      decoding="async"
-      loading={lazy ? 'lazy' : undefined}
-    />
+    <img className={className} src={asset(src)} alt="" width={600} height={800} style={style} decoding="async" />
   )
 }
 
@@ -80,6 +55,7 @@ const COVER = '/cases/mimimibot/real/cover.webp'
 const LOGO = '/cases/mimimibot/real/avatar.webp'
 /** Тот же шаблон без белой рамки: квадрат в чате обрезает её, полосы по бокам смотрятся случайно */
 const TEMPLATE = '/cases/mimimibot/real/tpl-red-crop.webp'
+const READY = '/cases/mimimibot/gen/you-red.webp'
 
 /** Логотип бота в шапке чата */
 function Logo() {
@@ -110,23 +86,21 @@ function feedOf(box: HTMLElement | null) {
 }
 
 /**
- * MiMiMi AI. Сцена: стена шаблонов, как доска, живёт вокруг и позади чата.
- * Человек листает карусель, выбирает кадр, шлёт три селфи, идёт генерация,
- * и готовый кадр с лицом встаёт на место шаблона. Стена откликается на
- * каждый шаг: подсвечивает кадр из чата, показывает ожидание и результат.
+ * MiMiMi AI. Сцена: 3D-фотостудия с камерой мгновенной печати, рядом чат бота.
+ * Шаблоны едут на тросе, выбранный подсвечен; три селфи вылетают из чата в камеру,
+ * кольцо объектива набирает свет, вспышка, и из щели выезжает готовый снимок.
  * Лента как в настоящем Telegram: переписка копится, старое уезжает вверх
  */
 export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
   const d = data as unknown as Data
   const [ref, play] = usePlay(SPANS, { hold: 1400 })
   const { step } = play
-  const byId = Object.fromEntries(d.tiles.map((x) => [x.id, x])) as Record<string, Tile>
 
   // Внутри шага: набор бота, ответ, продолжение, нажатие кнопки. Пауза и reduced-motion показывают итог
   const [ph, setPh] = useState({ step: -1, n: 0 })
   useEffect(() => {
     if (!play.inView || play.stopped) return
-    const ids = MARKS.map((ms, i) => window.setTimeout(() => setPh({ step, n: i + 1 }), ms))
+    const ids = (step === 4 ? MARKS_DONE : MARKS).map((ms, i) => window.setTimeout(() => setPh({ step, n: i + 1 }), ms))
     return () => ids.forEach((id) => window.clearTimeout(id))
   }, [step, play.inView, play.stopped])
   const n = play.stopped ? MARKS.length : ph.step === step ? ph.n : 0
@@ -172,15 +146,6 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
     return () => runs.forEach((a) => a.cancel())
   }, [atStart, play.stopped])
 
-  const wall: { ids: string[]; hide?: boolean }[] = [
-    { ids: d.cols[0] },
-    { ids: d.cols[1] },
-    { ids: d.fill[0], hide: true },
-    { ids: d.fill[1], hide: true },
-    { ids: d.cols[2] },
-    { ids: d.cols[3] },
-  ]
-
   const cur = d.steps[step]
 
   return (
@@ -191,30 +156,8 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
         <Title item={item} />
 
         <div className={styles.stage} data-live={play.inView || undefined}>
-          <div className={styles.wall} aria-hidden="true">
-            {wall.map((col, ci) => (
-              <div key={ci} className={styles.col} data-hide={col.hide || undefined} data-i={ci}>
-                {col.ids.map((id, ti) => {
-                  const tile = byId[id]
-                  const s: State = col.hide ? 'idle' : stateOf(id, step)
-                  const extra = ti > 1
-                  return (
-                    <div key={id} className={styles.tile} data-s={s} data-tall={tile.tall || undefined} data-extra={extra || undefined}>
-                      <Pic src={tile.src} className={styles.base} lazy={extra || col.hide} />
-                      {tile.you && <Pic src={tile.you} className={styles.you} />}
-                      {s === 'gen' && (
-                        <span className={styles.gen}>
-                          <i className={styles.sweep} />
-                          <b>{d.gen.eta}</b>
-                          <i key={step} className={styles.fill} style={{ animationDuration: `${SPANS[4]}ms` }} />
-                        </span>
-                      )}
-                      {s !== 'idle' && <span className={styles.tag}>{d.tag[s]}</span>}
-                    </div>
-                  )
-                })}
-              </div>
-            ))}
+          <div className={styles.view}>
+            <Reel base="/cases/mimimibot/3d" stills={STILLS} step={step} run={play.playing} pan={step > 3 ? 'shot' : 'cam'} className={styles.reel} />
           </div>
 
           <div ref={phone} className={styles.phone} data-lead={(step === 0 && (play.stopped || n < 4)) || undefined}>
@@ -280,7 +223,7 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
                 <>
                   <Msg side="in" tone="ok" time={CLOCK[4]} tail={false} className={styles.first}>
                     <span className={styles.media} data-glint>
-                      <Pic src={byId.red.you ?? byId.red.src} className={styles.shot} />
+                      <Pic src={READY} className={styles.shot} />
                     </span>
                     <span className={styles.said}>{said(d.done.text)}</span>
                   </Msg>
@@ -296,7 +239,11 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
                 </>
               )}
             </Chat>
+          </div>
+        </div>
 
+          <div className={styles.under}>
+            <Cap className={styles.cap}>{cur.cap}</Cap>
             <div key={step} className={styles.dock} aria-hidden="true">
               {step === 0 ? <Mono>{d.speed.title}</Mono> : (
                 <ul className={styles.log}>
@@ -319,17 +266,12 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
                 </ul>
               )}
             </div>
-          </div>
-
-          <div className={styles.under}>
-            <Cap className={styles.cap}>{cur.cap}</Cap>
             <Controls play={play} t={{ ...t.show.cast, prev: t.show.prev, next: t.show.next }} className={styles.controls} />
             <div className={styles.notes}>
               <Note>{t.show.cast.demo}</Note>
               <Note>{d.note}</Note>
             </div>
           </div>
-        </div>
 
         <Reveal className={styles.intro}>
           <Lead item={item} />

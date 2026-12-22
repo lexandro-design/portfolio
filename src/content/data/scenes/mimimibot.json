@@ -7,109 +7,6 @@
     "field": "Сообщение"
   },
   "note": "Обложка и шаблоны настоящие, из бота. Героиня вымышленная: селфи и готовый кадр показывают логику бота, то же лицо и причёска в образе шаблона. Это не результат бота и не фото клиента.",
-  "wall": {
-    "title": "стена шаблонов",
-    "note": "кадры лежат в базе и меняются без кода"
-  },
-  "tiles": [
-    {
-      "id": "red",
-      "src": "/cases/mimimibot/real/tpl-red.webp",
-      "you": "/cases/mimimibot/gen/you-red.webp"
-    },
-    {
-      "id": "studio",
-      "src": "/cases/mimimibot/wall/studio-960.webp",
-      "tall": true
-    },
-    {
-      "id": "gold",
-      "src": "/cases/mimimibot/wall/gold-960.webp"
-    },
-    {
-      "id": "grey",
-      "src": "/cases/mimimibot/wall/grey-960.webp"
-    },
-    {
-      "id": "dark",
-      "src": "/cases/mimimibot/wall/dark-960.webp"
-    },
-    {
-      "id": "roses",
-      "src": "/cases/mimimibot/wall/roses-960.webp",
-      "tall": true
-    },
-    {
-      "id": "stairs",
-      "src": "/cases/mimimibot/wall/stairs-960.webp"
-    },
-    {
-      "id": "camera",
-      "src": "/cases/mimimibot/wall/camera-960.webp"
-    },
-    {
-      "id": "bouquet",
-      "src": "/cases/mimimibot/wall/bouquet-960.webp",
-      "tall": true
-    },
-    {
-      "id": "hall",
-      "src": "/cases/mimimibot/wall/hall-960.webp"
-    },
-    {
-      "id": "lift",
-      "src": "/cases/mimimibot/wall/lift-960.webp",
-      "tall": true
-    },
-    {
-      "id": "halo",
-      "src": "/cases/mimimibot/wall/halo-960.webp"
-    },
-    {
-      "id": "smoke",
-      "src": "/cases/mimimibot/wall/smoke-960.webp"
-    },
-    {
-      "id": "pink",
-      "src": "/cases/mimimibot/wall/pink-960.webp"
-    },
-    {
-      "id": "mirror",
-      "src": "/cases/mimimibot/wall/mirror-960.webp"
-    },
-    {
-      "id": "cream",
-      "src": "/cases/mimimibot/wall/cream-960.webp"
-    }
-  ],
-  "cols": [
-    [
-      "studio",
-      "gold",
-      "smoke"
-    ],
-    [
-      "dark",
-      "roses",
-      "stairs"
-    ],
-    [
-      "camera",
-      "bouquet",
-      "hall"
-    ],
-    [
-      "red",
-      "lift",
-      "halo"
-    ]
-  ],
-  "tag": {
-    "look": "в чате",
-    "pick": "выбран",
-    "gen": "генерация",
-    "you": "ваш кадр"
-  },
   "selfies": [
     "/cases/mimimibot/gen/selfie-1.webp",
     "/cases/mimimibot/gen/selfie-2.webp",
@@ -243,24 +140,12 @@
       "log": "статус опрашивается каждые 10 секунд"
     },
     {
-      "cap": "Пробный кадр бесплатный: готовый встаёт на место шаблона.",
+      "cap": "Пробный кадр бесплатный: снимок выезжает из камеры и сразу приходит в чат.",
       "log": "выдача результата: один кадр на нажатие"
     },
     {
       "cap": "Дальше выбор модели: ЛАЙТ или ПРО.",
       "log": "токены списываются атомарно, при сбое возвращаются"
     }
-  ],
-  "fill": [
-    [
-      "smoke",
-      "pink",
-      "mirror"
-    ],
-    [
-      "cream",
-      "stairs",
-      "hall"
-    ]
   ]
 }

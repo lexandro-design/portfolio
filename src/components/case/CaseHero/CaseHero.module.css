@@ -213,6 +213,21 @@
   margin-block-start: var(--space-2xl);
 }
 
+/* Живая модель стоит справа во весь рост: от заголовка до низа лида */
+.hero[data-stage='model'] .intro {
+  position: relative;
+  min-block-size: 372px;
+}
+
+.hero[data-stage='model'] .stage {
+  position: absolute;
+  inset-block-end: -12px;
+  inset-inline-end: calc(var(--space-2xl) * -1);
+  inline-size: 68%;
+  block-size: clamp(500px, 31.7vw + 196px, 780px);
+  margin: 0;
+}
+
 /* Ролик снят на чёрном: шапка тёмная в любой теме, иначе по краям видна рамка */
 .hero[data-stage='film'] {
   --bg-base: #0a0a0a;
@@ -345,11 +360,23 @@
     overflow: hidden;
   }
 
-  .hero[data-stage='film'] .stage {
+  .hero[data-stage='film'] .stage,
+  .hero[data-stage='model'] .stage {
     position: static;
     inline-size: auto;
     block-size: auto;
     mask-image: none;
+  }
+
+  .hero[data-stage='model'] .intro {
+    min-block-size: 0;
+  }
+
+  /* Над рогами в кадре пустое поле, огонь выходит ниже сцены */
+  .hero[data-stage='model'] .stage {
+    margin-block-start: -40px;
+    margin-inline: calc((100vw - 100%) / -2);
+    overflow: visible;
   }
 }
 

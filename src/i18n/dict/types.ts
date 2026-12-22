@@ -272,6 +272,8 @@ export type Dict = {
     story: string
     /** Заголовок оглавления глав в шапке кейса */
     toc: string
+    /** Подсказка у живой 3D-модели в шапке кейса про игру */
+    fire: string
     /** «Коротко» под шапкой кейса */
     brief: { label: string; task: string; did: string; result: string; role: string; process: string }
     /** Интерактивные блоки раскрытия */

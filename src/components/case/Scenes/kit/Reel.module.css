@@ -1,0 +1,14 @@
+.film {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 420ms linear;
+}
+
+.film[data-on] {
+  opacity: 1;
+  transition: none;
+}
