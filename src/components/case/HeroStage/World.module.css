@@ -26,6 +26,10 @@
   transform: scale(1.05);
 }
 
+.root[data-cut] .poster {
+  transform: none;
+}
+
 /* Ролик только кормит холст: в нём под цветом лежит глубина, показывать его самого нельзя */
 .video {
   inline-size: 2px;

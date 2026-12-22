@@ -292,7 +292,7 @@
   display: none;
 }
 
-.hero[data-stage='world'] .intro {
+.hero[data-stage='world']:not([data-cut]) .intro {
   min-block-size: 372px;
 }
 
@@ -327,10 +327,28 @@
   mask-composite: intersect;
 }
 
-/* Кадр вырезанной сцены виден целиком: гасим только самый край, где тень иначе обрывается */
+/* Кадр вырезанной сцены виден целиком: гасим только самый край, где тень иначе обрывается. Сцена влезает
+   в первый экран по высоте, шапка не ниже неё, а на очень широком экране сцена держится рядом с текстом */
+.hero[data-cut] {
+  --scene: min(var(--wide), 1500px, max(760px, (100svh - 76px) * 1.42));
+}
+
 .hero[data-cut] .stage {
+  inset-inline-end: max(calc((100vw - 100%) / -2), -220px);
+  inline-size: var(--scene);
   block-size: auto;
   mask-image: none;
+}
+
+@media (min-width: 1024px) {
+  .hero[data-cut] {
+    min-block-size: calc(var(--scene) / 1.42 + var(--space-lg));
+  }
+
+  /* Оглавление и факты начинаются ниже предметов: 150px занимают ссылка назад и строка над заголовком */
+  .hero[data-cut] .intro {
+    min-block-size: calc(var(--scene) / 1.42 - 150px);
+  }
 }
 
 .hero[data-cut] .stage > * {
@@ -361,7 +379,7 @@
   content: '';
   position: absolute;
   z-index: -1;
-  inset: -18% -16%;
+  inset: -18% -16% -7%;
   background: radial-gradient(
     closest-side,
     var(--lit),
@@ -507,6 +525,7 @@
   .hero[data-cut] .stage {
     position: relative;
     inset: auto;
+    inline-size: auto;
     overflow: visible;
     mask-image: none;
   }

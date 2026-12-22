@@ -1,29 +1,32 @@
 /**
  * Кадр ролика сложен по высоте: сверху цвет (две трети), снизу карта глубины (треть),
- * белое ближе. У вырезанной сцены (CUT) низ поделён: слева треть ширины глубина, справа
- * прозрачность, цвет на неё уже умножен. Пола в кадре нет, есть только тени: фоном служит сама тема. Для каждой точки идём от ближнего слоя к дальнему и берём первый,
+ * белое ближе. У вырезанной сцены (CUT) части стоят в ряд по ширине: половина цвет, 5/16
+ * прозрачность (цвет на неё уже умножен), 3/16 глубина. Пола в кадре нет, есть только тени:
+ * фоном служит сама тема. Для каждой точки идём от ближнего слоя к дальнему и берём первый,
  * который её закрывает: так ближние предметы честно перекрывают дальние
  */
 const VERT = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x,-a.y)*.5+.5;gl_Position=vec4(a,0.,1.);}'
 const FRAG = `precision highp float;
 varying vec2 v;uniform sampler2D t;uniform vec4 fit;uniform vec2 m;
 #ifdef CUT
-float deep(vec2 p){p=clamp(p,.004,.996);return texture2D(t,vec2(p.x/3.,(2.+p.y)/3.)).r;}
+float deep(vec2 p){p=clamp(p,.003,.997);return texture2D(t,vec2(.8125+p.x*.1875,p.y)).r;}
+vec3 tone(vec2 p){return texture2D(t,vec2(min(p.x,.999)*.5,p.y)).rgb;}
 #else
 float deep(vec2 p){p=clamp(p,.002,.998);return texture2D(t,vec2(p.x,(2.+p.y)/3.)).r;}
+vec3 tone(vec2 p){return texture2D(t,vec2(p.x,p.y*2./3.)).rgb;}
 #endif
 void main(){
   vec2 p=v*fit.xy+fit.zw;
-  float z=1.,dz=1./20.,gap=0.;vec2 q=p;
-  for(int i=0;i<21;i++){
+  float z=1.,dz=1./28.,gap=0.;vec2 q=p;
+  for(int i=0;i<29;i++){
     q=p+m*(z-.55);float d=deep(q)-z;
     if(d>=0.){float k=d/max(d-gap,.0001);q=p+m*(z+dz*clamp(k,0.,1.)-.55);break;}
     gap=d;z-=dz;
   }
   q=clamp(q,.001,.997);
-  vec3 c=texture2D(t,vec2(q.x,q.y*2./3.)).rgb;
+  vec3 c=tone(q);
 #ifdef CUT
-  float a=smoothstep(.012,.99,texture2D(t,vec2((1.+2.*clamp(q.x,.002,.998))/3.,(2.+q.y)/3.)).r);
+  float a=smoothstep(.012,.99,texture2D(t,vec2(.5+.3125*clamp(q.x,.002,.998),q.y)).r);
   c*=step(.004,a);gl_FragColor=vec4(c,max(a,max(c.r,max(c.g,c.b))));
 #else
   gl_FragColor=vec4(c,1.);

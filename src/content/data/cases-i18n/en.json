@@ -41,7 +41,7 @@
         "body": [
           "My own initiative: I wanted to check the design in a browser, not only in Figma, so I built the site from my own layout. I did it for myself.",
           "Every section of the layout is carried over: home, catalog with filters and sorting, product page with volume options, cart, sign-in, account, checkout, gift cards, brands, promotions, news, stores and help. That came to 33 routes and more than 170 components.",
-          "Next.js, React and TypeScript, styles in CSS Modules, the layout’s tokens moved into CSS variables. The catalog is read through a single data layer, so the product source changes without touching components. Cart and favorites are stored in the browser. Every screen is checked against the layout at 1440, 768 and 375: a script puts a shot of the site next to the layout frame. There are tests, including an accessibility check."
+          "Next.js, React and TypeScript, styles in CSS Modules, the layout’s tokens moved into CSS variables. The catalog is read through a single data layer, so the product source changes without touching components. Cart and favorites are stored in the browser. Every screen is checked against the layout at 1440, 768 and 375: an automatic check puts a shot of the site next to the layout frame. There are tests, including an accessibility check."
         ]
       }
     ],
@@ -959,7 +959,7 @@
       {
         "title": "why",
         "body": [
-          "The services were scattered across hotkeys, scheduler tasks and scripts. To turn something off before a game or to see what was running, I had to remember where it lived."
+          "The services were scattered across hotkeys, scheduler tasks and separate files. To turn something off before a game or to see what was running, I had to remember where it lived."
         ]
       },
       {

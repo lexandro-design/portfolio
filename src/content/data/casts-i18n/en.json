@@ -393,7 +393,7 @@
     "log": "lives in the tray, the window opens on a hotkey"
    },
    {
-    "cap": "Need local models: one button instead of a script.",
+    "cap": "Need local models: one button instead of a command.",
     "log": "service start",
     "set": {
      "note": "running"
@@ -436,7 +436,7 @@
     "cap": "What is running and how to turn it off is visible in one window.",
     "big": {
      "v": "1",
-     "l": "window instead of hotkeys and scripts"
+     "l": "window instead of scattered hotkeys"
     },
     "v": [
      {},
