@@ -1,3 +1,10 @@
+/* Шапка-мир внутри сцены: на всю ширину окна, вплотную к меню */
+.band {
+  inline-size: 100vw;
+  margin-block: calc(var(--space-lg) * -1) var(--space-2xl);
+  margin-inline: calc((100% - 100vw) / 2);
+}
+
 .mono {
   font-family: var(--font-mono);
   font-size: var(--type-mono);

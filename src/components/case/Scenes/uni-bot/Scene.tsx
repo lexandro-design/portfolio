@@ -2,25 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from 'react'
 import type { SceneProps } from '../types'
-import {
-  Back,
-  Brief,
-  Cap,
-  Chat,
-  Controls,
-  Facts,
-  Keys,
-  Lead,
-  Meta,
-  Mono,
-  Msg,
-  Note,
-  Reveal,
-  Sys,
-  Title,
-  useReduced,
-  usePlay,
-} from '../kit'
+import { Brief, Cap, Chat, Controls, Facts, Keys, Lead, Mono, Msg, Note, Reveal, Sys, Top, usePlay, useReduced } from '../kit'
 import scene from '../Scene.module.css'
 import styles from './Scene.module.css'
 
@@ -142,9 +124,7 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
   return (
     <header ref={ref} className={`${scene.scene} ${styles.root}`}>
       <div className="container">
-        <Back meta={meta} />
-        <Meta item={item} meta={meta} />
-        <Title item={item} />
+        <Top item={item} meta={meta} />
 
         <section className={styles.axis} aria-label={d.axis.aria}>
           <div className={styles.axHead}>

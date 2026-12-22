@@ -1,7 +1,9 @@
 import Link from 'next/link'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Arrow } from '@/components/ui/Arrow'
 import { ClientLogo } from '@/components/ui/ClientLogo'
+import { getStage } from '@/content/stage'
+import { HeroStage } from '@/components/case/HeroStage'
 import type { SceneProps } from '../types'
 import hero from '@/components/case/CaseHero/CaseHero.module.css'
 import styles from './Head.module.css'
@@ -45,7 +47,47 @@ export function Title({ item, className }: Pick<SceneProps, 'item'> & { classNam
   )
 }
 
+/**
+ * Верх страницы: назад, мета, заголовок. Есть у кейса свой мир (content/stage.ts),
+ * шапка становится полосой во всю ширину в его цвете, лид переезжает сюда же
+ */
+export function Top({ item, meta }: Pick<SceneProps, 'item' | 'meta'>) {
+  const stage = getStage(item.slug)
+  const head = (
+    <>
+      <Back meta={meta} />
+      <Meta item={item} meta={meta} />
+      <Title item={item} />
+    </>
+  )
+  if (!stage?.world) return head
+
+  const { color, wide = 68, light } = stage.world
+  return (
+    <div
+      className={`${hero.hero} ${styles.band}`}
+      data-stage="world"
+      data-light={light || undefined}
+      style={{ '--world': color, '--wide': `${wide}vw` } as CSSProperties}
+    >
+      <div className="container">
+        {head}
+        <div className={hero.intro} data-stage="">
+          <div className={hero.lead}>
+            <p>{item.lead}</p>
+          </div>
+          <div className={hero.stage}>
+            <HeroStage stage={stage} label={`${item.title}: ${item.tagline}`} hint="" />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** Лид под сценой. Если он уже стоит в шапке-мире, второй раз не нужен */
 export function Lead({ item, className, children }: Pick<SceneProps, 'item'> & { className?: string; children?: ReactNode }) {
+  if (getStage(item.slug)?.world) return children ? <div className={hero.lead}>{children}</div> : null
   return (
     <div className={[hero.lead, className].filter(Boolean).join(' ')}>
       <p>{item.lead}</p>

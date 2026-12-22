@@ -299,7 +299,7 @@
 /* Заголовок держится левой колонки и не ложится на сцену */
 @media (min-width: 1024px) {
   .hero[data-stage='world'] .title {
-    max-inline-size: min(8em, 44%);
+    max-inline-size: min(8em, 40%);
     font-size: clamp(56px, 5.5vw, 96px);
   }
 
