@@ -9,6 +9,9 @@ import styles from './World.module.css'
 /** Сколько кадра видно: запас по краям, чтобы при сдвиге не открылась кромка. То же число в стилях у постера */
 const ZOOM = 1.05
 
+/** Точек по ширине в ролике вырезанной сцены: она видна целиком, без запаса, за кромкой пусто */
+const FULL = 2048
+
 type Props = { src: string; focus?: number; /** Сцена вырезана: фон прозрачный, его даёт тема */ cut?: boolean; label: string }
 
 /**
@@ -30,7 +33,8 @@ export function World({ src, focus = 0.5, cut, label }: Props) {
     const stop = new AbortController()
     const { signal } = stop
     const hover = matchMedia('(hover: hover)').matches
-    const dpr = Math.min(innerWidth < 1024 ? 2 : 1.5, devicePixelRatio)
+    // На широком окне холст с запасом против ступенек на краях, но не больше самого ролика
+    const dense = (css: number) => (innerWidth < 1024 ? Math.min(2, devicePixelRatio) : cut ? Math.max(1, Math.min(1.5, FULL / css)) : Math.min(1.5, devicePixelRatio))
     let raf = 0
     let seen = false
     let lost = false
@@ -56,7 +60,7 @@ export function World({ src, focus = 0.5, cut, label }: Props) {
       if (film.readyState < 2 || !w) return
       const fresh = film.currentTime !== frame
       frame = film.currentTime
-      draw(fresh ? film : null, x, y, { w, h, focus, zoom: ZOOM })
+      draw(fresh ? film : null, x, y, { w, h, focus, zoom: cut ? 1 : ZOOM })
       if (!shown) {
         shown = true
         setReady(true)
@@ -77,6 +81,7 @@ export function World({ src, focus = 0.5, cut, label }: Props) {
     )
     io.observe(el)
     const ro = new ResizeObserver(([e]) => {
+      const dpr = dense(e.contentRect.width)
       w = Math.round(e.contentRect.width * dpr)
       h = Math.round(e.contentRect.height * dpr)
     })
@@ -114,7 +119,7 @@ export function World({ src, focus = 0.5, cut, label }: Props) {
   return (
     <div className={styles.root} data-ready={ready || undefined} data-cut={cut || undefined} style={{ '--focus': `${focus * 100}%` } as CSSProperties}>
       {/* eslint-disable-next-line @next/next/no-img-element -- статическая выгрузка, оптимизатора next/image нет */}
-      <img className={styles.poster} src={asset(`${src}/hero.webp`)} alt={label} width={1536} height={1080} decoding="async" fetchPriority="high" />
+      <img className={styles.poster} src={asset(`${src}/hero.webp`)} alt={label} width={cut ? 2048 : 1536} height={cut ? 1440 : 1080} decoding="async" fetchPriority="high" />
       <video ref={video} className={styles.video} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
       <canvas ref={canvas} className={styles.canvas} aria-hidden="true" />
     </div>

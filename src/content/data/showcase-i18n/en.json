@@ -2000,7 +2000,7 @@
   },
   "ai-console": {
     "brief": {
-      "task": "Services were scattered across hotkeys, scheduler tasks and scripts: to understand what was running, I had to remember where it lived.",
+      "task": "Services were scattered across hotkeys, scheduler tasks and separate files: to understand what was running, I had to remember where it lived.",
       "did": [
         "One window: each service has a status and an on or off button",
         "The office tab shows agents as characters",
@@ -2014,7 +2014,7 @@
       "nums": [
         {
           "v": "1",
-          "l": "window instead of hotkeys and scripts"
+          "l": "window instead of scattered hotkeys"
         }
       ]
     },
