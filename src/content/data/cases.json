@@ -2535,10 +2535,11 @@
     },
     "card": {
       "src": "/cases/channel-pipeline/tile.jpg",
+      "live": "/cases/channel-pipeline/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "automation"
   },
@@ -2622,6 +2623,8 @@
     },
     "card": {
       "src": "/cases/prof-study/tile.jpg",
+      "live": "/cases/prof-study/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
@@ -4606,6 +4609,14 @@
     ],
     "thumb": {
       "src": "/cases/svarka-3d/thumb.webp",
+      "caption": "",
+      "w": 1216,
+      "h": 860
+    },
+    "card": {
+      "src": "/cases/svarka-3d/tile.jpg",
+      "live": "/cases/svarka-3d/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
