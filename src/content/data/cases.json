@@ -626,6 +626,7 @@
     "card": {
       "src": "/cases/otrx/tile.jpg",
       "live": "/cases/otrx/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
@@ -1240,6 +1241,7 @@
     "card": {
       "src": "/cases/meeting-rooms/tile.jpg",
       "live": "/cases/meeting-rooms/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
