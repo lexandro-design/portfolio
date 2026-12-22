@@ -73,6 +73,10 @@ const STAGES: Record<string, Stage> = {
   tetrasis: { world: { src: '/cases/tetrasis/3d', color: '#8fbf4f', focus: 0.5, cut: true } },
   'fitness-bot': { world: { src: '/cases/fitness-bot/3d', color: '#0fa9bd', focus: 0.5, cut: true } },
   'uni-bot': { world: { src: '/cases/uni-bot/3d', color: '#5fbf95', focus: 0.5, wide: 59, cut: true } },
+  'svarprom-nn': { world: { src: '/cases/svarprom-nn/3d', color: '#f58a1f', focus: 0.5, cut: true } },
+  svarnoy52: { world: { src: '/cases/svarnoy52/3d', color: '#2f6fb5', focus: 0.5, cut: true } },
+  'lead-agent': { world: { src: '/cases/lead-agent/3d', color: '#5a4bf0', focus: 0.5, cut: true } },
+  'mail-to-crm': { world: { src: '/cases/mail-to-crm/3d', color: '#7d6ae6', focus: 0.5, wide: 57, cut: true } },
   'garden-td': { model: { src: '/cases/garden-td/3d/zmey.bin', poster: '/cases/garden-td/3d/zmey.webp' } },
 }
 

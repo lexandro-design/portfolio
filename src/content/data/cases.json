@@ -2877,10 +2877,11 @@
     },
     "card": {
       "src": "/cases/mail-to-crm/tile.jpg",
+      "live": "/cases/mail-to-crm/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "automation"
   },
@@ -3637,6 +3638,8 @@
     },
     "card": {
       "src": "/cases/svarnoy52/tile.jpg",
+      "live": "/cases/svarnoy52/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
@@ -3951,6 +3954,8 @@
     },
     "card": {
       "src": "/cases/svarprom-nn/tile.jpg",
+      "live": "/cases/svarprom-nn/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
@@ -4380,10 +4385,11 @@
     },
     "card": {
       "src": "/cases/lead-agent/tile.jpg",
+      "live": "/cases/lead-agent/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "bot"
   },
