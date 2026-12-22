@@ -1237,6 +1237,7 @@
     "note": "Все скриншоты на демо-данных.",
     "card": {
       "src": "/cases/meeting-rooms/tile.jpg",
+      "live": "/cases/meeting-rooms/tile.mp4",
       "caption": "",
       "w": 1216,
       "h": 860

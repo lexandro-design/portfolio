@@ -64,7 +64,8 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
     <header
       className={styles.hero}
       data-stage={kind}
-      style={stage?.world ? ({ '--world': stage.world.color } as CSSProperties) : undefined}
+      data-light={stage?.world?.light || undefined}
+      style={stage?.world ? ({ '--world': stage.world.color, '--wide': `${stage.world.wide ?? 68}vw` } as CSSProperties) : undefined}
     >
       <div className="container">
         <Link href={back.href} className={styles.back}>

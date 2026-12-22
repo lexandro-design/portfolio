@@ -34,32 +34,12 @@ export type Stage = {
   wide?: boolean
   /** Живая 3D-модель (Змей из игры) */
   model?: { src: string; poster: string }
-  /** Свой мир кейса: 3D-ролик с картой глубины, цвет шапки и точка кадра, которая остаётся на телефоне */
-  world?: { src: string; color: string; focus?: number }
+  /** Свой мир кейса: 3D-ролик с картой глубины, цвет шапки и точка кадра, которая остаётся на телефоне. light — светлый мир, текст тёмный,
+   *  wide — ширина сцены в vw, если длинный заголовок иначе ложится на неё */
+  world?: { src: string; color: string; focus?: number; light?: boolean; wide?: number }
   /** Готовый 3D-ролик во всю сцену */
   film?: { src: string; poster: string; mobile: { src: string; poster: string } }
 }
-
-const FREE = '#2f9f76'
-const BUSY = '#e8562a'
-const OFF = '#7d8794'
-
-/** Комнаты списка: занятые стоят выше свободных */
-const rooms = [
-  [FREE, FREE, FREE, BUSY],
-  [FREE, FREE, BUSY, FREE],
-  [FREE, FREE, BUSY, OFF],
-].flatMap((row, j) =>
-  row.map((side, i): Lift => ({
-    x: 293 + i * 326.7,
-    y: 356 + j * 227,
-    w: 300,
-    h: 200,
-    r: 14,
-    side,
-    z: side === BUSY ? 58 : side === FREE ? 18 : 6,
-  })),
-)
 
 /** Столбики «Истечения по месяцам»: верх каждого в пикселях файла */
 const bars = [849, 821, 808, 794, 752, 738, 752, 766, 794, 807, 821, 835].map(
@@ -76,21 +56,7 @@ const STAGES: Record<string, Stage> = {
     },
   },
   otrx: { world: { src: '/cases/otrx/3d', color: '#05346b', focus: 0.62 } },
-  'meeting-rooms': {
-    h: 640,
-    tilt: { rx: 48, ry: 0, rz: -26 },
-    planes: [
-      {
-        src: '/cases/meeting-rooms/01.jpg',
-        size: [1600, 1138],
-        crop: { x: 0, y: 0, w: 1600, h: 1138 },
-        at: { x: -20, y: -10, w: 830 },
-        r: 14,
-        body: { d: 14, color: '#c3cedb' },
-        lifts: rooms,
-      },
-    ],
-  },
+  'meeting-rooms': { world: { src: '/cases/meeting-rooms/3d', color: '#b4c5d9', focus: 0.45, light: true, wide: 60 } },
   saldo: { world: { src: '/cases/saldo/3d', color: '#135936', focus: 0.5 } },
   'pix-bi': {
     h: 620,

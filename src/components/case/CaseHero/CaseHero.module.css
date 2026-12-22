@@ -279,6 +279,15 @@
   color: var(--fg-primary);
 }
 
+.hero[data-stage='world'][data-light] {
+  --bg-elevated: color-mix(in oklab, var(--world) 70%, #fff);
+  --fg-primary: #0b1826;
+  --fg-secondary: rgb(11 24 38 / 0.82);
+  --fg-tertiary: rgb(11 24 38 / 0.72);
+  --border-hair: rgb(11 24 38 / 0.2);
+  --border-hover: rgb(11 24 38 / 0.45);
+}
+
 .hero[data-stage='world']::before {
   display: none;
 }
@@ -290,11 +299,12 @@
 /* Заголовок держится левой колонки и не ложится на сцену */
 @media (min-width: 1024px) {
   .hero[data-stage='world'] .title {
-    max-inline-size: min(7.2em, 44%);
+    max-inline-size: min(8em, 44%);
+    font-size: clamp(56px, 5.5vw, 96px);
   }
 
-  /* Справа вверху сама сцена: логотип лёг бы поверх неё */
-  .hero[data-stage='world'] .logo {
+  /* Справа вверху сама сцена: логотип и год легли бы поверх неё, год есть в фактах */
+  .hero[data-stage='world'] .metaEnd {
     display: none;
   }
 }
@@ -304,8 +314,8 @@
   z-index: -1;
   inset-block-start: calc(var(--space-lg) * -1);
   inset-inline-end: calc((100vw - 100%) / -2);
-  inline-size: min(68vw, 1500px);
-  block-size: clamp(620px, 47vw, 940px);
+  inline-size: min(var(--wide), 1500px);
+  block-size: clamp(620px, calc(var(--wide) * 0.69), 940px);
   margin: 0;
   mask-image: linear-gradient(to right, transparent, #000 26%), linear-gradient(to top, transparent, #000 16%);
   mask-composite: intersect;
