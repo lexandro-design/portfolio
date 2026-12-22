@@ -626,6 +626,7 @@
     "card": {
       "src": "/cases/otrx/tile.jpg",
       "live": "/cases/otrx/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
@@ -1240,6 +1241,7 @@
     "card": {
       "src": "/cases/meeting-rooms/tile.jpg",
       "live": "/cases/meeting-rooms/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
@@ -1976,6 +1978,7 @@
     "card": {
       "src": "/cases/meg-site/tile.jpg",
       "live": "/cases/meg-site/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
@@ -2174,6 +2177,7 @@
     "card": {
       "src": "/cases/pix-bi/tile.jpg",
       "live": "/cases/pix-bi/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
@@ -2257,6 +2261,7 @@
     "card": {
       "src": "/cases/ai-translator/tile.jpg",
       "live": "/cases/ai-translator/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
@@ -2357,6 +2362,7 @@
     "card": {
       "src": "/cases/vacation-plan/tile.jpg",
       "live": "/cases/vacation-plan/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
