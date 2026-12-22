@@ -994,6 +994,7 @@
     "card": {
       "src": "/cases/mimimibot/tile.jpg",
       "live": "/cases/mimimibot/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
@@ -1077,6 +1078,7 @@
     "card": {
       "src": "/cases/food-assistants/tile.jpg",
       "live": "/cases/food-assistants/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860

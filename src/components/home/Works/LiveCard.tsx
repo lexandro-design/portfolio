@@ -8,6 +8,9 @@ import styles from './LiveCard.module.css'
 /** Уже этого картинка стоит в строке списка: движения там не разглядеть */
 const SMALL = 140
 
+/** До скольких точек экрана хватает малого ролика (724 px). Большой там ужимался бы больше чем вдвое, и края шли бы ступеньками */
+const FINE = 610
+
 const onSteel = (src: string) => src.replace('.mp4', '-steel.mp4')
 
 /** Тот же первый кадр на металлическом листе. Виден только в теме «Металл», в остальных браузер его не качает */
@@ -35,7 +38,8 @@ export function LiveCard({ src, steel }: { src: string; steel?: boolean }) {
     const play = () => {
       if (stillMotion() || video.clientWidth < SMALL) return
       clearTimeout(rest)
-      const file = asset(steel && document.documentElement.dataset.theme === 'steel' ? onSteel(src) : src)
+      const base = steel && document.documentElement.dataset.theme === 'steel' ? onSteel(src) : src
+      const file = asset(video.clientWidth * devicePixelRatio > FINE ? base : base.replace('.mp4', '-sm.mp4'))
       if (video.getAttribute('src') !== file) video.src = file
       video.play().catch(() => {})
     }
