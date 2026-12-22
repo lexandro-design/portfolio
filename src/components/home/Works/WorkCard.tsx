@@ -58,7 +58,7 @@ export function WorkCard({ item, index, href, flow, note, size, facts, style, cl
               preview={item.preview}
             />
           )}
-          {item.card?.live && <LiveCard src={item.card.live} />}
+          {item.card?.live && <LiveCard src={item.card.live} steel={item.card.steel} />}
           <span className={styles.chip}>{item.label}</span>
           {/* На живой сцене логотип лёг бы поверх предметов */}
           {item.card && !item.card.live && item.logo && <ClientLogo logo={item.logo} className={styles.logo} />}

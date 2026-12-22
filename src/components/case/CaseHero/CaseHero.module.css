@@ -266,7 +266,7 @@
 }
 
 /* Свой мир кейса: шапка целиком в его цвете, сцена стоит справа и растворяется в нём */
-.hero[data-stage='world'] {
+.hero[data-stage='world']:not([data-cut]) {
   --bg-base: var(--world);
   --bg-elevated: color-mix(in oklab, var(--world) 88%, #fff);
   --fg-primary: #fff;
@@ -325,6 +325,74 @@
   margin: 0;
   mask-image: linear-gradient(to right, transparent, #000 26%), linear-gradient(to top, transparent, #000 16%);
   mask-composite: intersect;
+}
+
+/* Кадр вырезанной сцены виден целиком: гасим только самый край, где тень иначе обрывается */
+.hero[data-cut] .stage {
+  block-size: auto;
+  mask-image: none;
+}
+
+.hero[data-cut] .stage > * {
+  block-size: auto;
+  aspect-ratio: 1.42;
+  mask-image: linear-gradient(to right, transparent, #000 10%), linear-gradient(to top, transparent, #000 3%);
+  mask-composite: intersect;
+}
+
+/* Текст поверх сцены: длинная строка заголовка не прячется под предметом */
+.hero[data-cut] :is(.title, .lead) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Вырезанная сцена: предметы стоят прямо на теме сайта, текст в цветах темы, цвет кейса только подсвечивает
+   место под ними. На тёмной теме это густой свет в темноте, на светлой бледный отсвет на бумаге, в космосе
+   туманность поверх звёзд, на металле подсветки нет: фоном всегда сам лист */
+.hero[data-cut] {
+  --lit: color-mix(in oklab, var(--world) 74%, #000);
+  --dim: color-mix(in oklab, var(--world) 20%, var(--bg-base));
+  isolation: isolate;
+  background: linear-gradient(var(--dim), var(--bg-base) 92%);
+}
+
+/* Свет стоит за самой сценой, поэтому на любом экране светит из-под предметов */
+.hero[data-cut] .stage::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -18% -16%;
+  background: radial-gradient(
+    closest-side,
+    var(--lit),
+    color-mix(in oklab, var(--lit) 72%, transparent) 36%,
+    color-mix(in oklab, var(--lit) 26%, transparent) 70%,
+    transparent
+  );
+}
+
+:global([data-theme='light']) .hero[data-cut] {
+  --lit: color-mix(in oklab, var(--world) 34%, #fff);
+  --dim: color-mix(in oklab, var(--world) 13%, var(--bg-base));
+}
+
+:global([data-theme='calm']) .hero[data-cut] {
+  --lit: color-mix(in oklab, var(--world) 20%, #fff);
+  --dim: color-mix(in oklab, var(--world) 7%, var(--bg-base));
+}
+
+:global([data-theme='space']) .hero[data-cut] {
+  --lit: color-mix(in oklab, var(--world) 52%, transparent);
+  --dim: transparent;
+  --bg-base: transparent;
+}
+
+:global([data-theme='steel']) .hero[data-cut] {
+  background: none;
+}
+
+:global([data-theme='steel']) .hero[data-cut] .stage::before {
+  display: none;
 }
 
 @keyframes rise {
@@ -434,6 +502,17 @@
   .hero[data-stage='world'] .stage {
     margin-inline: calc((100vw - 100%) / -2);
     mask-image: linear-gradient(to top, transparent, #000 14%);
+  }
+
+  .hero[data-cut] .stage {
+    position: relative;
+    inset: auto;
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .hero[data-cut] .stage > * {
+    mask-image: linear-gradient(transparent, #000 9%, #000 97%, transparent);
   }
 
   .hero[data-stage='world'] .intro,

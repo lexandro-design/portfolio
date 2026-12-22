@@ -1,12 +1,17 @@
 /**
  * Кадр ролика сложен по высоте: сверху цвет (две трети), снизу карта глубины (треть),
- * белое ближе. Для каждой точки идём от ближнего слоя к дальнему и берём первый,
+ * белое ближе. У вырезанной сцены (CUT) низ поделён: слева треть ширины глубина, справа
+ * прозрачность, цвет на неё уже умножен. Пола в кадре нет, есть только тени: фоном служит сама тема. Для каждой точки идём от ближнего слоя к дальнему и берём первый,
  * который её закрывает: так ближние предметы честно перекрывают дальние
  */
 const VERT = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x,-a.y)*.5+.5;gl_Position=vec4(a,0.,1.);}'
 const FRAG = `precision highp float;
 varying vec2 v;uniform sampler2D t;uniform vec4 fit;uniform vec2 m;
+#ifdef CUT
+float deep(vec2 p){p=clamp(p,.004,.996);return texture2D(t,vec2(p.x/3.,(2.+p.y)/3.)).r;}
+#else
 float deep(vec2 p){p=clamp(p,.002,.998);return texture2D(t,vec2(p.x,(2.+p.y)/3.)).r;}
+#endif
 void main(){
   vec2 p=v*fit.xy+fit.zw;
   float z=1.,dz=1./20.,gap=0.;vec2 q=p;
@@ -16,7 +21,13 @@ void main(){
     gap=d;z-=dz;
   }
   q=clamp(q,.001,.997);
-  gl_FragColor=vec4(texture2D(t,vec2(q.x,q.y*2./3.)).rgb,1.);
+  vec3 c=texture2D(t,vec2(q.x,q.y*2./3.)).rgb;
+#ifdef CUT
+  float a=smoothstep(.012,.99,texture2D(t,vec2((1.+2.*clamp(q.x,.002,.998))/3.,(2.+q.y)/3.)).r);
+  c*=step(.004,a);gl_FragColor=vec4(c,max(a,max(c.r,max(c.g,c.b))));
+#else
+  gl_FragColor=vec4(c,1.);
+#endif
 }`
 
 /** Пропорции снятого кадра */
@@ -26,13 +37,13 @@ const SHIFT = 0.055
 
 type View = { w: number; h: number; focus: number; zoom: number }
 
-export function loadWorld(canvas: HTMLCanvasElement) {
-  const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' })
+export function loadWorld(canvas: HTMLCanvasElement, cut = false) {
+  const gl = canvas.getContext('webgl', { alpha: cut, antialias: false, depth: false, powerPreference: 'high-performance' })
   if (!gl) return null
   const program = gl.createProgram()
   for (const [type, code] of [
     [gl.VERTEX_SHADER, VERT],
-    [gl.FRAGMENT_SHADER, FRAG],
+    [gl.FRAGMENT_SHADER, (cut ? '#define CUT\n' : '') + FRAG],
   ] as const) {
     const shader = gl.createShader(type)
     if (!shader) return null

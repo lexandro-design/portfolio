@@ -35,8 +35,9 @@ export type Stage = {
   /** Живая 3D-модель (Змей из игры) */
   model?: { src: string; poster: string }
   /** Свой мир кейса: 3D-ролик с картой глубины, цвет шапки и точка кадра, которая остаётся на телефоне. light — светлый мир, текст тёмный,
+   *  cut — сцена вырезана, фон шапки даёт тема сайта, color только подкрашивает его,
    *  wide — ширина сцены в vw, если длинный заголовок иначе ложится на неё */
-  world?: { src: string; color: string; focus?: number; light?: boolean; wide?: number }
+  world?: { src: string; color: string; focus?: number; light?: boolean; wide?: number; cut?: boolean }
   /** Готовый 3D-ролик во всю сцену */
   film?: { src: string; poster: string; mobile: { src: string; poster: string } }
 }
@@ -52,7 +53,7 @@ const STAGES: Record<string, Stage> = {
   },
   otrx: { world: { src: '/cases/otrx/3d', color: '#05346b', focus: 0.62 } },
   'meeting-rooms': { world: { src: '/cases/meeting-rooms/3d', color: '#b4c5d9', focus: 0.45, light: true, wide: 60 } },
-  saldo: { world: { src: '/cases/saldo/3d', color: '#135936', focus: 0.5 } },
+  saldo: { world: { src: '/cases/saldo/3d', color: '#0f9b67', focus: 0.5, wide: 64, cut: true } },
   'pix-bi': { world: { src: '/cases/pix-bi/3d', color: '#130c39', focus: 0.5 } },
   'vacation-plan': { world: { src: '/cases/vacation-plan/3d', color: '#edb65f', focus: 0.7, light: true, wide: 62 } },
   'meg-site': { world: { src: '/cases/meg-site/3d', color: '#7da9d3', focus: 0.55, light: true } },
@@ -60,7 +61,7 @@ const STAGES: Record<string, Stage> = {
   'ubiray-rf': { world: { src: '/cases/ubiray-rf/3d', color: '#ff9130', focus: 0.45, light: true, wide: 60 } },
   'ai-translator': { world: { src: '/cases/ai-translator/3d', color: '#264086', focus: 0.45 } },
   'packaging-bots': { world: { src: '/cases/packaging-bots/3d', color: '#1f917b', focus: 0.5 } },
-  tsekh: { world: { src: '/cases/tsekh/3d', color: '#b43c1e', focus: 0.5 } },
+  tsekh: { world: { src: '/cases/tsekh/3d', color: '#d9471f', focus: 0.5, wide: 60, cut: true } },
   'garden-td': { model: { src: '/cases/garden-td/3d/zmey.bin', poster: '/cases/garden-td/3d/zmey.webp' } },
 }
 

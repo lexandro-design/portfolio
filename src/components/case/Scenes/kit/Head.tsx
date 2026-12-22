@@ -63,12 +63,13 @@ export function Top({ item, meta }: Pick<SceneProps, 'item' | 'meta'>) {
   )
   if (!stage?.world) return head
 
-  const { color, wide = 68, light } = stage.world
+  const { color, wide = 68, light, cut } = stage.world
   return (
     <div
       className={`${hero.hero} ${styles.band}`}
       data-stage="world"
       data-light={light || undefined}
+      data-cut={cut || undefined}
       data-long={isLong(item) || undefined}
       style={{ '--world': color, '--wide': `${wide}vw` } as CSSProperties}
     >

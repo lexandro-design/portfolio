@@ -9,14 +9,14 @@ import styles from './World.module.css'
 /** Сколько кадра видно: запас по краям, чтобы при сдвиге не открылась кромка. То же число в стилях у постера */
 const ZOOM = 1.05
 
-type Props = { src: string; focus?: number; label: string }
+type Props = { src: string; focus?: number; /** Сцена вырезана: фон прозрачный, его даёт тема */ cut?: boolean; label: string }
 
 /**
  * Снятая в 3D сцена с настоящим объёмом. В ролике под цветом лежит карта глубины:
  * шейдер сдвигает ближнее сильнее дальнего, и сцена поворачивается за курсором
  * плавно на любой частоте экрана. Без WebGL, автозапуска или движения стоит первый кадр
  */
-export function World({ src, focus = 0.5, label }: Props) {
+export function World({ src, focus = 0.5, cut, label }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const [ready, setReady] = useState(false)
@@ -25,7 +25,7 @@ export function World({ src, focus = 0.5, label }: Props) {
     const el = canvas.current
     const film = video.current
     if (!el || !film || stillMotion()) return
-    const draw = loadWorld(el)
+    const draw = loadWorld(el, cut)
     if (!draw) return
     const stop = new AbortController()
     const { signal } = stop
@@ -109,10 +109,10 @@ export function World({ src, focus = 0.5, label }: Props) {
       ro.disconnect()
       film.pause()
     }
-  }, [src, focus])
+  }, [src, focus, cut])
 
   return (
-    <div className={styles.root} data-ready={ready || undefined} style={{ '--focus': `${focus * 100}%` } as CSSProperties}>
+    <div className={styles.root} data-ready={ready || undefined} data-cut={cut || undefined} style={{ '--focus': `${focus * 100}%` } as CSSProperties}>
       {/* eslint-disable-next-line @next/next/no-img-element -- статическая выгрузка, оптимизатора next/image нет */}
       <img className={styles.poster} src={asset(`${src}/hero.webp`)} alt={label} width={1536} height={1080} decoding="async" fetchPriority="high" />
       <video ref={video} className={styles.video} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />

@@ -9,6 +9,7 @@ import { Arrow } from '@/components/ui/Arrow'
 import { CasePreview } from '@/components/ui/CasePreview'
 import { FlowCard } from '@/components/ui/FlowCard'
 import { Shot } from '@/components/ui/Shot'
+import { SteelTile } from './LiveCard'
 import styles from './WorkList.module.css'
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -93,7 +94,10 @@ export function WorkList({ items, flows, href, where }: Props) {
             {flows[current.slug] && !current.card?.live ? (
               <FlowCard flow={flows[current.slug]!} />
             ) : media ? (
-              <Shot shot={{ ...media, caption: current.title }} className={styles.floatImg} />
+              <>
+                <Shot shot={{ ...media, caption: current.title }} className={styles.floatImg} />
+                {current.card?.live && current.card.steel && <SteelTile src={current.card.live} />}
+              </>
             ) : (
               <CasePreview
                 index={hover.index}
