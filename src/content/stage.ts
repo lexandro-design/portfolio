@@ -41,11 +41,6 @@ export type Stage = {
   film?: { src: string; poster: string; mobile: { src: string; poster: string } }
 }
 
-/** Столбики «Истечения по месяцам»: верх каждого в пикселях файла */
-const bars = [849, 821, 808, 794, 752, 738, 752, 766, 794, 807, 821, 835].map(
-  (y, i): Lift => ({ x: 453 + i * 43.3, y, w: 37, h: 877 - y, z: 18 + (877 - y) * 0.38, side: '#4b3686' }),
-)
-
 const STAGES: Record<string, Stage> = {
   parfumeria: {
     h: 560,
@@ -58,26 +53,7 @@ const STAGES: Record<string, Stage> = {
   otrx: { world: { src: '/cases/otrx/3d', color: '#05346b', focus: 0.62 } },
   'meeting-rooms': { world: { src: '/cases/meeting-rooms/3d', color: '#b4c5d9', focus: 0.45, light: true, wide: 60 } },
   saldo: { world: { src: '/cases/saldo/3d', color: '#135936', focus: 0.5 } },
-  'pix-bi': {
-    h: 620,
-    tilt: { rx: 46, ry: 0, rz: -22 },
-    planes: [
-      {
-        src: '/cases/pix-bi/01.jpg',
-        size: [1600, 1205],
-        crop: { x: 392, y: 110, w: 1208, h: 845 },
-        at: { x: -20, y: -10, w: 830 },
-        r: 14,
-        body: { d: 14, color: '#c5c9e2' },
-        lifts: [
-          ...[408, 704, 1001, 1297].map((x): Lift => ({ x, y: 125, w: 283, h: 82, z: 26, r: 18, side: '#c5c9e2' })),
-          ...bars,
-          { x: 1022, y: 710, w: 174, h: 174, z: 44, r: 90, hole: '#eef0fa' },
-          ...[357, 390, 423].map((y): Lift => ({ x: 1167, y, w: 95, h: 22, z: 30, r: 5, side: '#b3161b' })),
-        ],
-      },
-    ],
-  },
+  'pix-bi': { world: { src: '/cases/pix-bi/3d', color: '#130c39', focus: 0.5 } },
   'vacation-plan': { world: { src: '/cases/vacation-plan/3d', color: '#edb65f', focus: 0.7, light: true, wide: 62 } },
   'meg-site': {
     h: 620,

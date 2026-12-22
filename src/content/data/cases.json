@@ -2168,6 +2168,7 @@
     "note": "Все скриншоты на демо-данных.",
     "card": {
       "src": "/cases/pix-bi/tile.jpg",
+      "live": "/cases/pix-bi/tile.mp4",
       "caption": "",
       "w": 1216,
       "h": 860
