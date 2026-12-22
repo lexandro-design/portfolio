@@ -89,16 +89,7 @@ const STAGES: Record<string, Stage> = {
       { src: '/cases/meg-site/04.jpg', size: [1600, 1178], crop: { x: 73, y: 74, w: 455, h: 985 }, at: { x: -370, y: 90, z: 110, w: 200 }, r: 40, body: { d: 14, color: '#98a5b6' } },
     ],
   },
-  lotus: {
-    h: 620,
-    wide: true,
-    tilt: { rx: 10, ry: -26, rz: 4 },
-    planes: [
-      { src: '/cases/lotus/02.jpg', size: [1463, 3316], crop: { x: 0, y: 0, w: 1463, h: 760 }, at: { x: 70, y: -40, z: -130, w: 780 }, r: 12, body: { d: 14, color: '#3a1512' } },
-      { src: '/cases/lotus/04.jpg', size: [1600, 1132], crop: { x: 573, y: 73, w: 455, h: 985 }, at: { x: 300, y: 80, z: 60, w: 200 }, r: 34, body: { d: 14, color: '#4a4a4a' } },
-      { src: '/cases/lotus/04.jpg', size: [1600, 1132], crop: { x: 73, y: 73, w: 455, h: 985 }, at: { x: -370, y: 90, z: 110, w: 204 }, r: 34, body: { d: 14, color: '#4a4a4a' } },
-    ],
-  },
+  lotus: { world: { src: '/cases/lotus/3d', color: '#120304', focus: 0.5 } },
   'ubiray-rf': { world: { src: '/cases/ubiray-rf/3d', color: '#ff9130', focus: 0.45, light: true, wide: 60 } },
   'garden-td': { model: { src: '/cases/garden-td/3d/zmey.bin', poster: '/cases/garden-td/3d/zmey.webp' } },
 }
