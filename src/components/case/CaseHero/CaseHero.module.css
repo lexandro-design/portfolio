@@ -303,6 +303,12 @@
     font-size: clamp(56px, 5.5vw, 96px);
   }
 
+  /* Название и подпись в пять-шесть строк: кегль меньше, лид остаётся на первом экране */
+  .hero[data-stage='world'][data-long] .title {
+    max-inline-size: min(11em, 40%);
+    font-size: clamp(42px, 4vw, 68px);
+  }
+
   /* Справа вверху сама сцена: логотип и год легли бы поверх неё, год есть в фактах */
   .hero[data-stage='world'] .metaEnd {
     display: none;

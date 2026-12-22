@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
-import type { Case } from '@/content/cases'
+import { isLong, type Case } from '@/content/cases'
 import type { Flow } from '@/content/flows'
 import { getStage } from '@/content/stage'
 import type { Dict } from '@/i18n/dict'
@@ -65,6 +65,7 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
       className={styles.hero}
       data-stage={kind}
       data-light={stage?.world?.light || undefined}
+      data-long={isLong(item) || undefined}
       style={stage?.world ? ({ '--world': stage.world.color, '--wide': `${stage.world.wide ?? 68}vw` } as CSSProperties) : undefined}
     >
       <div className="container">

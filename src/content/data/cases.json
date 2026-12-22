@@ -1519,10 +1519,10 @@
     },
     "card": {
       "src": "/cases/tsekh/tile.jpg",
+      "live": "/cases/tsekh/tile.mp4",
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "agents"
   },
@@ -1843,10 +1843,10 @@
     },
     "card": {
       "src": "/cases/packaging-bots/tile.jpg",
+      "live": "/cases/packaging-bots/tile.mp4",
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "bot"
   },

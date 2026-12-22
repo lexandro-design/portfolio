@@ -90,7 +90,7 @@ export function WorkList({ items, flows, href, where }: Props) {
       <div ref={box} className={styles.float} data-on={current ? '' : undefined} aria-hidden="true">
         {hover && current && (
           <div key={current.slug} className={styles.floatInner}>
-            {flows[current.slug] ? (
+            {flows[current.slug] && !current.card?.live ? (
               <FlowCard flow={flows[current.slug]!} />
             ) : media ? (
               <Shot shot={{ ...media, caption: current.title }} className={styles.floatImg} />

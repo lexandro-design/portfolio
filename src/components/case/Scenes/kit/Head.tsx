@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
+import { isLong } from '@/content/cases'
 import { Arrow } from '@/components/ui/Arrow'
 import { ClientLogo } from '@/components/ui/ClientLogo'
 import { getStage } from '@/content/stage'
@@ -68,6 +69,7 @@ export function Top({ item, meta }: Pick<SceneProps, 'item' | 'meta'>) {
       className={`${hero.hero} ${styles.band}`}
       data-stage="world"
       data-light={light || undefined}
+      data-long={isLong(item) || undefined}
       style={{ '--world': color, '--wide': `${wide}vw` } as CSSProperties}
     >
       <div className="container">

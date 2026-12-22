@@ -59,6 +59,8 @@ const STAGES: Record<string, Stage> = {
   lotus: { world: { src: '/cases/lotus/3d', color: '#120304', focus: 0.5 } },
   'ubiray-rf': { world: { src: '/cases/ubiray-rf/3d', color: '#ff9130', focus: 0.45, light: true, wide: 60 } },
   'ai-translator': { world: { src: '/cases/ai-translator/3d', color: '#264086', focus: 0.45 } },
+  'packaging-bots': { world: { src: '/cases/packaging-bots/3d', color: '#1f917b', focus: 0.5 } },
+  tsekh: { world: { src: '/cases/tsekh/3d', color: '#b43c1e', focus: 0.5 } },
   'garden-td': { model: { src: '/cases/garden-td/3d/zmey.bin', poster: '/cases/garden-td/3d/zmey.webp' } },
 }
 

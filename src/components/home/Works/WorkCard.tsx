@@ -46,7 +46,7 @@ export function WorkCard({ item, index, href, flow, note, size, facts, style, cl
     >
       <Link href={href} className={styles.link}>
         <div className={styles.media}>
-          {flow ? (
+          {flow && !item.card?.live ? (
             <FlowCard flow={flow} />
           ) : media ? (
             <Shot shot={{ ...media, caption: item.title }} className={styles.image} />
@@ -58,7 +58,7 @@ export function WorkCard({ item, index, href, flow, note, size, facts, style, cl
               preview={item.preview}
             />
           )}
-          {!flow && item.card?.live && <LiveCard src={item.card.live} />}
+          {item.card?.live && <LiveCard src={item.card.live} />}
           <span className={styles.chip}>{item.label}</span>
           {/* На живой сцене логотип лёг бы поверх предметов */}
           {item.card && !item.card.live && item.logo && <ClientLogo logo={item.logo} className={styles.logo} />}
