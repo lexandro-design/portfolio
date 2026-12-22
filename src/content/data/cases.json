@@ -2082,10 +2082,11 @@
     },
     "card": {
       "src": "/cases/tg-assistant/tile.jpg",
+      "live": "/cases/tg-assistant/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "bot"
   },
@@ -2969,6 +2970,7 @@
     "card": {
       "src": "/cases/ubiray-rf/tile.jpg",
       "live": "/cases/ubiray-rf/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
