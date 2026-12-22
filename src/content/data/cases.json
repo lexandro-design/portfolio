@@ -1971,6 +1971,7 @@
     },
     "card": {
       "src": "/cases/meg-site/tile.jpg",
+      "live": "/cases/meg-site/tile.mp4",
       "caption": "",
       "w": 1216,
       "h": 860
@@ -2251,6 +2252,7 @@
     "note": "Все скриншоты на демо-данных.",
     "card": {
       "src": "/cases/ai-translator/tile.jpg",
+      "live": "/cases/ai-translator/tile.mp4",
       "caption": "",
       "w": 1216,
       "h": 860

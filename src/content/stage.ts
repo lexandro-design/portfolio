@@ -55,18 +55,10 @@ const STAGES: Record<string, Stage> = {
   saldo: { world: { src: '/cases/saldo/3d', color: '#135936', focus: 0.5 } },
   'pix-bi': { world: { src: '/cases/pix-bi/3d', color: '#130c39', focus: 0.5 } },
   'vacation-plan': { world: { src: '/cases/vacation-plan/3d', color: '#edb65f', focus: 0.7, light: true, wide: 62 } },
-  'meg-site': {
-    h: 620,
-    wide: true,
-    tilt: { rx: 8, ry: -24, rz: 3 },
-    planes: [
-      { src: '/cases/meg-site/01.jpg', size: [1600, 4622], crop: { x: 0, y: 0, w: 1600, h: 1010 }, at: { x: 70, y: -50, z: -140, w: 760 }, r: 10, body: { d: 12, color: '#b9c4d2' } },
-      { src: '/cases/meg-site/09.jpg', size: [1600, 5200], crop: { x: 0, y: 0, w: 1600, h: 2130 }, at: { x: 290, y: 90, z: 20, w: 250 }, r: 60, body: { d: 14, color: '#98a5b6' } },
-      { src: '/cases/meg-site/04.jpg', size: [1600, 1178], crop: { x: 73, y: 74, w: 455, h: 985 }, at: { x: -370, y: 90, z: 110, w: 200 }, r: 40, body: { d: 14, color: '#98a5b6' } },
-    ],
-  },
+  'meg-site': { world: { src: '/cases/meg-site/3d', color: '#7da9d3', focus: 0.55, light: true } },
   lotus: { world: { src: '/cases/lotus/3d', color: '#120304', focus: 0.5 } },
   'ubiray-rf': { world: { src: '/cases/ubiray-rf/3d', color: '#ff9130', focus: 0.45, light: true, wide: 60 } },
+  'ai-translator': { world: { src: '/cases/ai-translator/3d', color: '#264086', focus: 0.45 } },
   'garden-td': { model: { src: '/cases/garden-td/3d/zmey.bin', poster: '/cases/garden-td/3d/zmey.webp' } },
 }
 
