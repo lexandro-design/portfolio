@@ -28,10 +28,12 @@ export type Stage = {
   /** Наклон всей сцены */
   tilt?: { rx?: number; ry?: number; rz?: number }
   /** Высота сцены в тех же единицах */
-  h: number
+  h?: number
   planes?: Plane[]
   /** Экран и телефон рядом: на узком окне сцена вписывается целиком */
   wide?: boolean
+  /** Живая 3D-модель (Змей из игры) */
+  model?: { src: string; poster: string }
   /** Готовый 3D-ролик во всю сцену */
   film?: { src: string; poster: string; mobile: { src: string; poster: string } }
 }
@@ -217,6 +219,7 @@ const STAGES: Record<string, Stage> = {
       { src: '/cases/ubiray-rf/03.jpg', size: [1600, 1132], crop: { x: 73, y: 73, w: 455, h: 985 }, at: { x: -400, y: 100, z: 120, w: 196 }, r: 40, body: { d: 14, color: '#c9c2b4' } },
     ],
   },
+  'garden-td': { model: { src: '/cases/garden-td/3d/zmey.bin', poster: '/cases/garden-td/3d/zmey.webp' } },
 }
 
 export const getStage = (slug: string): Stage | undefined => STAGES[slug]

@@ -59,7 +59,7 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
   const stage = getStage(item.slug)
 
   return (
-    <header className={styles.hero} data-stage={stage ? (stage.film ? 'film' : '3d') : undefined}>
+    <header className={styles.hero} data-stage={stage ? (stage.film ? 'film' : stage.model ? 'model' : '3d') : undefined}>
       <div className="container">
         <Link href={back.href} className={styles.back}>
           <Arrow dir="left" />
@@ -96,7 +96,7 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
 
           {stage ? (
             <div className={styles.stage}>
-              <HeroStage stage={stage} label={`${item.title}: ${item.tagline}`} />
+              <HeroStage stage={stage} label={`${item.title}: ${item.tagline}`} hint={t.fire} />
             </div>
           ) : flow ? (
             <div className={styles.flow}>

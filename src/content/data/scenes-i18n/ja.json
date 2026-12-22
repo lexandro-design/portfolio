@@ -837,121 +837,6 @@
       "field": "メッセージ"
     },
     "note": "カバーとテンプレートはボットの実物です。ヒロインは架空の人物で、自撮りと完成画像はボットの仕組みを示します。同じ顔と髪型のまま、テンプレートの姿になります。ボットの出力でも顧客の写真でもありません。",
-    "wall": {
-      "title": "テンプレートの壁",
-      "note": "ショットはデータベースにあり、コードなしで変えられます"
-    },
-    "tiles": [
-      {
-        "id": "red",
-        "src": "/cases/mimimibot/real/tpl-red.webp",
-        "you": "/cases/mimimibot/gen/you-red.webp"
-      },
-      {
-        "id": "studio",
-        "src": "/cases/mimimibot/wall/studio-960.webp",
-        "tall": true
-      },
-      {
-        "id": "gold",
-        "src": "/cases/mimimibot/wall/gold-960.webp"
-      },
-      {
-        "id": "grey",
-        "src": "/cases/mimimibot/wall/grey-960.webp"
-      },
-      {
-        "id": "dark",
-        "src": "/cases/mimimibot/wall/dark-960.webp"
-      },
-      {
-        "id": "roses",
-        "src": "/cases/mimimibot/wall/roses-960.webp",
-        "tall": true
-      },
-      {
-        "id": "stairs",
-        "src": "/cases/mimimibot/wall/stairs-960.webp"
-      },
-      {
-        "id": "camera",
-        "src": "/cases/mimimibot/wall/camera-960.webp"
-      },
-      {
-        "id": "bouquet",
-        "src": "/cases/mimimibot/wall/bouquet-960.webp",
-        "tall": true
-      },
-      {
-        "id": "hall",
-        "src": "/cases/mimimibot/wall/hall-960.webp"
-      },
-      {
-        "id": "lift",
-        "src": "/cases/mimimibot/wall/lift-960.webp",
-        "tall": true
-      },
-      {
-        "id": "halo",
-        "src": "/cases/mimimibot/wall/halo-960.webp"
-      },
-      {
-        "id": "smoke",
-        "src": "/cases/mimimibot/wall/smoke-960.webp"
-      },
-      {
-        "id": "pink",
-        "src": "/cases/mimimibot/wall/pink-960.webp"
-      },
-      {
-        "id": "mirror",
-        "src": "/cases/mimimibot/wall/mirror-960.webp"
-      },
-      {
-        "id": "cream",
-        "src": "/cases/mimimibot/wall/cream-960.webp"
-      }
-    ],
-    "cols": [
-      [
-        "studio",
-        "gold",
-        "smoke"
-      ],
-      [
-        "dark",
-        "roses",
-        "stairs"
-      ],
-      [
-        "camera",
-        "bouquet",
-        "hall"
-      ],
-      [
-        "red",
-        "lift",
-        "halo"
-      ]
-    ],
-    "fill": [
-      [
-        "grey",
-        "pink",
-        "mirror"
-      ],
-      [
-        "cream",
-        "stairs",
-        "hall"
-      ]
-    ],
-    "tag": {
-      "look": "チャット内",
-      "pick": "選択済み",
-      "gen": "生成",
-      "you": "あなたのショット"
-    },
     "selfies": [
       "/cases/mimimibot/gen/selfie-1.webp",
       "/cases/mimimibot/gen/selfie-2.webp",
@@ -1076,7 +961,7 @@
         "log": "ステータスを 10 秒ごとに確認"
       },
       {
-        "cap": "お試しショットは無料。完成したショットがテンプレートの場所に入ります。",
+        "cap": "お試しショットは無料。カメラから出てきた写真がそのままチャットに届きます。",
         "log": "結果の送信：1 回の操作で 1 ショット"
       },
       {

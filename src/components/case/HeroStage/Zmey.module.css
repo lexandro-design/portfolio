@@ -1,0 +1,110 @@
+.root {
+  container-type: size;
+  position: relative;
+  block-size: 100%;
+  animation: enter 1.1s var(--ease-out-expo) both;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
+.canvas,
+.poster {
+  position: absolute;
+  inset-block-start: 0;
+  pointer-events: none;
+}
+
+/* Постер квадратный, 4.75 единицы модели по стороне; сдвиг тот же, что у модели (x / 4.75) */
+.poster {
+  inset-inline-start: 50%;
+  block-size: 100%;
+  inline-size: auto;
+  max-inline-size: none;
+  aspect-ratio: 1;
+  margin-inline-start: min(12.6cqh, 50cqw - 54.7cqh);
+  transform: translateX(-50%);
+}
+
+.canvas {
+  inset-inline: 0;
+  inline-size: 100%;
+  block-size: calc(100% + 80px);
+  opacity: 0;
+}
+
+.root[data-ready] .canvas {
+  opacity: 1;
+}
+
+.root[data-ready] .poster {
+  opacity: 0;
+}
+
+/* Тень под лапами и отсвет в цвет кейса: на чёрном Змей не висит в пустоте */
+.ground {
+  position: absolute;
+  inset-inline: 26% 4%;
+  inset-block: 78% 0;
+  background:
+    radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent 72%),
+    radial-gradient(closest-side, color-mix(in oklab, var(--case-color, var(--accent)) 42%, transparent), transparent);
+}
+
+.hit {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.hit span {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 8%;
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-sm);
+  color: var(--fg-tertiary);
+  transition: color var(--dur-base);
+}
+
+.hit:hover span,
+.hit:focus-visible span {
+  color: var(--fg-primary);
+}
+
+@media (max-width: 1023px) {
+  .root {
+    aspect-ratio: 1 / 0.94;
+    block-size: auto;
+    max-block-size: 620px;
+  }
+
+  .poster {
+    margin-inline-start: -3.2cqh;
+  }
+
+  .ground {
+    inset-inline: 14% 10%;
+  }
+
+  .hit span {
+    inset-inline: 0;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    animation: none;
+  }
+
+  .hit span {
+    display: none;
+  }
+}

@@ -6,6 +6,7 @@ import { asset } from '@/lib/asset'
 import { stillMotion } from '@/lib/still'
 import { LoopVideo } from '@/components/ui/Shot/LoopVideo'
 import styles from './HeroStage.module.css'
+import { Zmey } from './Zmey'
 
 type Vars = CSSProperties & Record<`--${string}`, string | number>
 
@@ -88,12 +89,12 @@ function Sheet({ p, i }: { p: Plane; i: number }) {
  * Экраны собираются в объём один раз при открытии, потом сцена чуть
  * поворачивается за курсором. Картинка статична на телефоне и в спокойном виде
  */
-export function HeroStage({ stage, label }: { stage: Stage; label: string }) {
+export function HeroStage({ stage, label, hint }: { stage: Stage; label: string; hint: string }) {
   const root = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const el = root.current
-    if (!el || stage.film || stillMotion() || !matchMedia('(hover: hover) and (min-width: 1024px)').matches) return
+    if (!el || !stage.planes || stillMotion() || !matchMedia('(hover: hover) and (min-width: 1024px)').matches) return
     let raf = 0
     let tx = 0
     let ty = 0
@@ -119,6 +120,8 @@ export function HeroStage({ stage, label }: { stage: Stage; label: string }) {
     }
   }, [stage])
 
+  if (stage.model) return <Zmey src={stage.model.src} poster={stage.model.poster} label={label} hint={hint} />
+
   if (stage.film) {
     const f = stage.film
     return (
@@ -130,7 +133,7 @@ export function HeroStage({ stage, label }: { stage: Stage; label: string }) {
   }
 
   const style: Vars = {
-    '--h': stage.h,
+    '--h': stage.h ?? 0,
     '--tx': `${stage.tilt?.rx ?? 0}deg`,
     '--ty': `${stage.tilt?.ry ?? 0}deg`,
     '--tz': `${stage.tilt?.rz ?? 0}deg`,
