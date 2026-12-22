@@ -7,6 +7,7 @@ import { Arrow } from '@/components/ui/Arrow'
 import { Button } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
 import { Shot } from '@/components/ui/Shot'
+import { LiveCard } from '@/components/home/Works/LiveCard'
 import { pad } from './text'
 import styles from './AiPage.module.css'
 import hub from './AiHub.module.css'
@@ -58,6 +59,7 @@ export function AiPage({ locale }: { locale: Locale }) {
                     <Link href={localePath(locale, `/cases/${slug}/`)} className={hub.card}>
                       <span className={hub.media}>
                         {media && <Shot shot={{ ...media, caption: card.name }} className={hub.image} eager={i < 2} />}
+                        {media?.live && <LiveCard src={media.live} steel={media.steel} />}
                       </span>
                       <span className={hub.cardMeta}>
                         <span className={hub.cardN}>{pad(i + 1)}</span>

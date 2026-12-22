@@ -77,7 +77,12 @@
   transition: transform var(--dur-slow) var(--ease-out-expo);
 }
 
-.card:hover .image {
+.media > img {
+  transition: transform var(--dur-slow) var(--ease-out-expo);
+}
+
+/* Картинка, её кадр на металле и ролик едут вместе */
+.card:hover .media > :is(img, video, .image) {
   transform: scale(1.03);
 }
 
@@ -343,7 +348,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .image,
+  .media > :is(img, video, .image),
   .media::after,
   .seriesItem::before,
   .open svg,

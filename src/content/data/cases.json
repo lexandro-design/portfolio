@@ -1850,6 +1850,7 @@
     "card": {
       "src": "/cases/packaging-bots/tile.jpg",
       "live": "/cases/packaging-bots/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
@@ -4164,6 +4165,8 @@
     },
     "card": {
       "src": "/cases/ai-office/tile.jpg",
+      "live": "/cases/ai-office/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
@@ -4265,10 +4268,11 @@
     },
     "card": {
       "src": "/cases/haiku/tile.jpg",
+      "live": "/cases/haiku/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "assistant"
   },

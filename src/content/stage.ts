@@ -60,10 +60,12 @@ const STAGES: Record<string, Stage> = {
   lotus: { world: { src: '/cases/lotus/3d', color: '#b3202a', focus: 0.5, wide: 62, cut: true } },
   'ubiray-rf': { world: { src: '/cases/ubiray-rf/3d', color: '#ffa21f', focus: 0.5, wide: 60, cut: true } },
   'ai-translator': { world: { src: '/cases/ai-translator/3d', color: '#2f63e0', focus: 0.5, cut: true } },
-  'packaging-bots': { world: { src: '/cases/packaging-bots/3d', color: '#1f917b', focus: 0.5 } },
+  'packaging-bots': { world: { src: '/cases/packaging-bots/3d', color: '#12a08d', focus: 0.5, wide: 58, cut: true } },
   tsekh: { world: { src: '/cases/tsekh/3d', color: '#d9471f', focus: 0.5, wide: 60, cut: true } },
   osq: { world: { src: '/cases/osq/3d', color: '#1fb68c', focus: 0.5, cut: true } },
   'tg-assistant': { world: { src: '/cases/tg-assistant/3d', color: '#2f6fc8', focus: 0.5, cut: true } },
+  haiku: { world: { src: '/cases/haiku/3d', color: '#8d74f0', focus: 0.5, cut: true } },
+  'ai-office': { world: { src: '/cases/ai-office/3d', color: '#1b8fa3', focus: 0.5, wide: 62, cut: true } },
   'garden-td': { model: { src: '/cases/garden-td/3d/zmey.bin', poster: '/cases/garden-td/3d/zmey.webp' } },
 }
 
