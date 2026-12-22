@@ -2429,10 +2429,11 @@
     },
     "card": {
       "src": "/cases/resort-bot/tile.jpg",
+      "live": "/cases/resort-bot/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "bot"
   },
@@ -3199,10 +3200,11 @@
     },
     "card": {
       "src": "/cases/uni-bot/tile.jpg",
+      "live": "/cases/uni-bot/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "bot"
   },
@@ -3726,6 +3728,8 @@
     },
     "card": {
       "src": "/cases/tetrasis/tile.jpg",
+      "live": "/cases/tetrasis/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
@@ -4053,10 +4057,11 @@
     "minor": true,
     "card": {
       "src": "/cases/fitness-bot/tile.jpg",
+      "live": "/cases/fitness-bot/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "credit": {
       "href": "https://github.com/zeawale",
