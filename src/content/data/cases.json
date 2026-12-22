@@ -625,6 +625,7 @@
     "note": "Все скриншоты на демо-данных.",
     "card": {
       "src": "/cases/otrx/tile.jpg",
+      "live": "/cases/otrx/tile.mp4",
       "caption": "",
       "w": 1216,
       "h": 860
