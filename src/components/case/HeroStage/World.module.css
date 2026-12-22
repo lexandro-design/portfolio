@@ -43,12 +43,23 @@
   opacity: 1;
 }
 
+/* Холст прозрачный: постер под ним двоился бы на просвет */
+.root[data-cut][data-ready] .poster {
+  opacity: 0;
+  transition: opacity 0.4s 0.2s;
+}
+
 @media (max-width: 1023px) {
   .root {
     aspect-ratio: 1.2;
     block-size: auto;
     inline-size: 100%;
     max-block-size: 640px;
+  }
+
+  /* Вырезанная сцена на телефоне входит целиком, без обрезки по бокам */
+  .root[data-cut] {
+    aspect-ratio: 1.42;
   }
 }
 

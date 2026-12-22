@@ -8,11 +8,19 @@ import styles from './LiveCard.module.css'
 /** Уже этого картинка стоит в строке списка: движения там не разглядеть */
 const SMALL = 140
 
+const onSteel = (src: string) => src.replace('.mp4', '-steel.mp4')
+
+/** Тот же первый кадр на металлическом листе. Виден только в теме «Металл», в остальных браузер его не качает */
+export function SteelTile({ src }: { src: string }) {
+  // eslint-disable-next-line @next/next/no-img-element -- статическая выгрузка, оптимизатора next/image нет
+  return <img className={styles.steel} src={asset(onSteel(src).replace('.mp4', '.jpg'))} alt="" loading="lazy" decoding="async" />
+}
+
 /**
  * Живое превью поверх картинки плитки. С мышью оживает при наведении на плитку,
  * на сенсорном экране пока плитка видна. До этого ролик не качается вовсе
  */
-export function LiveCard({ src }: { src: string }) {
+export function LiveCard({ src, steel }: { src: string; steel?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
@@ -27,17 +35,19 @@ export function LiveCard({ src }: { src: string }) {
     const play = () => {
       if (stillMotion() || video.clientWidth < SMALL) return
       clearTimeout(rest)
-      if (!video.src) video.src = asset(src)
+      const file = asset(steel && document.documentElement.dataset.theme === 'steel' ? onSteel(src) : src)
+      if (video.getAttribute('src') !== file) video.src = file
       video.play().catch(() => {})
     }
-    // Сначала гаснет, потом перематывается: скачка к первому кадру не видно
+    // Первый кадр ролика и есть картинка плитки: на старте подмены не видно. Уходя, ролик
+    // сначала гаснет и только потом перематывается, скачка назад тоже нет
     const pause = () => {
       delete video.dataset.on
       clearTimeout(rest)
       rest = window.setTimeout(() => {
         video.pause()
         if (video.src) video.currentTime = 0
-      }, 350)
+      }, 450)
     }
     video.addEventListener('playing', () => (video.dataset.on = ''), { signal })
 
@@ -58,7 +68,12 @@ export function LiveCard({ src }: { src: string }) {
       clearTimeout(rest)
       io.disconnect()
     }
-  }, [src])
+  }, [src, steel])
 
-  return <video ref={ref} className={styles.live} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
+  return (
+    <>
+      {steel && <SteelTile src={src} />}
+      <video ref={ref} className={styles.live} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
+    </>
+  )
 }

@@ -1398,6 +1398,7 @@
     "card": {
       "src": "/cases/saldo/tile.jpg",
       "live": "/cases/saldo/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
@@ -1520,6 +1521,7 @@
     "card": {
       "src": "/cases/tsekh/tile.jpg",
       "live": "/cases/tsekh/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860

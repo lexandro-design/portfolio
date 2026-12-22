@@ -123,7 +123,7 @@ export function HeroStage({ stage, label, hint }: { stage: Stage; label: string;
 
   if (stage.model) return <Zmey src={stage.model.src} poster={stage.model.poster} label={label} hint={hint} />
 
-  if (stage.world) return <World src={stage.world.src} focus={stage.world.focus} label={label} />
+  if (stage.world) return <World src={stage.world.src} focus={stage.world.focus} cut={stage.world.cut} label={label} />
 
   if (stage.film) {
     const f = stage.film

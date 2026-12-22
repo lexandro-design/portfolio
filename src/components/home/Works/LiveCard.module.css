@@ -1,9 +1,23 @@
+/* Лист продолжается за краем кадра: по ширине подгонять нечего, картинка и ролик одного размера */
+.steel {
+  display: none;
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: fill;
+}
+
+:global([data-theme='steel']) .steel {
+  display: block;
+}
+
 .live {
   position: absolute;
   inset: 0;
   inline-size: 100%;
   block-size: 100%;
-  object-fit: cover;
+  object-fit: fill;
   opacity: 0;
   pointer-events: none;
 }
@@ -11,10 +25,11 @@
 /* Плитка сама задаёт переход для своих слоёв, поэтому селектор точнее */
 video.live {
   transition:
-    opacity 0.3s,
+    opacity 0.45s,
     transform var(--dur-slow) var(--ease-out-expo);
 }
 
-.live[data-on] {
+video.live[data-on] {
   opacity: 1;
+  transition-duration: 0.12s, var(--dur-slow);
 }

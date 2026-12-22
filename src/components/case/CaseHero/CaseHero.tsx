@@ -65,6 +65,7 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
       className={styles.hero}
       data-stage={kind}
       data-light={stage?.world?.light || undefined}
+      data-cut={stage?.world?.cut || undefined}
       data-long={isLong(item) || undefined}
       style={stage?.world ? ({ '--world': stage.world.color, '--wide': `${stage.world.wide ?? 68}vw` } as CSSProperties) : undefined}
     >
