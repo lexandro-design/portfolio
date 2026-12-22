@@ -66,6 +66,9 @@ const STAGES: Record<string, Stage> = {
   'tg-assistant': { world: { src: '/cases/tg-assistant/3d', color: '#2f6fc8', focus: 0.5, cut: true } },
   haiku: { world: { src: '/cases/haiku/3d', color: '#8d74f0', focus: 0.5, cut: true } },
   'ai-office': { world: { src: '/cases/ai-office/3d', color: '#1b8fa3', focus: 0.5, wide: 62, cut: true } },
+  'channel-pipeline': { world: { src: '/cases/channel-pipeline/3d', color: '#f59a1c', focus: 0.5, cut: true } },
+  'prof-study': { world: { src: '/cases/prof-study/3d', color: '#1b62c4', focus: 0.5, cut: true } },
+  'svarka-3d': { world: { src: '/cases/svarka-3d/3d', color: '#e07b1f', focus: 0.5, cut: true } },
   'garden-td': { model: { src: '/cases/garden-td/3d/zmey.bin', poster: '/cases/garden-td/3d/zmey.webp' } },
 }
 
