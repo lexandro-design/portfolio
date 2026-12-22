@@ -2079,11 +2079,10 @@
     },
     "card": {
       "src": "/cases/tg-assistant/tile.jpg",
-      "live": "/cases/tg-assistant/tile.mp4",
-      "steel": true,
       "caption": "",
       "w": 1216,
-      "h": 860
+      "h": 860,
+      "perLocale": true
     },
     "order": "bot"
   },
@@ -2528,11 +2527,10 @@
     },
     "card": {
       "src": "/cases/channel-pipeline/tile.jpg",
-      "live": "/cases/channel-pipeline/tile.mp4",
-      "steel": true,
       "caption": "",
       "w": 1216,
-      "h": 860
+      "h": 860,
+      "perLocale": true
     },
     "order": "automation"
   },

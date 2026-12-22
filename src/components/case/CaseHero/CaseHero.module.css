@@ -292,7 +292,7 @@
   display: none;
 }
 
-.hero[data-stage='world'] .intro {
+.hero[data-stage='world']:not([data-cut]) .intro {
   min-block-size: 372px;
 }
 
@@ -343,6 +343,11 @@
 @media (min-width: 1024px) {
   .hero[data-cut] {
     min-block-size: calc(var(--scene) / 1.42 + var(--space-lg));
+  }
+
+  /* Оглавление и факты начинаются ниже предметов: 150px занимают ссылка назад и строка над заголовком */
+  .hero[data-cut] .intro {
+    min-block-size: calc(var(--scene) / 1.42 - 150px);
   }
 }
 
