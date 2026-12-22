@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { asset } from '@/lib/asset'
 import type { SceneProps } from '../types'
-import { Back, Brief, Controls, Facts, Lead, Meta, Note, Reveal, Title, usePlay, useReduced } from '../kit'
+import { Brief, Controls, Facts, Lead, Note, Reveal, Top, usePlay, useReduced } from '../kit'
 import scene from '../Scene.module.css'
 import styles from './Scene.module.css'
 
@@ -79,9 +79,7 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
   return (
     <header ref={ref} className={`${scene.scene} ${styles.root}`}>
       <div className="container">
-        <Back meta={meta} />
-        <Meta item={item} meta={meta} />
-        <Title item={item} />
+        <Top item={item} meta={meta} />
       </div>
 
       <div className={styles.band}>

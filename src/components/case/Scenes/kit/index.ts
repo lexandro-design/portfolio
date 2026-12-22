@@ -1,6 +1,6 @@
 export { usePlay, useTick, type Play } from './usePlay'
 export { Controls } from './Controls'
-export { Back, Meta, Title, Lead, Facts, Mono, Note, Cap } from './Head'
+export { Back, Meta, Title, Lead, Facts, Mono, Note, Cap, Top } from './Head'
 export { Chat, Msg, Keys, Sys, Typing } from './Chat'
 export { Progress, Dots, Spinner } from './Progress'
 export { Reel } from './Reel'

@@ -78,28 +78,7 @@ const STAGES: Record<string, Stage> = {
       },
     ],
   },
-  'vacation-plan': {
-    h: 620,
-    tilt: { rx: 46, ry: 0, rz: -22 },
-    planes: [
-      {
-        src: '/cases/vacation-plan/01.jpg',
-        size: [1600, 1138],
-        crop: { x: 0, y: 72, w: 1216, h: 850 },
-        at: { x: -20, y: -10, w: 830 },
-        r: 14,
-        body: { d: 14, color: '#bfcbd9' },
-        lifts: [
-          { x: 542, y: 357, w: 84, h: 61, z: 74, side: '#3fa877' },
-          { x: 711, y: 419, w: 84, h: 61, z: 52, side: '#d9a02f' },
-          { x: 542, y: 543, w: 84, h: 61, z: 52, side: '#d9a02f' },
-          { x: 36, y: 148, w: 355, h: 35, z: 22, r: 14, hole: '#dfe6ee' },
-          { x: 458, y: 211, w: 337, h: 47, z: 26, side: '#8fb0d2' },
-          { x: 795, y: 211, w: 338, h: 47, z: 16, side: '#a9c2dc' },
-        ],
-      },
-    ],
-  },
+  'vacation-plan': { world: { src: '/cases/vacation-plan/3d', color: '#edb65f', focus: 0.7, light: true, wide: 62 } },
   'meg-site': {
     h: 620,
     wide: true,
@@ -120,27 +99,7 @@ const STAGES: Record<string, Stage> = {
       { src: '/cases/lotus/04.jpg', size: [1600, 1132], crop: { x: 73, y: 73, w: 455, h: 985 }, at: { x: -370, y: 90, z: 110, w: 204 }, r: 34, body: { d: 14, color: '#4a4a4a' } },
     ],
   },
-  'ubiray-rf': {
-    h: 620,
-    wide: true,
-    tilt: { rx: 12, ry: -24, rz: 4 },
-    planes: [
-      {
-        src: '/cases/ubiray-rf/01.jpg',
-        size: [1600, 4504],
-        crop: { x: 0, y: 0, w: 1600, h: 1180 },
-        at: { x: 70, y: -20, z: -110, w: 750 },
-        r: 12,
-        body: { d: 12, color: '#d8d2c6' },
-        lifts: [
-          { x: 36, y: 247, w: 1528, h: 306, z: 26, r: 28, hole: '#eceff3' },
-          { x: 72, y: 470, w: 166, h: 166, z: 58, r: 90, hole: '#fff' },
-          { x: 1284, y: 670, w: 246, h: 58, z: 34, r: 26, hole: '#fff' },
-        ],
-      },
-      { src: '/cases/ubiray-rf/03.jpg', size: [1600, 1132], crop: { x: 73, y: 73, w: 455, h: 985 }, at: { x: -400, y: 100, z: 120, w: 196 }, r: 40, body: { d: 14, color: '#c9c2b4' } },
-    ],
-  },
+  'ubiray-rf': { world: { src: '/cases/ubiray-rf/3d', color: '#ff9130', focus: 0.45, light: true, wide: 60 } },
   'garden-td': { model: { src: '/cases/garden-td/3d/zmey.bin', poster: '/cases/garden-td/3d/zmey.webp' } },
 }
 

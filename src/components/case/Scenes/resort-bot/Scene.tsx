@@ -3,23 +3,7 @@
 import { useEffect, useState } from 'react'
 import { asset } from '@/lib/asset'
 import type { SceneProps } from '../types'
-import {
-  Back,
-  Brief,
-  Cap,
-  Chat,
-  Controls,
-  Facts,
-  Lead,
-  Meta,
-  Mono,
-  Msg,
-  Note,
-  Reveal,
-  Title,
-  Typing,
-  usePlay,
-} from '../kit'
+import { Brief, Cap, Chat, Controls, Facts, Lead, Mono, Msg, Note, Reveal, Top, Typing, usePlay } from '../kit'
 import scene from '../Scene.module.css'
 import styles from './Scene.module.css'
 
@@ -112,9 +96,7 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
   return (
     <header ref={ref} className={`${scene.scene} ${styles.root}`}>
       <div className="container">
-        <Back meta={meta} />
-        <Meta item={item} meta={meta} />
-        <Title item={item} />
+        <Top item={item} meta={meta} />
 
         <div className={styles.table}>
           <div className={styles.stage} data-step={step}>
