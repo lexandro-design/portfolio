@@ -6,14 +6,13 @@
   --ps-orange: #f77106;
   --ps-paper: #eef2f8;
   /* Кадр 2:1 целиком в окне: на ультрашироком экране ширину задаёт высота окна, текст и модель остаются рядом */
-  --ps-stage: min(100%, calc((100vh - var(--nav-h) - 40px) * 2));
+  --ps-stage: min(100%, calc((100svh - var(--nav-h) - 40px) * 2));
   padding-block-end: 0;
 }
 
-/* Витрина на всю ширину окна: 3D не влезает в колонку текста, ей нужен воздух */
+/* Витрина по колонке сайта, как остальные блоки кейса */
 .band {
   margin-block-start: var(--space-lg);
-  padding-inline: clamp(16px, 2.2vw, 40px);
   animation: rise var(--dur-reveal) var(--ease-out-expo) both;
 }
 
@@ -312,5 +311,12 @@
   .copy,
   .thumb i {
     animation: none;
+  }
+}
+
+/* Низкий широкий экран (2560×1080): демо целиком в окне вместе с кнопками шагов */
+@media (min-width: 1025px) and (min-aspect-ratio: 2/1) {
+  .root {
+    --ps-stage: min(100%, (100svh - 200px) * 2);
   }
 }

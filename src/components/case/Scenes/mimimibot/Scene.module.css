@@ -324,6 +324,14 @@
   gap: 2px;
 }
 
+/* Низкий широкий экран (2560×1080): демо целиком в окне вместе с кнопками шагов */
+@media (min-width: 1200px) and (min-aspect-ratio: 2/1) {
+  .stage {
+    max-inline-size: calc((100svh - 200px) * 16 / 9);
+    margin-inline: auto;
+  }
+}
+
 /* Планшет: студия во всю ширину, чат под ней */
 @media (max-width: 1199px) {
   .stage {

@@ -2,17 +2,15 @@
   padding-block-end: 0;
 }
 
-/* Экран макета шире колонки текста: первый экран 1440 показывается целиком */
+/* Экран макета по колонке сайта */
 .band {
   margin-block-start: var(--space-xl);
-  padding-inline: clamp(16px, 2.2vw, 40px);
 }
 
 /* Первый экран RELAY/DESK. Цвета приходят переменными темы макета и не зависят от темы сайта */
 .screen {
   position: relative;
   overflow: hidden;
-  max-inline-size: 1440px;
   margin-inline: auto;
   container-type: inline-size;
   font-family: 'Geist Mono Variable', var(--font-mono);
@@ -760,7 +758,6 @@
 @media (max-width: 767px) {
   .band {
     margin-block-start: var(--space-lg);
-    padding-inline: 16px;
   }
 
   .chip,
@@ -774,5 +771,12 @@
   .screen * {
     transition: none;
     animation: none;
+  }
+}
+
+/* Низкий широкий экран (2560×1080): демо целиком в окне вместе с кнопками шагов */
+@media (min-width: 1025px) and (min-aspect-ratio: 2/1) {
+  .screen {
+    max-inline-size: calc((100svh - 200px) * 16 / 10);
   }
 }
