@@ -27,12 +27,12 @@
 .links {
   display: grid;
   align-content: start;
-  gap: 10px;
   justify-self: center;
   color: var(--fg-secondary);
 }
 
 .links a {
+  padding-block: 5px;
   transition: color var(--dur-fast) var(--ease-out-quart);
 }
 

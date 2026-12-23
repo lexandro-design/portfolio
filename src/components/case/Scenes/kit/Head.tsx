@@ -31,7 +31,7 @@ export function Meta({ item, meta, className }: Pick<SceneProps, 'item' | 'meta'
   return (
     <div className={[hero.meta, className].filter(Boolean).join(' ')}>
       <span>
-        case {pad(meta.index)} / {pad(meta.total)} · {item.label}
+        {meta.num} {pad(meta.index)} / {pad(meta.total)} · {item.label}
       </span>
       <span className={hero.metaEnd}>
         {item.logo && <ClientLogo logo={item.logo} label={item.client} className={hero.logo} />}

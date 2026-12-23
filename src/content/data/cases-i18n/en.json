@@ -275,7 +275,7 @@
   "meg-site": {
     "title": "MEG",
     "tagline": "corporate website",
-    "lead": "Corporate website for a company in an engineering holding: ten pages, each at three widths: 1440, 834 and 393.",
+    "lead": "Corporate website for a company in an engineering holding: ten pages, each for desktop, tablet and phone.",
     "client": "Max Engineering Group",
     "sections": [
       {
@@ -557,7 +557,7 @@
   "vacation-plan": {
     "title": "Vacation Planner",
     "tagline": "HR service",
-    "lead": "A corporate vacation planning service: a vacation table, settings and three roles. Screens checked on widths up to 3440.",
+    "lead": "A corporate vacation planning service: a vacation table, settings and three roles. Screens checked up to wide monitors.",
     "client": "Engineering holding · HR",
     "sections": [
       {
@@ -581,7 +581,7 @@
   },
   "lotus": {
     "tagline": "restaurant website",
-    "lead": "A concept website for an Asian restaurant in five breakpoints: 1440, 1280, 838, 697 and 375. The design is mine, the front end is by developer Nika.",
+    "lead": "A concept website for an Asian restaurant in five breakpoints, from desktop to phone. The design is mine, the front end is by developer Nika.",
     "client": "concept",
     "sections": [
       {
@@ -1424,7 +1424,7 @@
   "rag-mentor": {
     "title": "Onboarding mentor",
     "tagline": "a bot that answers from the procedures",
-    "lead": "A mentor for newcomers at a retail chain: answers from the company knowledge base, guides through the first-week program, trains on work situations. The training specialist sees where the knowledge base had no answer.",
+    "lead": "Answers newcomers at a retail chain from the company knowledge base, guides through the first-week program, trains on work situations. The training specialist sees where the knowledge base had no answer.",
     "client": "study project",
     "sections": [
       {

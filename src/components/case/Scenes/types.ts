@@ -11,7 +11,7 @@ import type { Dict } from '@/i18n/dict'
 export type SceneProps = {
   item: Case
   /** Номер кейса и подписи шапки на языке страницы */
-  meta: { index: number; total: number; back: { href: string; label: string }; drag: string; role?: string; roleLabel: string }
+  meta: { index: number; total: number; back: { href: string; label: string }; drag: string; num: string; role?: string; roleLabel: string }
   /** Факты шапки: клиент, год, направление, стек (и сайт, если есть) */
   facts: { label: string; value: string; href?: string }[]
   /** null — блок «Коротко» не нужен: у ИИ-кейсов его место занимает разбор с замерами */

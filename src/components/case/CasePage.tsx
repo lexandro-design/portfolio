@@ -48,6 +48,7 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
   const items = linkOnly(slug) ? AI_IDS.flatMap((id) => getCase(locale, AI_SLUG[id]) ?? []) : getListed(locale)
   const index = items.findIndex((c) => c.slug === slug)
   const next = items[(index + 1) % items.length]
+  const prev = items[(index - 1 + items.length) % items.length]
   // Вместо общего показа у них разбор с замерами, он есть на русском и английском
   const study = hasAi(locale) ? aiIdOf(slug) : undefined
   const back = study
@@ -118,7 +119,7 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
       >
         <Scene
           item={item}
-          meta={{ index: index + 1, total: items.length, back, drag: t.case.drag, role: study ? undefined : show.brief?.role, roleLabel: t.case.brief.role }}
+          meta={{ index: index + 1, total: items.length, back, drag: t.case.drag, num: t.case.num, role: study ? undefined : show.brief?.role, roleLabel: t.case.brief.role }}
           facts={facts}
           brief={study ? null : show.brief}
           t={t.case}
@@ -141,6 +142,7 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
           total={items.length}
           href={localePath(locale, `/cases/${next.slug}/`)}
           label={t.case.next}
+          prev={{ title: prev.title, href: localePath(locale, `/cases/${prev.slug}/`), label: t.case.prevCase }}
         />
         {lightbox}
       </div>
@@ -184,6 +186,7 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
         total={items.length}
         href={localePath(locale, `/cases/${next.slug}/`)}
         label={t.case.next}
+        prev={{ title: prev.title, href: localePath(locale, `/cases/${prev.slug}/`), label: t.case.prevCase }}
       />
       {lightbox}
     </div>

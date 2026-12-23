@@ -46,6 +46,7 @@ export type Dict = {
   }
 
   hero: {
+    label: string
     metaLeft: [string, string]
     /** Строки заголовка; accent — последние строки вторым цветом */
     title: string[]
@@ -250,6 +251,8 @@ export type Dict = {
   footer: { line: string; place: string }
 
   case: {
+    num: string
+    prevCase: string
     /** Галерея иллюстраций: подпись обязательна, это не результат работы */
     back: string
     cta: string

@@ -44,6 +44,7 @@
     "search": "検索とコマンド"
   },
   "hero": {
+    "label": "はじめに",
     "metaLeft": [
       "LEXANDRO · サンクトペテルブルク · リモート",
       "ux/ui · デザインシステム · サイト"
@@ -473,6 +474,8 @@
     "place": "Alexey Sveshnikov · サンクトペテルブルク"
   },
   "case": {
+    "num": "事例",
+    "prevCase": "前の事例",
     "back": "すべての実績",
     "cta": "あなたのプロジェクトについて話しましょう",
     "facts": {
