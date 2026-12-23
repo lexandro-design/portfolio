@@ -3100,10 +3100,11 @@
     },
     "card": {
       "src": "/cases/brain-search/tile.jpg",
+      "live": "/cases/brain-search/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "tool"
   },

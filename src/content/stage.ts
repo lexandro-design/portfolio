@@ -80,6 +80,7 @@ const STAGES: Record<string, Stage> = {
   'rag-mentor': { world: { src: '/cases/rag-mentor/3d', color: '#e58aa3', focus: 0.5, cut: true } },
   'dice-bots': { world: { src: '/cases/dice-bots/3d', color: '#c81f3a', focus: 0.5, cut: true } },
   'salon-booking': { world: { src: '/cases/salon-booking/3d', color: '#ef6d8e', focus: 0.5, cut: true } },
+  'brain-search': { world: { src: '/cases/brain-search/3d', color: '#a04a72', focus: 0.5, cut: true } },
   'garden-td': { model: { src: '/cases/garden-td/3d/zmey.bin', poster: '/cases/garden-td/3d/zmey.webp' } },
 }
 
