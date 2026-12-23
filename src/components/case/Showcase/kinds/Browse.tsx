@@ -3,7 +3,7 @@
 import { useState, type CSSProperties } from 'react'
 import type { Shot } from '@/content/cases'
 import { asset, srcSet } from '@/lib/asset'
-import { useInView } from '../hooks'
+import { useInView, useReduced } from '../hooks'
 import kit from './kit.module.css'
 import styles from './Browse.module.css'
 
@@ -24,6 +24,8 @@ const HOLD = 3.5
 export function Browse({ pages, shots }: Props) {
   const [ref, inView] = useInView<HTMLDivElement>()
   const [i, setI] = useState(0)
+  // Без движения вкладки сами не листаются: в спокойном виде анимация длится 0.01 мс и гоняла бы их без остановки
+  const reduced = useReduced()
   const page = pages[i]
   const shot = shots[page.shot]
   const ratio = shot.h / shot.w
@@ -80,10 +82,10 @@ export function Browse({ pages, shots }: Props) {
             loading="lazy"
             decoding="async"
             data-zoom
-            onAnimationEnd={still ? undefined : next}
+            onAnimationEnd={still || reduced ? undefined : next}
           />
           <span className={styles.progress} aria-hidden="true">
-            <i key={shot.src} style={{ '--dur': `${dur}s` } as CSSProperties} onAnimationEnd={still ? next : undefined} />
+            <i key={shot.src} style={{ '--dur': `${dur}s` } as CSSProperties} onAnimationEnd={still && !reduced ? next : undefined} />
           </span>
         </div>
       </div>

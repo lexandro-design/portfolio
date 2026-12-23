@@ -4,6 +4,7 @@ import { useEffect, useRef, type CSSProperties } from 'react'
 import type { Crop, Lift, Plane, Stage } from '@/content/stage'
 import { asset } from '@/lib/asset'
 import { stillMotion } from '@/lib/still'
+import { useReduced } from '@/components/case/Showcase/hooks'
 import { LoopVideo } from '@/components/ui/Shot/LoopVideo'
 import styles from './HeroStage.module.css'
 import { World } from './World'
@@ -92,10 +93,11 @@ function Sheet({ p, i }: { p: Plane; i: number }) {
  */
 export function HeroStage({ stage, label, hint }: { stage: Stage; label: string; hint: string }) {
   const root = useRef<HTMLDivElement>(null)
+  const still = useReduced()
 
   useEffect(() => {
     const el = root.current
-    if (!el || !stage.planes || stillMotion() || !matchMedia('(hover: hover) and (min-width: 1024px)').matches) return
+    if (!el || !stage.planes || still || stillMotion() || !matchMedia('(hover: hover) and (min-width: 1024px)').matches) return
     let raf = 0
     let tx = 0
     let ty = 0
@@ -118,8 +120,10 @@ export function HeroStage({ stage, label, hint }: { stage: Stage; label: string;
     return () => {
       removeEventListener('pointermove', move)
       cancelAnimationFrame(raf)
+      el.style.removeProperty('--mx')
+      el.style.removeProperty('--my')
     }
-  }, [stage])
+  }, [stage, still])
 
   if (stage.model) return <Zmey src={stage.model.src} poster={stage.model.poster} label={label} hint={hint} />
 

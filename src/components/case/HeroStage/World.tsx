@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { asset } from '@/lib/asset'
+import { useReduced } from '@/components/case/Showcase/hooks'
 import { stillMotion } from '@/lib/still'
 import { loadWorld } from './depth'
 import styles from './World.module.css'
@@ -23,18 +24,19 @@ export function World({ src, focus = 0.5, cut, label }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const [ready, setReady] = useState(false)
+  const still = useReduced()
 
   useEffect(() => {
     const el = canvas.current
     const film = video.current
-    if (!el || !film || stillMotion()) return
+    if (!el || !film || still || stillMotion()) return
     const draw = loadWorld(el, cut)
     if (!draw) return
     const stop = new AbortController()
     const { signal } = stop
     const hover = matchMedia('(hover: hover)').matches
     // На широком окне холст с запасом против ступенек на краях, но не больше самого ролика
-    const dense = (css: number) => (innerWidth < 1024 ? Math.min(2, devicePixelRatio) : cut ? Math.max(1, Math.min(1.5, FULL / css)) : Math.min(1.5, devicePixelRatio))
+    const dense = (css: number) => (innerWidth < 1024 ? Math.min(2.5, devicePixelRatio) : cut ? Math.max(1, Math.min(2, FULL / css)) : Math.min(2, devicePixelRatio))
     let raf = 0
     let seen = false
     let lost = false
@@ -113,8 +115,9 @@ export function World({ src, focus = 0.5, cut, label }: Props) {
       io.disconnect()
       ro.disconnect()
       film.pause()
+      setReady(false)
     }
-  }, [src, focus, cut])
+  }, [src, focus, cut, still])
 
   return (
     <div className={styles.root} data-ready={ready || undefined} data-cut={cut || undefined} style={{ '--focus': `${focus * 100}%` } as CSSProperties}>

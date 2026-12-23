@@ -470,6 +470,15 @@
 }
 
 :global([data-theme='calm']) .fix {
-  background: var(--cta-bg);
+  background: var(--cta-bg, var(--fg-primary));
   color: var(--fg-inverse);
+}
+
+.calm,
+:global([data-theme='calm']) .wild {
+  display: none;
+}
+
+:global([data-theme='calm']) .calm {
+  display: inline;
 }

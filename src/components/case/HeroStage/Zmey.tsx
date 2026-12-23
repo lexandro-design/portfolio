@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { asset } from '@/lib/asset'
+import { useReduced } from '@/components/case/Showcase/hooks'
 import { stillMotion } from '@/lib/still'
 import { loadZmey, type Pose } from './model'
 import styles from './Zmey.module.css'
@@ -27,15 +28,21 @@ export function Zmey({ src, poster, label, hint }: { src: string; poster: string
   const canvas = useRef<HTMLCanvasElement>(null)
   const roarAt = useRef(-1)
   const [ready, setReady] = useState(false)
+  const reduced = useReduced()
+  /** Замирает или оживает без перезагрузки модели: эффект ниже ставит сюда свою функцию */
+  const motion = useRef<(on: boolean) => void>(null)
+
+  useEffect(() => motion.current?.(!reduced), [reduced])
 
   useEffect(() => {
     const el = canvas.current
     if (!el) return
     const stop = new AbortController()
     const { signal } = stop
-    const still = stillMotion()
+    let still = stillMotion()
     const hover = matchMedia('(hover: hover)').matches
     let raf = 0
+    let first = 0
     let seen = true
     let draw: Awaited<ReturnType<typeof loadZmey>> = null
     let tx = 0
@@ -90,6 +97,18 @@ export function Zmey({ src, poster, label, hint }: { src: string; poster: string
       }
     }
 
+    motion.current = (on) => {
+      still = !on
+      if (on) return run()
+      cancelAnimationFrame(raf)
+      clearTimeout(first)
+      raf = 0
+      roarAt.current = -1
+      // Покой: тот же кадр, что и при открытии без движения
+      Object.assign(p, { t: 0, yaw: REST, look: [0, 0], roar: 0, inhale: 0, fire: 0, frame: 0 })
+      if (draw) paint()
+    }
+
     const io = new IntersectionObserver(([e]) => {
       seen = e.isIntersecting
       if (seen) run()
@@ -111,7 +130,6 @@ export function Zmey({ src, poster, label, hint }: { src: string; poster: string
     document.documentElement.addEventListener('pointerleave', () => (near = false), { signal })
     el.addEventListener('webglcontextlost', () => setReady(false), { signal })
 
-    let first = 0
     loadZmey(el, asset(src), signal)
       .then((d) => {
         if (!d || signal.aborted) return
@@ -125,6 +143,7 @@ export function Zmey({ src, poster, label, hint }: { src: string; poster: string
       .catch(() => {})
 
     return () => {
+      motion.current = null
       stop.abort()
       cancelAnimationFrame(raf)
       clearTimeout(first)
