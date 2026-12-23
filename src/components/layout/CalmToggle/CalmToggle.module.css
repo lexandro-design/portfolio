@@ -6,18 +6,6 @@
   white-space: nowrap;
 }
 
-/* «Aa» вместо трёх полосок: рядом с меню из двух полосок значок не читался */
-.toggle svg {
-  display: none;
-}
-
-.toggle::before {
-  content: 'Aa';
-  content: 'Aa' / '';
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
 .toggle[data-place='nav'] {
   block-size: 38px;
   padding-inline: 12px;
@@ -41,6 +29,13 @@
 .toggle[data-place='hero'] .name {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.icon {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
 }
 
 .hint {
@@ -107,7 +102,7 @@
 }
 
 @media (max-width: 419px) {
-  :global([data-theme='calm']) .toggle[data-place='nav']::before {
+  :global([data-theme='calm']) .toggle[data-place='nav'] .icon {
     display: none;
   }
 }
