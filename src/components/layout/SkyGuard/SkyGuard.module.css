@@ -297,6 +297,11 @@
     flex-direction: column;
   }
 
+  /* Свёрнутая кнопка лежала на тексте: тема меняется в меню. Подсказка про тормоза остаётся */
+  .dock:not([data-open]) {
+    display: none;
+  }
+
   .dock[data-open] {
     inset-inline: 16px;
     flex-wrap: wrap;
