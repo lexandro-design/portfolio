@@ -91,7 +91,7 @@ function Sheet({ p, i }: { p: Plane; i: number }) {
  * Экраны собираются в объём один раз при открытии, потом сцена чуть
  * поворачивается за курсором. Картинка статична на телефоне и в спокойном виде
  */
-export function HeroStage({ stage, label, hint }: { stage: Stage; label: string; hint: string }) {
+export function HeroStage({ stage, label, hint, drag }: { stage: Stage; label: string; hint: string; drag: string }) {
   const root = useRef<HTMLDivElement>(null)
   const still = useReduced()
 
@@ -127,7 +127,7 @@ export function HeroStage({ stage, label, hint }: { stage: Stage; label: string;
 
   if (stage.model) return <Zmey src={stage.model.src} poster={stage.model.poster} label={label} hint={hint} />
 
-  if (stage.world) return <World src={stage.world.src} focus={stage.world.focus} cut={stage.world.cut} label={label} />
+  if (stage.world) return <World src={stage.world.src} focus={stage.world.focus} cut={stage.world.cut} scrub={stage.world.scrub} hint={drag} label={label} />
 
   if (stage.film) {
     const f = stage.film

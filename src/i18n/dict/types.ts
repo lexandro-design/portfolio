@@ -274,6 +274,8 @@ export type Dict = {
     toc: string
     /** Подсказка у живой 3D-модели в шапке кейса про игру */
     fire: string
+    /** Подсказка у сцены, которую мотают рукой */
+    drag: string
     /** «Коротко» под шапкой кейса */
     brief: { label: string; task: string; did: string; result: string; role: string; process: string }
     /** Интерактивные блоки раскрытия */
