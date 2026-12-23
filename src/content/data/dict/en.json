@@ -197,21 +197,7 @@
     "illustration": "illustration"
   },
   "system": {
-    "intro": "This site is built the way I build products: color, type, spacing and motion are tokens, and components refer to nothing else. Switch the theme on the right: token values change, and not a single component is touched.",
-    "colors": "color",
-    "type": "type",
-    "spacing": "spacing",
-    "motion": "motion",
-    "motionNote": "out-expo · 900 ms · block reveal",
-    "swatches": {
-      "base": "background",
-      "elevated": "surface",
-      "primary": "text",
-      "secondary": "secondary",
-      "tertiary": "captions",
-      "live": "status"
-    },
-    "specimen": "Design system",
+    "intro": "This site is built the way I build products: color, type, spacing and motion are tokens, and components refer to nothing else. Switch the theme: token values change, and not a single component is touched.",
     "tryTheme": "try a theme",
     "copied": "copied",
     "sandbox": {
@@ -275,43 +261,6 @@
         "book": "Book",
         "booked": "Done, booked",
         "footer": "demo interface from the sandbox"
-      }
-    },
-    "stack": {
-      "title": "What this site is built from",
-      "lead": "The stack layers and numbers come from the site's own data.",
-      "layers": [
-        {
-          "title": "Hosting",
-          "text": "GitHub Pages. The site is ready-made pages, with no server to break."
-        },
-        {
-          "title": "Framework",
-          "text": "Next.js and TypeScript. All pages are built in advance."
-        },
-        {
-          "title": "Styles",
-          "text": "CSS modules and tokens: color, type, spacing and motion live in one place."
-        },
-        {
-          "title": "Content",
-          "text": "Cases, scenarios and translations are kept apart from the code, and an automatic check keeps them complete."
-        },
-        {
-          "title": "Live parts",
-          "text": "The case player, product builder and brief run on React. None of it is video."
-        },
-        {
-          "title": "Background",
-          "text": "Steel and Space are drawn by the graphics card right in the browser. The Moon is built from open NASA imagery and a relief map."
-        }
-      ],
-      "numbers": {
-        "cases": "cases",
-        "langs": "languages",
-        "themes": "themes",
-        "casts": "player scenarios",
-        "pages": "pages"
       }
     }
   },

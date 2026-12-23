@@ -113,27 +113,7 @@ export type Dict = {
   }
 
   system: {
-    stack: {
-      title: string
-      lead: string
-      layers: { title: string; text: string }[]
-      numbers: { cases: string; langs: string; themes: string; casts: string; pages: string }
-    }
     intro: string
-    colors: string
-    type: string
-    spacing: string
-    motion: string
-    motionNote: string
-    swatches: {
-      base: string
-      elevated: string
-      primary: string
-      secondary: string
-      tertiary: string
-      live: string
-    }
-    specimen: string
     tryTheme: string
     copied: string
     /** Песочница: ручки меняют токены мини-интерфейса */
