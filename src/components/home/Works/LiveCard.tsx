@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { asset } from '@/lib/asset'
+import { useReduced } from '@/components/case/Showcase/hooks'
 import { stillMotion } from '@/lib/still'
 import styles from './LiveCard.module.css'
 
@@ -12,6 +13,13 @@ const SMALL = 140
 const FINE = 610
 
 const onSteel = (src: string) => src.replace('.mp4', '-steel.mp4')
+
+/** Вернуть плитке картинку: спокойный вид включили, пока ролик играл */
+const rewind = (video: HTMLVideoElement) => {
+  delete video.dataset.on
+  video.pause()
+  if (video.src) video.currentTime = 0
+}
 
 /** Тот же первый кадр на металлическом листе. Виден только в теме «Металл», в остальных браузер его не качает */
 export function SteelTile({ src }: { src: string }) {
@@ -25,12 +33,13 @@ export function SteelTile({ src }: { src: string }) {
  */
 export function LiveCard({ src, steel }: { src: string; steel?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null)
+  const still = useReduced()
 
   useEffect(() => {
     const video = ref.current
     const link = video?.closest('a')
     const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
-    if (!video || !link || saver) return
+    if (!video || !link || saver || still) return
     const stop = new AbortController()
     const { signal } = stop
     let rest = 0
@@ -63,6 +72,7 @@ export function LiveCard({ src, steel }: { src: string; steel?: boolean }) {
       return () => {
         stop.abort()
         clearTimeout(rest)
+        rewind(video)
       }
     }
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? play() : pause()), { threshold: 0.6 })
@@ -71,8 +81,9 @@ export function LiveCard({ src, steel }: { src: string; steel?: boolean }) {
       stop.abort()
       clearTimeout(rest)
       io.disconnect()
+      rewind(video)
     }
-  }, [src, steel])
+  }, [src, steel, still])
 
   return (
     <>

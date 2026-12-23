@@ -470,6 +470,6 @@
 }
 
 :global([data-theme='calm']) .fix {
-  background: var(--cta-bg);
+  background: var(--cta-bg, var(--fg-primary));
   color: var(--fg-inverse);
 }

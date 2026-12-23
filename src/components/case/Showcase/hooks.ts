@@ -24,6 +24,21 @@ export function useReduced() {
 }
 
 /**
+ * Нажимал ли человек ▶ или паузу. null: нет, и решает режим (без движения
+ * стоим). Нажатие это просьба, оно играет и в спокойном виде. Смена режима
+ * нажатое забывает
+ */
+export function useWant(still: boolean) {
+  const [want, setWant] = useState<boolean | null>(null)
+  const [mode, setMode] = useState(still)
+  if (mode !== still) {
+    setMode(still)
+    setWant(null)
+  }
+  return [want, setWant] as const
+}
+
+/**
  * Виден ли блок сейчас. В отличие от Reveal следит постоянно: анимации
  * демо крутятся, только пока блок на экране, и встают на паузу, когда
  * его пролистали
@@ -49,11 +64,12 @@ export function useInView<T extends Element>(rootMargin?: string): [RefObject<T 
 export function useAuto(total: number, ms: number, active: boolean) {
   const [step, setStep] = useState(0)
   const [nonce, setNonce] = useState(0)
+  const still = useReduced()
   useEffect(() => {
-    if (!active || total < 2 || reduced()) return
+    if (!active || total < 2 || still || reduced()) return
     const id = window.setInterval(() => setStep((s) => (s + 1) % total), ms)
     return () => window.clearInterval(id)
-  }, [active, total, ms, nonce])
+  }, [active, total, ms, nonce, still])
   const set = (i: number) => {
     setStep(((i % total) + total) % total)
     setNonce((n) => n + 1)

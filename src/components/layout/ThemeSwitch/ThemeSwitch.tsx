@@ -70,7 +70,8 @@ export function toggleCalm() {
   try {
     back = localStorage.getItem(CALM_BACK)
   } catch {}
-  const usable = THEMES.filter((t) => t !== 'calm' && !SKY_THEMES.includes(t))
+  // Космос тоже возвращается: его уже выбирали, второй раз не спрашиваем
+  const usable = THEMES.filter((t) => t !== 'calm')
   applyTheme(usable.find((t) => t === back) ?? usable.find((t) => t === DEFAULT_THEME) ?? usable[0])
 }
 
@@ -79,7 +80,8 @@ export function applyTheme(next: Theme) {
   const root = document.documentElement
   const was = readTheme()
   const commit = () => {
-    if (SKY_THEMES.includes(next) && !SKY_THEMES.includes(was)) {
+    // Из спокойного вида в Космос возвращаются, а не включают его: куда откатываться, уже записано
+    if (SKY_THEMES.includes(next) && !SKY_THEMES.includes(was) && was !== 'calm') {
       try {
         localStorage.setItem(BACK_KEY, was)
       } catch {}
@@ -101,7 +103,10 @@ export function applyTheme(next: Theme) {
   root.dataset.swap = ''
   const done = () => delete root.dataset.swap
   try {
-    doc.startViewTransition(commit).finished.then(done, done)
+    const vt = doc.startViewTransition(commit)
+    // Браузер бросает растворение, если окно в этот момент меняет размер: тема уже сменилась, это не ошибка
+    ;(vt as { ready?: Promise<void> }).ready?.catch(() => {})
+    vt.finished.then(done, done)
   } catch {
     commit()
     done()

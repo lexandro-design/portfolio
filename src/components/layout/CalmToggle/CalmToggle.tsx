@@ -28,10 +28,11 @@ export function CalmToggle({ t, place }: Props) {
   if (!features.calm) return null
 
   return (
-    <button type="button" className={styles.toggle} data-place={place} data-twin={twin || undefined} aria-pressed={calm} title={calm ? undefined : t.hint} onClick={toggleCalm}>
-      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-        <path d="M2 4.500h12M2 8h12M2 11.500h7" stroke="currentColor" strokeWidth="1.5" />
-      </svg>
+    <button type="button" className={styles.toggle} data-place={place} data-twin={twin || undefined} title={calm ? undefined : t.hint} onClick={toggleCalm}>
+      {/* Не три полоски: на телефоне значок путали с меню */}
+      <span className={styles.icon} aria-hidden="true">
+        Aa
+      </span>
       <span className={styles.name}>{calm ? t.off : t.on}</span>
       {place === 'hero' && !calm && <span className={styles.hint}>{t.hint}</span>}
     </button>

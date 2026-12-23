@@ -59,7 +59,7 @@ function Loop({ id, phone, run }: { id: string; phone: boolean; run: boolean }) 
  */
 export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
   const d = data as unknown as Data
-  const [ref, play] = usePlay(SPANS, { hold: SPAN })
+  const [ref, play] = usePlay(SPANS, { hold: SPAN, rest: 0 })
   const still = useReduced()
   const phone = usePhone()
   const { step } = play

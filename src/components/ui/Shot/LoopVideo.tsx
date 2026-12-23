@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, type CSSProperties } from 'react'
+import { useReduced } from '@/components/case/Showcase/hooks'
 import { stillMotion } from '@/lib/still'
 
 type Props = {
@@ -25,10 +26,20 @@ type Props = {
  */
 export function LoopVideo({ src, src2x, poster, width, height, className, style, label, screen, eager }: Props) {
   const ref = useRef<HTMLVideoElement>(null)
+  const still = useReduced()
 
   useEffect(() => {
     const video = ref.current
-    if (!video || stillMotion()) return
+    if (!video) return
+    // stillMotion() нужен сверх still: на гидратации хук ещё отвечает «движение есть»
+    if (still || stillMotion()) {
+      // Режим включили на открытой странице: ролик снимаем, возвращается постер
+      if (video.getAttribute('src')) {
+        video.removeAttribute('src')
+        video.load()
+      }
+      return
+    }
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -40,7 +51,7 @@ export function LoopVideo({ src, src2x, poster, width, height, className, style,
     )
     io.observe(video)
     return () => io.disconnect()
-  }, [src, src2x, width])
+  }, [src, src2x, width, still])
 
   return (
     <video
