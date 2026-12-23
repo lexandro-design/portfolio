@@ -3,6 +3,7 @@ import { contacts } from '@/content/site'
 import { HTML_LANG, localePath, type Locale } from '@/i18n/config'
 import { getDict } from '@/i18n/dict'
 import { absolute } from './meta'
+import { ogCase } from './routes'
 
 /** Автор сайта: один и тот же узел на главной и в кейсах, поисковик склеивает их по @id */
 const person = (locale: Locale) => ({
@@ -54,7 +55,7 @@ export function caseLd(locale: Locale, slug: string) {
         name: item.title,
         headline: item.tagline,
         description: item.lead,
-        image: absolute(`/og/${slug}.jpg`),
+        image: absolute(ogCase(locale, slug)),
         inLanguage: HTML_LANG[locale],
         keywords: item.stack.join(', '),
         ...year,

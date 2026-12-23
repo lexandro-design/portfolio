@@ -1,5 +1,5 @@
 // Картинки из HTML тем же шрифтом и токенами, что на сайте:
-//   public/og/*.jpg (кейсы), *.png (главная) — превью ссылок (Telegram, соцсети), 1200×630
+//   public/og/*.jpg (кейсы, og/en — для en, zh, ja), *.png (главная) — превью ссылок (Telegram, соцсети), 1200×630
 //   ../lexandro-design/assets  — блоки README профиля, тёмные и светлые
 // node tools/cards/render.mjs [og|profile]
 import { chromium } from '@playwright/test'
@@ -21,12 +21,13 @@ const TYPES = {
   '.woff2': 'font/woff2',
   '.jpg': 'image/jpeg',
   '.png': 'image/png',
+  '.webp': 'image/webp',
 }
 
-let html = ''
+const cards = new Map()
 const server = createServer(async (req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname)
-  if (path === '/card') return res.writeHead(200, { 'content-type': TYPES['.html'] }).end(html)
+  if (cards.has(path)) return res.writeHead(200, { 'content-type': TYPES['.html'] }).end(cards.get(path))
   try {
     const body = await readFile(join(ROOT, path))
     res.writeHead(200, { 'content-type': TYPES[extname(path)] ?? 'application/octet-stream' })
@@ -169,37 +170,60 @@ const ogHome = (t, l = OG_HOME.ru) =>
   </script>`,
   )
 
-// Превью кейса 1200×630: название крупно одной строкой, суть рядом с картинкой, сама работа целиком.
-// Цвета, шрифты и рамки с уголками — как на плитках сайта. Фон ровный, без размытой подложки
+// Превью кейса 1200×630: слева название и суть, справа сцена из шапки кейса на её подсветке.
+// Нет вырезанной сцены — плитка кейса во весь правый край. Номера кейса нет: порядок на сайте меняется, картинка устаревает
+const STAGE = await readFile(join(ROOT, 'src/content/stage.ts'), 'utf8')
+const world = (slug) => {
+  const m = STAGE.match(new RegExp(`^  '?${slug}'?: \\{ world: \\{ src: '([^']+)', color: '(#\\w+)'.*cut: true`, 'm'))
+  return m && { src: `${m[1]}/hero.webp`, color: m[2] }
+}
+// Плитка с крупной надписью во всю ширину: обрезать нельзя
+const WHOLE = new Set(['relay-desk'])
 const ogCase = (t, c) => {
-  const cover = c.card ?? c.thumb ?? c.shots[0]
-  const ratio = (cover.w ?? 1216) / (cover.h ?? 860)
-  const TOP = 204 // нижний край блока названия
-  const h = 630 - TOP - 48
-  const w = Math.round(h * ratio)
-  const text = 1200 - 56 * 2 - w - 48
+  const scene = world(c.slug)
+  const tile = c.card ?? c.cover ?? c.thumb ?? c.shots[0]
+  const left = 470
   return page(
     t,
     1200,
     630,
     `
-  <i class="corner tl" style="top:20px;left:20px;width:16px;height:16px"></i><i class="corner br" style="bottom:20px;right:20px;width:16px;height:16px"></i>
-  <div class="row m" style="position:absolute;left:56px;right:56px;top:44px;font-size:19px;color:${t.fg2}"><span>case ${pad(c.index)} / ${pad(TOTAL)} · ${c.label}</span><span><i class="dot"></i>lexandro</span></div>
-  <div id="ogt" class="h" style="position:absolute;left:56px;right:56px;top:78px;font-size:104px;line-height:1.02;white-space:nowrap;letter-spacing:-.05em">${c.title}</div>
-  <div style="position:absolute;left:56px;top:${TOP + 8}px;bottom:48px;width:${text}px;display:grid;grid-template-rows:1fr auto">
-    <div id="ogs" style="align-self:start;font-size:44px;font-weight:450;letter-spacing:-.03em;line-height:1.1;color:${t.fg2}">${c.tagline}</div>
-    <div class="m" style="font-size:19px;color:${t.fg2}">lexandro · ${c.year}</div>
-  </div>
-  <div style="position:absolute;right:56px;top:${TOP}px;width:${w}px;height:${h}px;border:1px solid ${t.hover};background:${t.el};overflow:hidden;box-shadow:0 24px 60px rgb(0 0 0/.5)">
-    <img src="/public${cover.src}" style="display:block;width:100%;height:100%;object-fit:cover">
+  ${
+    scene
+      ? `<div style="position:absolute;inset:0;background:radial-gradient(620px 460px at 830px 300px,color-mix(in oklab,${scene.color} 62%,${t.bg}),transparent)"></div>
+  <canvas id="ogc" style="position:absolute"></canvas><img id="ogi" src="/public${scene.src}" hidden>`
+      : `<img src="/public${tile.src}" style="position:absolute;right:0;top:0;width:620px;height:630px;object-fit:${WHOLE.has(c.slug) ? 'contain' : 'cover'}">`
+  }
+  <div style="position:absolute;left:56px;top:52px;bottom:52px;width:${left}px;display:grid;grid-template-rows:1fr auto">
+    <div id="ogb" style="align-self:center">
+      <div id="ogt" class="h" style="font-size:84px;line-height:1">${c.title}</div>
+      <div id="ogs" style="margin-top:22px;font-size:34px;font-weight:450;letter-spacing:-.025em;line-height:1.14;color:${t.fg2}">${c.tagline}</div>
+    </div>
+    <div style="font-size:24px;letter-spacing:-.01em;color:${t.fg2}"><b style="font-weight:600;color:${t.fg}">LEXANDRO</b>&ensp;${c.year}</div>
   </div>
   <script>
-  /* Название одной строкой во всю ширину, суть в колонку слева */
+  /* Сцену вписываем по её непрозрачной части в правую область 552…1176 на 40…590 */
+  const scene = () => {
+    const img = document.getElementById('ogi'), out = document.getElementById('ogc')
+    if (!img) return
+    const w = img.naturalWidth, h = img.naturalHeight
+    out.width = w; out.height = h
+    const g = out.getContext('2d'); g.drawImage(img, 0, 0)
+    const px = g.getImageData(0, 0, w, h).data
+    const cols = new Uint32Array(w), rows = new Uint32Array(h)
+    for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) if (px[(y * w + x) * 4 + 3] > 140) { cols[x]++; rows[y]++ }
+    const x0 = cols.findIndex((n) => n > 3), x1 = cols.findLastIndex((n) => n > 3), y0 = rows.findIndex((n) => n > 3), y1 = rows.findLastIndex((n) => n > 3)
+    const k = Math.min(624 / (x1 - x0), 550 / (y1 - y0), 0.62)
+    out.style.width = w * k + 'px'
+    out.style.left = 864 - ((x0 + x1) / 2) * k + 'px'
+    out.style.top = 315 - ((y0 + y1) / 2) * k + 'px'
+  }
+  /* Название в свою колонку: самое длинное слово целиком, вместе с сутью не выше 410 */
   window.fit = () => {
-    const a = document.getElementById('ogt'), b = document.getElementById('ogs')
-    for (let s = 104; s >= 60 && a.scrollWidth > 1088; s -= 2) a.style.fontSize = s + 'px'
-    const room = b.parentElement.clientHeight - 60
-    for (let s = 44; s >= 26 && b.offsetHeight > room; s -= 2) b.style.fontSize = s + 'px'
+    scene()
+    const a = document.getElementById('ogt'), b = document.getElementById('ogs'), box = document.getElementById('ogb')
+    for (let s = 84; s >= 40 && (a.scrollWidth > ${left} || box.offsetHeight > 410); s -= 2) a.style.fontSize = s + 'px'
+    for (let s = 34; s >= 24 && b.scrollWidth > ${left}; s -= 2) b.style.fontSize = s + 'px'
   }
   </script>`,
   )
@@ -551,9 +575,10 @@ const browser = await chromium.launch(
 )
 const shot = async (markup, w, h, out, scale = 1) => {
   const clear = markup.includes('body{background:transparent}')
-  html = markup
+  const path = `/card/${cards.size}`
+  cards.set(path, markup)
   const p = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: scale })
-  await p.goto('http://localhost:8798/card', { waitUntil: 'networkidle' })
+  await p.goto(`http://localhost:8798${path}`, { waitUntil: 'networkidle' })
   await p.evaluate(() => document.fonts.ready)
   await p.evaluate(() => window.fit?.())
   await p.screenshot({ path: out, omitBackground: clear, ...(out.endsWith('.jpg') ? { quality: 88 } : {}) })
@@ -600,8 +625,15 @@ if (!mode || mode === 'og') {
   const pages = { ...Object.fromEntries(Object.entries(OG_HOME).map(([l, copy]) => [l === 'ru' ? 'home' : `home-${l}`, copy])), ...OG_AI }
   for (const [name, copy] of Object.entries(pages).filter(([name]) => !only || only.includes(name)))
     await shot(ogHome(THEMES.dark, copy), 1200, 630, join(OUT, `${name}.png`))
-  for (const c of cases.filter((c) => !only || only.includes(c.slug)))
-    await shot(ogCase(THEMES.dark, c), 1200, 630, join(OUT, `${c.slug}.jpg`))
+  // Русским страницам своё превью, остальным языкам английское
+  await mkdir(join(OUT, 'en'), { recursive: true })
+  const queue = [cases, casesEn].flatMap((list, i) =>
+    list.filter((c) => !only || only.includes(c.slug)).map((c) => [c, join(OUT, i ? 'en' : '', `${c.slug}.jpg`)]),
+  )
+  const worker = async () => {
+    for (let job = queue.shift(); job; job = queue.shift()) await shot(ogCase(THEMES.dark, job[0]), 1200, 630, job[1])
+  }
+  await Promise.all([worker(), worker(), worker(), worker()])
 }
 if (!mode || mode === 'profile') {
   await mkdir(PROFILE, { recursive: true })
