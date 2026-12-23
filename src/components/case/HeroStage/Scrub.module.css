@@ -74,3 +74,13 @@
 .area[data-grab] .head {
   scale: 1.25;
 }
+
+/* На телефоне сцена занимает всю ширину: шкала встаёт под колонку текста, правый угол остаётся предметам */
+@media (max-width: 767px) {
+  .bar {
+    inset-block-end: 0;
+    inset-inline-start: var(--space-md);
+    justify-items: start;
+    transform: none;
+  }
+}
