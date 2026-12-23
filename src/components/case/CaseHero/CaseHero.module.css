@@ -123,8 +123,28 @@
 }
 
 /* Схема автоматизации в рамке справа от лида */
+/* Роль видна сразу под вступлением на любой ширине: это первое, что спрашивают о проекте */
 .mine {
-  display: none;
+  display: grid;
+  gap: 6px;
+  margin-block-start: var(--space-lg);
+  font-size: var(--type-body);
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--fg-primary);
+}
+
+/* Сцены без своей полосы: лид там сам абзац, роль идёт следом */
+.lead + .mine {
+  margin-block-start: var(--space-md);
+}
+
+.mine span {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-tertiary);
 }
 
 .intro[data-flow] {
@@ -664,28 +684,6 @@
 
   .lead {
     font-size: 18px;
-  }
-
-  .mine {
-    display: grid;
-    gap: 6px;
-    font-size: var(--type-body);
-    line-height: 1.5;
-    letter-spacing: 0;
-    color: var(--fg-primary);
-  }
-
-  /* Сцены без своей полосы: лид там сам абзац, роль идёт следом */
-  .lead + .mine {
-    margin-block-start: var(--space-md);
-  }
-
-  .mine span {
-    font-family: var(--font-mono);
-    font-size: var(--type-mono);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--fg-tertiary);
   }
 
   .facts {
