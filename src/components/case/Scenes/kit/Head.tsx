@@ -71,7 +71,7 @@ export function Top({ item, meta }: Pick<SceneProps, 'item' | 'meta'>) {
       data-light={light || undefined}
       data-cut={cut || undefined}
       data-long={isLong(item) || undefined}
-      style={{ '--world': color, '--wide': `${wide}vw` } as CSSProperties}
+      style={{ '--world': color, '--wide': `${wide}vw`, '--part': (wide * 1.1) / 100 } as CSSProperties}
     >
       <div className="container">
         {head}
