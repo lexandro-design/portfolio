@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { asset } from '@/lib/asset'
 import type { SceneProps } from '../types'
-import { Brief, Cap, Chat, Controls, Facts, Lead, Mono, Msg, Note, Reveal, Top, Typing, usePlayFrom } from '../kit'
+import { Brief, Cap, Chat, Controls, Facts, Mono, Msg, Note, Reveal, Top, Typing, usePlayFrom } from '../kit'
 import scene from '../Scene.module.css'
 import styles from './Scene.module.css'
 
@@ -311,7 +311,6 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
         </div>
 
         <Reveal className={styles.intro}>
-          <Lead item={item} />
           <Facts facts={facts} className={styles.facts} />
         </Reveal>
       </div>

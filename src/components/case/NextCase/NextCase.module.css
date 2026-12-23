@@ -57,6 +57,13 @@
   letter-spacing: -0.04em;
 }
 
+/* Не крупнее призыва над ним: два гигантских заголовка подряд спорили */
+@media (min-width: 768px) {
+  .title {
+    font-size: calc(var(--type-h2) * 0.72);
+  }
+}
+
 /* Название и суть двумя строками, как в шапке кейса */
 .tagline {
   display: block;

@@ -101,20 +101,6 @@ export function Top({ item, meta }: Pick<SceneProps, 'item' | 'meta'>) {
   )
 }
 
-/**
- * Лид под сценой. Если он уже стоит в шапке-мире, второй раз не нужен.
- * На телефоне он переезжает под заголовок (Top): до низа сцены там несколько экранов
- */
-export function Lead({ item, className, children }: Pick<SceneProps, 'item'> & { className?: string; children?: ReactNode }) {
-  if (getStage(item.slug)?.world) return children ? <div className={hero.lead}>{children}</div> : null
-  return (
-    <div className={[hero.lead, children ? null : styles.later, className].filter(Boolean).join(' ')}>
-      <p className={styles.later}>{item.lead}</p>
-      {children}
-    </div>
-  )
-}
-
 export function Facts({ facts, className }: Pick<SceneProps, 'facts'> & { className?: string }) {
   return (
     <dl className={[hero.facts, className].filter(Boolean).join(' ')}>

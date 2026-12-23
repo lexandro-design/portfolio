@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { asset } from '@/lib/asset'
 import type { SceneProps } from '../types'
-import { Brief, Controls, Facts, Lead, Note, Reveal, Top, usePlay, useReduced } from '../kit'
+import { Brief, Controls, Facts, Note, Reveal, Top, usePlay, useReduced } from '../kit'
 import scene from '../Scene.module.css'
 import styles from './Scene.module.css'
 
@@ -116,7 +116,6 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
         </div>
 
         <Reveal className={styles.intro}>
-          <Lead item={item} />
           <a className={styles.credit} href={d.credit.href} target="_blank" rel="noreferrer">
             <span>{d.credit.role}</span>
             <b>{d.credit.name}</b>

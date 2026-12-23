@@ -93,11 +93,28 @@
   color: var(--fg-secondary);
 }
 
-/* Длинное название с подписью на телефоне шло в пять-шесть строк и занимало весь первый экран */
+/* Длинное название с подписью шло в пять-шесть строк и занимало весь первый экран:
+   подпись мельче названия на любой ширине */
+.hero[data-long] .tagline {
+  margin-block-start: 0.35em;
+  font-size: 0.62em;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
 @media (max-width: 640px) {
   .hero[data-long] .tagline {
-    margin-block-start: 0.35em;
     font-size: 0.7em;
+  }
+}
+
+/* Рядом с 3D колонка узкая: то же для любой длины, иначе название в четыре строки */
+@media (min-width: 1200px) {
+  .hero[data-stage] .tagline {
+    /* длинная подпись в одну строку заезжала на 3D */
+    max-inline-size: 15em;
+    margin-block-start: 0.35em;
+    font-size: 0.62em;
     line-height: 1.08;
     letter-spacing: -0.03em;
   }

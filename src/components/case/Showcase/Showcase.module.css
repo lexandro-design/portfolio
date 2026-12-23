@@ -128,14 +128,14 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* Витрина: сначала сама работа, заголовок и пояснение под ней */
+/* Витрина: первая глава идёт сразу под шапкой. Заголовок стоит над работой:
+   под ней он читался как шапка следующего блока */
 .block[data-lead] {
   padding-block-start: var(--space-xl);
   border-block-start: 0;
 }
 
 .block[data-lead] .head {
-  order: 1;
   align-items: start;
 }
 

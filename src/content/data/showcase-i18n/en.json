@@ -20,10 +20,6 @@
           "l": "screens in the design"
         },
         {
-          "v": "3",
-          "l": "widths: 1440, 768, 375"
-        },
-        {
           "v": "951",
           "l": "catalog items"
         },
@@ -378,20 +374,7 @@
       "process": [
         "Requirements were refined along the way: after questions to the client, booking editing, room access by the employee's location, working hours from 08:00 to 20:00 and in-app notifications were added."
       ],
-      "nums": [
-        {
-          "v": "50+",
-          "l": "screens with every state"
-        },
-        {
-          "v": "2",
-          "l": "roles"
-        },
-        {
-          "v": "08–20",
-          "l": "working hours per the spec"
-        }
-      ]
+      "nums": []
     },
     "blocks": [
       {
@@ -929,16 +912,7 @@
         "The client provided the content: the spec, section copy, a services presentation, certificates.",
         "Checked every page design against the real content and corrected the figures in the experience block, a duplicated document and the request form fields."
       ],
-      "nums": [
-        {
-          "v": "10",
-          "l": "pages"
-        },
-        {
-          "v": "3",
-          "l": "widths: 1440, 834, 393"
-        }
-      ]
+      "nums": []
     },
     "blocks": [
       {
@@ -1083,16 +1057,7 @@
       "process": [
         "The product narrowed along the way: the dashboard, manual choice of projects and glossaries and a separate proofreading step were removed. The translation is refined in the chat."
       ],
-      "nums": [
-        {
-          "v": "2",
-          "l": "roles: administrator and linguist"
-        },
-        {
-          "v": "2",
-          "l": "themes"
-        }
-      ]
+      "nums": []
     },
     "blocks": [
       {
@@ -1132,16 +1097,7 @@
         "Started with the brief and structure, then design, graphics and the build.",
         "I have maintained the site since February 2025."
       ],
-      "nums": [
-        {
-          "v": "2025",
-          "l": "site launched"
-        },
-        {
-          "v": "2026",
-          "l": "redesign live"
-        }
-      ]
+      "nums": []
     },
     "blocks": [
       {
@@ -1276,16 +1232,7 @@
       ],
       "result": "The design is ready to hand over to development.",
       "role": "Design of the report to the spec: a dashboard design ready for handover.",
-      "nums": [
-        {
-          "v": "5",
-          "l": "urgency levels"
-        },
-        {
-          "v": "6",
-          "l": "report screens"
-        }
-      ]
+      "nums": []
     },
     "blocks": [
       {
@@ -1332,16 +1279,7 @@
       ],
       "result": "The community section is designed in full, from the profile to posts and contacts.",
       "role": "Designed the whole section on my own: profile, tabs, responsive layout.",
-      "nums": [
-        {
-          "v": "4",
-          "l": "profile tabs"
-        },
-        {
-          "v": "3",
-          "l": "widths"
-        }
-      ]
+      "nums": []
     },
     "blocks": [
       {
@@ -1438,10 +1376,6 @@
         {
           "v": "8",
           "l": "modal variants"
-        },
-        {
-          "v": "3440",
-          "l": "px, the widest check"
         }
       ]
     },
@@ -1490,16 +1424,7 @@
       ],
       "result": "The design went all the way to code: Nika built the site from the design.",
       "role": "The design is mine, the front end is by Nika.",
-      "nums": [
-        {
-          "v": "5",
-          "l": "widths: from 1440 to 375"
-        },
-        {
-          "v": "4",
-          "l": "pages"
-        }
-      ]
+      "nums": []
     },
     "blocks": [
       {
@@ -1732,16 +1657,7 @@
       ],
       "result": "The two stores look different, while the catalog is organized the same way.",
       "role": "Design and build on Tilda, catalog migration and the \"About\" texts.",
-      "nums": [
-        {
-          "v": "2025",
-          "l": "site launched"
-        },
-        {
-          "v": "2026",
-          "l": "became NSK"
-        }
-      ]
+      "nums": []
     },
     "blocks": [
       {
