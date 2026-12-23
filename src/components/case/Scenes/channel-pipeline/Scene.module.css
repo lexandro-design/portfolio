@@ -184,7 +184,7 @@
 .arrow {
   font-size: 18px;
   line-height: 1;
-  color: var(--c);
+  color: var(--case-ink, var(--c));
 }
 
 .pairWrap {
@@ -271,7 +271,7 @@
 }
 
 .tagr {
-  color: var(--c);
+  color: var(--case-ink, var(--c));
 }
 
 @keyframes capIn {
@@ -321,7 +321,7 @@
 
 .form {
   font-size: var(--type-body-lg);
-  color: var(--c);
+  color: var(--case-ink, var(--c));
 }
 
 .rule {
@@ -371,7 +371,7 @@
   font-style: normal;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--c);
+  color: var(--case-ink, var(--c));
 }
 
 .dtitle {
@@ -457,7 +457,7 @@
   font-family: var(--font-mono);
   font-size: var(--type-mono);
   line-height: 1.5;
-  color: var(--c);
+  color: var(--case-ink, var(--c));
   animation: capIn 400ms var(--ease-out-quart) 500ms both;
 }
 
@@ -675,7 +675,7 @@
 .plabel em {
   grid-area: 2 / 1;
   font-style: normal;
-  color: var(--c);
+  color: var(--case-ink, var(--c));
 }
 
 .plabel .q {
@@ -754,12 +754,12 @@
 }
 
 .stOut {
-  color: var(--c);
+  color: var(--case-ink, var(--c));
   animation: capIn 400ms var(--ease-out-quart) 1500ms both;
 }
 
 .stShow {
-  color: var(--c);
+  color: var(--case-ink, var(--c));
 }
 
 .stGone {

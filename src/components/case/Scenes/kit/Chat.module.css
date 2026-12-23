@@ -42,7 +42,7 @@
   place-items: center;
   inline-size: 30px;
   block-size: 30px;
-  background: var(--case-color, var(--accent));
+  background: var(--case-fill, var(--case-color, var(--accent)));
   font-size: 14px;
   font-weight: 600;
   color: var(--fg-inverse);
@@ -350,8 +350,8 @@
 }
 
 .key[data-press] {
-  background: var(--case-color, var(--accent));
-  border-color: var(--case-color, var(--accent));
+  background: var(--case-fill, var(--case-color, var(--accent)));
+  border-color: var(--case-fill, var(--case-color, var(--accent)));
   color: var(--fg-inverse);
   animation:
     keyIn 360ms var(--ease-out-expo) both,

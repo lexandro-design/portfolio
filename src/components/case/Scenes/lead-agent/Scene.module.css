@@ -100,7 +100,7 @@
 /* Отсечённое сереет и оседает вниз */
 .row[data-cut],
 .row[data-low] {
-  opacity: 0.42;
+  opacity: 0.7;
   transform: translateY(6px);
 }
 
@@ -235,7 +235,7 @@
 .totals div {
   display: grid;
   gap: 2px;
-  opacity: 0.35;
+  opacity: 0.7;
   transition: opacity var(--dur-slow);
 }
 

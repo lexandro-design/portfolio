@@ -115,7 +115,7 @@
 
 /* Сводка стоит на месте пустым макетом и загорается, когда месяц закрыт: только opacity, высота не меняется */
 .summary {
-  opacity: 0.35;
+  opacity: 0.7;
   transition: opacity 500ms var(--ease-out-quart);
 }
 
@@ -124,7 +124,7 @@
 }
 
 .stage[data-final] .sheet {
-  opacity: 0.55;
+  opacity: 0.7;
   transition: opacity 500ms var(--ease-out-quart);
 }
 

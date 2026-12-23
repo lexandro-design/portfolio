@@ -106,7 +106,7 @@
 }
 
 .doc[data-locked] {
-  opacity: 0.38;
+  opacity: 0.7;
   border-block-start-color: var(--border-hair);
   background: repeating-linear-gradient(
     135deg,

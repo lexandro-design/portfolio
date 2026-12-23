@@ -134,7 +134,7 @@ export function HeroStage({ stage, label, hint, drag }: { stage: Stage; label: s
     return (
       <div className={styles.film}>
         <LoopVideo className={styles.video} src={asset(f.src)} src2x={video2x(f.src)} poster={asset(f.poster)} width={1600} height={780} label={label} screen="wide" eager />
-        <LoopVideo className={styles.video} src={asset(f.mobile.src)} poster={asset(f.mobile.poster)} width={750} height={1180} label={label} screen="narrow" eager />
+        <LoopVideo className={styles.video} src={asset(f.mobile.src)} src2x={video2x(f.mobile.src)} poster={asset(f.mobile.poster)} width={750} height={1180} label={label} screen="narrow" eager />
       </div>
     )
   }
