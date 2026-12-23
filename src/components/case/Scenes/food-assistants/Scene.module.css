@@ -31,6 +31,13 @@
   --stage: #000;
 }
 
+/* Сцена тёмная, а светлая и металл затемняют цвет кейса под свой лист: здесь возвращаем яркий */
+:global(:is([data-theme='light'], [data-theme='calm'], [data-theme='steel'])) .stage {
+  --case-color: #e8913a;
+  --case-fill: #e8913a;
+  --case-ink: #e8913a;
+}
+
 :global(:is([data-theme='light'], [data-theme='calm'], [data-theme='steel'])) .stage {
   padding: var(--space-md);
 }
@@ -422,4 +429,10 @@
   .reel {
     transition: none;
   }
+}
+
+/* На светлом листе чёрная сцена читается дырой: оформлена как окно */
+:global(:is([data-theme='light'], [data-theme='calm'], [data-theme='steel'])) .stage {
+  border-radius: 20px;
+  box-shadow: 0 30px 60px -36px rgb(0 0 0 / 0.6);
 }

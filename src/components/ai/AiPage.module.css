@@ -25,6 +25,11 @@
   --ai-warn: #b8341c;
 }
 
+/* На металле светлый красный не читается */
+:global([data-theme='steel']) .root {
+  --ai-warn: var(--signal-ink);
+}
+
 .root [data-case] {
   --ai-a: var(--case-accent);
 }
