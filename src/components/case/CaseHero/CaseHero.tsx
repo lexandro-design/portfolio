@@ -67,7 +67,7 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
       data-light={stage?.world?.light || undefined}
       data-cut={stage?.world?.cut || undefined}
       data-long={isLong(item) || undefined}
-      style={stage?.world ? ({ '--world': stage.world.color, '--wide': `${stage.world.wide ?? 68}vw` } as CSSProperties) : undefined}
+      style={stage?.world ? ({ '--world': stage.world.color, '--wide': `${stage.world.wide ?? 68}vw`, '--part': ((stage.world.wide ?? 68) * 1.1) / 100 } as CSSProperties) : undefined}
     >
       <div className="container">
         <Link href={back.href} className={styles.back}>
