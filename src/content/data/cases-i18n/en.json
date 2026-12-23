@@ -27,7 +27,7 @@
         "title": "3D banners",
         "body": [
           "For the home page I built video banners in Blender: products from the catalog and a promo code banner, 8–10 second loops at 60 fps that play on every screen. Glass, liquid, cap and label follow the real product, and product banners sit on pastel backgrounds so the product never gets lost.",
-          "The frame is wider than the banner, so on an ultrawide monitor and on a phone the product stays on the left and never slides under the header or the text. The first banner is Amouage Love Hibiscus with an embossed monogram on the medallion, followed by an Issey Miyake cream and the HELLO promo code banner."
+          "The frame is wider than the banner, so on an ultrawide monitor and on a phone the product stays on the left and never slides under the header or the text. Among them are Amouage Love Hibiscus with an embossed monogram on the medallion, an Issey Miyake cream and the HELLO promo code banner."
         ]
       },
       {
@@ -41,7 +41,7 @@
         "body": [
           "I wanted to check the design in a browser, not only in Figma, so I built the site from the layout on my own initiative.",
           "Every section of the layout is carried over: home, catalog with filters and sorting, product page with volume options, cart, sign-in, account, checkout, gift cards, brands, promotions, news, stores and help. That came to 33 page types and more than 170 components.",
-          "The site runs on Next.js, with colors and type carried over from the design system. Every screen is checked against the layout at 1440, 768 and 375: a shot of the site sits next to the layout frame. Cart and favorites are saved in the browser. Accessibility is covered by automated tests."
+          "The site runs on Next.js, with colors and type carried over from the design system. Every screen is checked against the layout at 1440, 768 and 375. Cart and favorites are saved in the browser. Accessibility is covered by automated tests."
         ]
       }
     ],
@@ -151,7 +151,7 @@
       {
         "title": "under the hood",
         "body": [
-          "I wrote the logic myself. It is four linked processes: taking the request, the generation queue, payment and delivering the result. Payment goes through YooKassa. If a generation fails, the tokens come back. To those who looked at pricing and didn’t buy, the bot offers a discount on its own.",
+          "If a generation fails, the tokens come back. To those who looked at pricing and didn’t buy, the bot offers a discount on its own.",
           "At the start of a dialog the bot made three database queries in a row. I merged them into one, and a reply is now prepared in 60 milliseconds instead of about two seconds."
         ]
       }
@@ -287,7 +287,7 @@
       {
         "title": "what was done",
         "body": [
-          "Home, services with a page for each, about, documents, complaints and appeals, reviews, suppliers, workplace safety assessment, contacts and a maintenance page. Every page in desktop, tablet and phone versions.",
+          "Home, services with a page for each, about, documents, complaints and appeals, reviews, suppliers, workplace safety assessment, contacts and a maintenance page.",
           "The request form follows the spec: service, supplier, site, equipment and deadlines. The suppliers page has a block with nuclear industry procurement resources."
         ]
       }
@@ -376,21 +376,21 @@
       {
         "title": "what I did",
         "body": [
-          "The full cycle: structure, a Figma layout, graphics in Photoshop, the Tilda build. Where standard blocks fell short, I built with Zero Block (Tilda’s free-form editor) and added code.",
+          "Where standard blocks fell short, I built with Zero Block (Tilda’s free-form editor) and added code.",
           "I exported the client’s product database and moved it onto the site: the whole catalog, hundreds of items, with filters and product pages. Responsive layout, basic SEO, request forms."
         ]
       },
       {
         "title": "2026 redesign",
         "body": [
-          "I redid the home page, catalog, product page, service center and About, for desktop and phone. All of it is on the live site.",
+          "The new design is made for both desktop and phone.",
           "Product pages have a spec table, cut-out photos, lead time and delivery terms. The “Order” button carries the product name into the request."
         ]
       },
       {
         "title": "after launch",
         "body": [
-          "I have maintained the site since February 2025: catalog edits, new sections, a monthly check. I set up order tracking in Tilda: stages, items and totals."
+          "Catalog edits, new sections and a monthly check are on me. I set up order tracking in Tilda: stages, items and totals."
         ]
       }
     ],
@@ -499,7 +499,7 @@
       {
         "title": "what I did",
         "body": [
-          "A profile with a cover, stats and “Message” and “Follow” buttons, four tabs with their own layouts (feed, career, photos, videos), posts in the feed and a contacts block. Responsive at 1440, 1200 and phone."
+          "Besides the four tabs, the section has posts in the feed and a contacts block."
         ]
       }
     ],
@@ -521,7 +521,7 @@
         "title": "how it works",
         "body": [
           "A guest writes in chat, the model understands the intent and parses the phrase into fields: dates, adults, children by age, phone. The bot asks for whatever is missing, and for an infant it checks whether a crib is needed. Questions about the resort are answered by searching documents.",
-          "The lead and deal are created in Bitrix24 through Open Lines, the manager sees the whole conversation and confirms the booking. Groups of seven or more, requests for three bedrooms, corporate events and a plain “book it” go straight to the manager."
+          "The lead and deal are created in Bitrix24, the manager sees the whole conversation and confirms the booking. Groups of seven or more, requests for three bedrooms, corporate events and a plain “book it” go straight to the manager."
         ]
       },
       {
@@ -564,7 +564,7 @@
         "title": "what was done",
         "body": [
           "Two pages, the vacation plan and settings, for three roles: head admin, local admin and user.",
-          "The screens are built on Taiga UI, and the components have specs for developers. The tables are made for dense data: frozen columns and double headers. There are also eight modal variants and a notification popover. I checked the finished interface against the design and wrote an acceptance checklist."
+          "The screens are built on Taiga UI, and the components have specs for developers. The tables are made for dense data: frozen columns and double headers. There are also eight modal variants and a notification popover."
         ]
       }
     ],
@@ -593,7 +593,7 @@
       {
         "title": "pages",
         "body": [
-          "Home, About, a menu with “Main”, “Breakfast” and “Bar & wine” tabs and dish cards with nutrition facts, contacts with a map and a call-back form. Every page at five widths."
+          "Home, About, a menu with “Main”, “Breakfast” and “Bar & wine” tabs and dish cards with nutrition facts, contacts with a map and a call-back form."
         ]
       }
     ],
@@ -669,7 +669,7 @@
       {
         "title": "what I did",
         "body": [
-          "A bundle page with its contents and total price, a page for an item from the bundle with a link back, promo badges, a set of action buttons for desktop and mobile and an updated catalog.",
+          "I also updated the catalog.",
           "For the same store I set up autoposting: news goes out to VK, Telegram and Dzen on schedule, without duplicates."
         ]
       }
@@ -695,7 +695,7 @@
       {
         "title": "what I did",
         "body": [
-          "A home page with a lookbook, a product page with size selection, cart and checkout, delivery, an about page, the offer and privacy policy, and a phone version."
+          "Besides the storefront, I designed the checkout, the offer and the privacy policy."
         ]
       }
     ],
@@ -716,7 +716,7 @@
       {
         "title": "what was done",
         "body": [
-          "The whole page design: a first screen with the application, steps to take part, a company block, universities, the holding’s professions, reviews from sponsored students, FAQ and contacts. Desktop, tablet and phone versions."
+          "I designed the whole page, from the first screen with the application to the FAQ and contacts."
         ]
       }
     ],
@@ -738,12 +738,12 @@
       {
         "title": "what I did",
         "body": [
-          "A site fully on Tilda: standard blocks, Zero Block and custom code. A dark blue palette with orange, so it does not repeat Svarnoy 52.",
+          "A dark blue palette with orange, so it does not repeat Svarnoy 52.",
           "Moved the product catalog, wrote the About texts, collected reviews and reworked the first screen. Responsive for phones."
         ]
       },
       {
-        "title": "2026 redesign",
+        "title": "redesign concept",
         "body": [
           "A concept for a new site in Figma, desktop and phone: home, catalog, product page, About and contacts. It has not been moved onto the live site yet."
         ]
@@ -751,16 +751,16 @@
       {
         "title": "Svarprom became NSK",
         "body": [
-          "In December 2026 the company became the Nizhny Novgorod Welding Company. I changed the name and logo on the site and in the search tags.",
+          "In December 2026 the company became the Nizhny Novgorod Welding Company (NSK). I changed the name and logo on the site and in the search tags.",
           "I added a welding automation section: classic automation, robots and welding lines. It is on the live site."
         ]
       }
     ],
     "captions": [
-      "2026 redesign: home.",
-      "2026 redesign: catalog.",
-      "2026 redesign: product page.",
-      "2026 redesign, phone: home, catalog, product.",
+      "2026 concept: home.",
+      "2026 concept: catalog.",
+      "2026 concept: product page.",
+      "2026 concept, phone: home, catalog, product.",
       "2026 redesign: 3D model of the ATIG 210PAC welder for the first screen, loop.",
       "2025 site: home.",
       "2025 site: catalog.",
@@ -782,7 +782,7 @@
         "title": "how it works",
         "body": [
           "The bot finds the teacher’s most similar work in the database, compares the drawing with it and reviews the deviations.",
-          "The feedback is short and uses academic drawing terms. Five criteria and a final grade on a five-point scale come to the student in chat, and every new version gets its own grade."
+          "The feedback is short and uses academic drawing terms."
         ]
       }
     ],
@@ -819,8 +819,8 @@
       {
         "title": "how it works",
         "body": [
-          "The whole base sits on the computer in one file: notes, project documents and chat history, about 17,000 fragments. Only the fragments found ever leave the machine.",
-          "Two searches run at once: one by meaning, the other by exact words. The results merge into one list, and what both found ranks higher. After edits only what changed gets updated."
+          "The whole base sits on the computer in one file: notes, project documents and chat history, about 17,000 fragments.",
+          "Two searches run at once: one by meaning, the other by exact words. The results merge into one list, and what both found ranks higher."
         ]
       }
     ],
@@ -844,7 +844,7 @@
       {
         "title": "how it works",
         "body": [
-          "The client picks a service, the bot shows the nearest days and free slots as buttons. Once booked, the slot closes for others, and the client gets a reminder before the visit."
+          "Everything happens in one chat: the service, the day, the time and a reminder before the visit."
         ]
       }
     ],
@@ -868,7 +868,7 @@
       {
         "title": "how it works",
         "body": [
-          "A report arrives as an ordinary message: a surname and lines like “material - weight”. The bot parses them and writes to the table, without replying in the chat. An edited message updates the rows, a deleted one removes them. Once a month the summary adds up the weight for each person."
+          "A report arrives as an ordinary message: a surname and lines like “material - weight”."
         ]
       }
     ],
@@ -892,7 +892,7 @@
       {
         "title": "what it does",
         "body": [
-          "Logs workouts and measurements, counts calories and macros from a photo of a dish, suggests recipes. Questions are answered by a separate trainer and a dietitian. The person sets reminders for themselves, and in the evening a daily report arrives."
+          "The bot answers questions in two roles, a trainer and a dietitian. The person sets reminders for themselves."
         ]
       }
     ],
@@ -916,7 +916,7 @@
       {
         "title": "under the hood",
         "body": [
-          "The player throws the emoji into the chat, the value is rolled on Telegram’s side. The bot waits for the animation to end and replies only to a win. Most wins pay out at once, while for the slot’s triple BAR and the dice’s one it is the third win of the day that counts. The player gets a message, the admin gets a payout request."
+          "The player throws the emoji into the chat, the value is rolled on Telegram’s side. The bot waits for the animation to end and replies only to a win. Most wins pay out at once, while for the slot’s triple BAR and the dice’s one it is the third win of the day that counts. The player gets a message, the admin gets a payout request. Each bot has its own prize tables."
         ]
       }
     ],
@@ -940,7 +940,7 @@
       {
         "title": "how it works",
         "body": [
-          "New and changed files on Yandex Disk are picked up automatically. Text is extracted from docx, pdf and txt, while videos and voice messages are transcribed. The text is split into chunks with context and loaded into a base the assistant searches by meaning. A deleted file disappears from the base too."
+          "The assistant searches this base by meaning, not only by exact words. A file deleted from the Disk disappears from the base too."
         ]
       }
     ],
@@ -970,13 +970,13 @@
       {
         "title": "what’s inside",
         "body": [
-          "Every service has a status and an on/off button. The office tab shows the agents as characters: who is working, who is waiting for an answer. From here you can also write to an agent, see how much of the limits is used, and open the calendar."
+          "By “office” I mean my team of AI agents: their tab shows who is working and who is waiting for an answer. From here you can also write to an agent, see how much of the limits is used, and open the calendar."
         ]
       },
       {
         "title": "how it’s built",
         "body": [
-          "The console icon sits next to the Windows clock, and the window opens with Ctrl+Alt+P. The interface comes in dark and light themes. It works only on this computer and doesn’t accept commands from other web pages."
+          "The console icon sits next to the Windows clock. It works only on this computer, and websites in the browser can’t control it."
         ]
       }
     ],
@@ -1111,13 +1111,13 @@
       {
         "title": "how it works",
         "body": [
-          "Recording goes on two tracks: my microphone and the other person’s sound, so the text shows who said what. Transcription runs on the graphics card: 15 seconds of recording are processed in about a second, a twelve-minute call in half a minute."
+          "Recording goes on two tracks: my microphone and the other person’s sound, so the text shows who said what."
         ]
       },
       {
         "title": "the breakdown",
         "body": [
-          "After transcription the meeting is broken down: the gist, agreements, tasks. The note goes into the project folder, tasks into the to-do list, and the meeting is marked in the diary. Empty pieces and recording breaks don’t get into the knowledge base."
+          "The meeting note goes into the project folder, tasks into the to-do list, and the meeting is marked in the diary. Empty pieces and recording breaks don’t get into the knowledge base."
         ]
       },
       {
@@ -1189,7 +1189,7 @@
         "title": "how it’s organized",
         "body": [
           "The control bot runs in the cloud and doesn’t depend on a computer: it sends a draft with buttons, publishes the approved one in its slot, reminds an hour and 15 minutes before it goes out, and sends a summary in the evening.",
-          "Drafts are built in several passes: the author writes, code catches clichés and bureaucratese, the editor corrects by a checklist. Gifs for posts are built from templates in the channel’s style, so the feed looks consistent."
+          "Gifs for posts are built from templates in the channel’s style, so the feed looks consistent."
         ]
       },
       {
@@ -1518,20 +1518,20 @@
       {
         "title": "the solution",
         "body": [
-          "The main screen calculates “Safe to spend”: the balance minus the tax reserve, mandatory payments and the cushion contribution. Under the number there is a “how it’s calculated” breakdown, so the number can be trusted.",
+          "The main screen calculates “Safe to spend”: the balance minus the tax reserve, mandatory payments and the cushion contribution. Under the number there is a “how it’s calculated” breakdown.",
           "The rest of the product is built around it: invoices to clients with reminders and a payment page for the client, tax and the 2.4M ₽ yearly limit, an assistant that explains the calculation and drafts a reminder for a client who owes money."
         ]
       },
       {
         "title": "design system",
         "body": [
-          "A separate library: colors for the light and dark themes, spacing, radii, grids, 30 text styles and more than a hundred components and sets with states. Every value in the layouts is bound to a token, and every component has a description. The assistant has its own components and its own color, so its suggestions are not mixed up with data."
+          "Colors for the light and dark themes, spacing, radii and grids. Every value in the layouts comes from the library, and every component has a description. The assistant has its own components and its own color, so its suggestions are not mixed up with data."
         ]
       },
       {
         "title": "what’s in the file",
         "body": [
-          "Mobile app 393×852, product website at 1440, 768 and 375, web dashboard at 1440 and the invoice page the client sees. Screens have states: loading, empty, error, offline. The main flows are linked into a prototype."
+          "Mobile app, product website at 1440, 768 and 375, web dashboard at 1440 and the invoice page the client sees. Screens have states: loading, empty, error, offline. The main flows are linked into a prototype."
         ]
       }
     ],
@@ -1569,7 +1569,7 @@
         "title": "what it does",
         "body": [
           "A question arrives with answer options as buttons; you can reply with your own text, a voice message or a photo. A request for an action the agent can’t take without me comes with “Allow” and “No” buttons.",
-          "You can see the office tasks and screenshots of finished work, and give a new task right from the chat. Replies come formatted: headings, lists and tables read on a phone without being cut off."
+          "You can see the agents’ tasks and screenshots of finished work, and give a new task right from the chat. Replies come formatted: headings, lists and tables read on a phone without being cut off."
         ]
       },
       {
@@ -1647,7 +1647,7 @@
       {
         "title": "what it sends",
         "body": [
-          "In the evening, tomorrow’s classes, if there are any. A link to a webinar shortly before it starts. A reminder about unsubmitted work three days and one day before the deadline, new assignments, tests and grades. The main requirement was “no spam”."
+          "In the evening, tomorrow’s classes, if there are any. A link to a webinar shortly before it starts. A reminder about unsubmitted work three days and one day before the deadline, new assignments, tests and grades."
         ]
       },
       {
@@ -1659,7 +1659,7 @@
       {
         "title": "no server",
         "body": [
-          "The check runs in the cloud every 15 minutes, and the “already sent” marks are stored next to the bot’s code, so no server of my own is needed. When the free limit on the previous platform ran out, I moved the bot so that it still costs nothing."
+          "The check runs in the cloud every 15 minutes, so no server of my own is needed. When the free limit on the previous platform ran out, I moved the bot so that it still costs nothing."
         ]
       }
     ],
@@ -1726,13 +1726,13 @@
       {
         "title": "the game",
         "body": [
-          "A strategy game about defending a vegetable garden in a Russian fairy tale (merge tower defense): heroes are summoned onto the field, identical ones merge into stronger ones, and between waves you pick spells. Heroes differ by element and rarity, and pairs cross into hybrids. Seven chapters, each ending with a boss from the tales: Nightingale the Robber, Kikimora, Koschei, Baba Metelitsa, the Sea Tsar, the Leshy and Idolishche the Foul."
+          "A strategy game about defending a vegetable garden in a Russian fairy tale: heroes are summoned onto the field, identical ones merge into stronger ones, and between waves you pick spells. Heroes differ by element and rarity, and pairs cross into hybrids. Seven chapters, each ending with a boss from the tales: Nightingale the Robber, Kikimora, Koschei, Baba Metelitsa, the Sea Tsar, the Leshy and Idolishche the Foul."
         ]
       },
       {
         "title": "what I did",
         "body": [
-          "The interface is designed in Figma: home, battle, yard, collection, summoning, modes, shop, and a design system with components, tokens and battle screen elements. Art: heroes, hybrids, enemies and bosses, the Gardener with outfits and weapons, chapter backgrounds, seasonal fields and icons."
+          "The interface is designed in Figma: home, battle, yard, collection, summoning, modes, shop, and a design system with components, tokens and battle screen elements."
         ]
       },
       {
@@ -1758,8 +1758,8 @@
       "Home: Chapter 3, Koschei's Forest",
       "Home: Chapter 5, Underwater Kingdom",
       "Heroes: Vegetables, berries and flowers as characters of Russian tales",
-      "Hybrids: Fourteen fairy-tale characters, each made from two heroes",
-      "Bosses: Chapter bosses and strong enemies",
+      "Hybrids: Fourteen characters, each made from two heroes",
+      "Chapter bosses and strong enemies",
       "A boss enters: Nightingale the Robber",
       "A boss enters: Kikimora",
       "A boss enters: Baba Metelitsa",
@@ -1805,7 +1805,7 @@
         "title": "3D",
         "body": [
           "You cannot photograph 1C services, and people with laptops explain nothing. So each page gets a model that means something: the company mark on the home page, an old and a new computer for moving off UPP, a monitor with a scanner for the diagnostic, a factory and a truck for ERP, a database with integrations for custom work, a monitor with a headset for support, “4 0 4” with the mark.",
-          "Models, light and animation are built in Blender in the company colors: white, dark blue and an orange accent. Each scene is a loop of up to 10 seconds at 3840 by 1920, with the model on the right and room for the headline on the left."
+          "Models, light and animation are built in Blender in the company colors: white, dark blue and an orange accent. Each scene is a loop of up to 10 seconds, with the model on the right and room for the headline on the left."
         ]
       },
       {
@@ -1817,7 +1817,7 @@
       {
         "title": "who did what",
         "body": [
-          "Design, the design system, the Figma prototype and the 3D scenes are mine. Nika runs the research and builds the site on Next.js and Payload. The layout is approved, the site is in development, data in the samples is illustrative."
+          "Nika runs the research and builds the site on Next.js and Payload. The site is in development, data in the sample reports is illustrative."
         ]
       },
       {
@@ -1859,13 +1859,13 @@
       {
         "title": "the film",
         "body": [
-          "For Svarnoy 52 I built a 51-second film from the redesign layout: a torch cutting the old home page, a macro of the weld seam, site sections on a 3D screen, phones and the welding mask. Rendered in Blender, titles and screens in Remotion. Here are three silent fragments."
+          "For Svarnoy 52 I built a 51-second film from the redesign layout: a torch cutting the old home page, a macro of the weld seam, site sections on a 3D screen, phones and the welding mask. Here are three silent fragments."
         ]
       },
       {
         "title": "service center",
         "body": [
-          "An illustration for the Svarnoy 52 service center page: a cutaway workshop, a bench with an open machine, a multimeter, a pegboard with tools, a gas cylinder by the window. Rendered in Cycles at 4480×3840 with a transparent background and no people. Light, materials and palette match the welding mask."
+          "An illustration for the Svarnoy 52 service center page: a cutaway workshop, a bench with an open machine, a multimeter, a pegboard with tools, a gas cylinder by the window. The background is transparent, with no people in the frame. Light, materials and palette match the welding mask."
         ]
       },
       {
@@ -1925,14 +1925,14 @@
       {
         "title": "system",
         "body": [
-          "Everything stands on variables: 19 colors by purpose, the 1440 and 375 grids, spacing, type, motion. Colors are set only through variables, so a theme changes in one move. One typeface, the monospaced Geist Mono, in sizes that are multiples of 5 px. 18 component families: from button and field to task card, timetable lane, window with widgets, desk passport and stamp."
+          "Everything stands on variables: 19 colors by purpose, the 1440 and 375 grids, spacing, type, motion. So a theme changes in one move. One typeface, the monospaced Geist Mono, in sizes that are multiples of 5 px. 18 component families: from button and field to task card, timetable lane, window with widgets, desk passport and stamp."
         ]
       },
       {
         "title": "themes and languages",
         "body": [
           "Five themes: the main Ampere, Phosphor, Ultraviolet, Glacier and the paper one, Paper. The switch is a rail at the right edge and it re-colors every screen at once. Sign-off and the manual stay on paper in any theme. Contrast is calculated for each theme.",
-          "The home page is translated into Russian: 254 strings live in variables with EN and RU modes, the switch sits in the header. Russian headlines are fitted to the same grid, and no line breaks the layout."
+          "The home page is translated into Russian: 254 strings switch between EN and RU with a button in the header. Russian headlines are fitted to the same grid, and no line breaks the layout."
         ]
       },
       {
@@ -1979,7 +1979,7 @@
       "Phone: sign-off and the acceptance sheet.",
       "Phone: the loader.",
       "Sheet M01: the motion rules, what to do and what to avoid.",
-      "Sheet M02: six durations, two staggers and three easings in variables.",
+      "Sheet M02: six durations, two staggers and three easings.",
       "File cover: 13 desktop screens, 4 mobile, 18 component families."
     ]
   },
@@ -2018,8 +2018,8 @@
       {
         "title": "the pilot in numbers",
         "body": [
-          "The pilot ran for three weeks, from October 21 to November 11, 2026. 11,731 orders passed through the feed, 83% were filtered out, 1,348 bids were sent, and 65 bids were picked, 4.8% of all bids. Half of the bids went out within 2.9 minutes of the order being published.",
-          "84 jobs were delivered, 21 of them came as a direct invitation from the client. Half were delivered within about 20 hours of being picked, 2 of 84 were late. The model cost $47.90 for the whole pilot, about $0.04 per bid."
+          "The pilot ran for three weeks, from October 21 to November 11, 2026. 11,731 orders passed through the feed, and 4.8% of bids were picked. Half of the bids went out within 2.9 minutes of the order being published.",
+          "Half of the jobs were delivered within about 20 hours of being picked, 2 of 84 were late. The model cost $47.90 for the whole pilot, about $0.04 per bid."
         ]
       }
     ],

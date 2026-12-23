@@ -9,7 +9,7 @@
         "The site built from the design in Next.js"
       ],
       "result": "Every store flow is drawn down to empty states and errors, and the design is filled with the real catalog.",
-      "role": "The design system and all the design of the project: pages at three widths, the 3D banners and filling the design with the real catalog.",
+      "role": "All the design of the project is mine: the design system, pages at three widths and the 3D banners.",
       "process": [
         "The design system came first, and screens were then built only from its components.",
         "The design was delivered to the client in three stages: catalog and product page, footer pages and the account, then another 38 pages and 9 modals."
@@ -76,7 +76,7 @@
           {
             "shot": 20,
             "title": "File",
-            "text": "Screens are built only from the system's components."
+            "text": "The whole file in Figma."
           }
         ]
       },
@@ -247,7 +247,7 @@
     "brief": {
       "task": "A self-employed person sees one sum on their card, but part of that money is no longer theirs: tax, mandatory payments, a cushion for an empty month.",
       "did": [
-        "A 393×852 app: the main number \"Safe to spend\" and a \"how it's calculated\" breakdown",
+        "A mobile app: the main number \"Safe to spend\" and a \"how it's calculated\" breakdown",
         "Invoices to clients with reminders, tax and income limit, an assistant",
         "The product site at three widths, a web account and a payment page for the client"
       ],
@@ -487,7 +487,7 @@
       "did": [
         "A carousel of ready-made shots, 3–5 of your own photos, a shot in one tap",
         "Four linked processes: request, generation queue, payment through YooKassa, delivery",
-        "All content in the database: the owner changes the bot without touching code"
+        "Shots, texts and pricing sit in tables, and the owner changes them directly"
       ],
       "result": "The owner changes shots, texts and pricing on their own, and payment happens inside the bot.",
       "role": "I wrote the bot's logic myself: request intake, the generation queue, payments, content in the database.",
@@ -655,7 +655,7 @@
   },
   "otrx": {
     "brief": {
-      "task": "The module automatically checks OTRX cost estimate files for nuclear power plant construction. It needed an admin panel: a separate web app for checks and rules.",
+      "task": "The module needed its own web panel where checks are run and rules are set up.",
       "did": [
         "A document registry and a check card in every status",
         "Analytics, rule and notification settings, users and roles",
@@ -900,7 +900,7 @@
   },
   "meg-site": {
     "brief": {
-      "task": "The company needed to present its services, ISO and GOST certificates and client reviews with its own real content, following a spec.",
+      "task": "The company needed to present its services, ISO and GOST certificates and client reviews, following a spec.",
       "did": [
         "Ten pages: home, services, about, documents, reviews, for suppliers and others",
         "Every page at three widths: 1440, 834 and 393",
@@ -976,7 +976,7 @@
   },
   "osq": {
     "brief": {
-      "task": "OSQ was launching OctoBox packaging. It needed a page that shows the product with scroll animation, not a wall of text.",
+      "task": "OSQ needed a page for OctoBox packaging with scroll animation, an updated home page and a wholesale client portal.",
       "did": [
         "An updated home page with a live news feed",
         "A wholesale client portal: dashboard, catalog, materials, employees",
@@ -1052,7 +1052,7 @@
         "The source language is detected automatically, alternative translations are available",
         "Two roles, light and dark theme"
       ],
-      "result": "Every interface element rests on a requirement of the spec, so extras like a dashboard were removed.",
+      "result": "Every interface element rests on a requirement of the spec, so there are no extras.",
       "role": "Interface design: screens in two themes and one shared set of components for them.",
       "process": [
         "The product narrowed along the way: the dashboard, manual choice of projects and glossaries and a separate proofreading step were removed. The translation is refined in the chat."
@@ -1231,7 +1231,7 @@
         "Screens linked into a prototype"
       ],
       "result": "The design is ready to hand over to development.",
-      "role": "Design of the report to the spec: a dashboard design ready for handover.",
+      "role": "Design of the report to the spec.",
       "nums": []
     },
     "blocks": [
@@ -1301,7 +1301,7 @@
           },
           {
             "shot": 4,
-            "label": "1200"
+            "label": "1200 px"
           },
           {
             "shot": 2,
@@ -1315,7 +1315,7 @@
     "brief": {
       "task": "Guests write about bookings in free text, while the manager needs a filled-in request in the CRM.",
       "did": [
-        "Parses the phrase into fields: dates, adults, children, phone, and asks for what’s missing",
+        "Pulls the dates, number of guests and phone number from the message, and asks for what’s missing",
         "Answers questions about the resort by searching documents",
         "The lead and deal are created in Bitrix24 automatically"
       ],
@@ -1423,7 +1423,7 @@
         "Every page at five widths"
       ],
       "result": "The design went all the way to code: Nika built the site from the design.",
-      "role": "The design is mine, the front end is by Nika.",
+      "role": "All the design, from the dark palette to the mobile version.",
       "nums": []
     },
     "blocks": [
@@ -1478,7 +1478,7 @@
         "The model decides the type: customer, supplier or spam",
         "The type and a mark are set in the Bitrix24 deal, spam goes to rejected deals"
       ],
-      "result": "Managers no longer sort the mail by hand.",
+      "result": "A manager sees the type of request right away.",
       "role": "Built it myself: incoming email parsing and the transfer of requests into Bitrix24.",
       "nums": []
     },
@@ -1604,7 +1604,7 @@
         "Versions for desktop, tablet and phone"
       ],
       "result": "The page is published on the holding's site.",
-      "role": "Page design only: block structure, visual design, versions for desktop, tablet and phone.",
+      "role": "Page design only: block structure and visual design.",
       "nums": [
         {
           "v": "3",
@@ -1652,7 +1652,7 @@
       "did": [
         "A site on Tilda: standard blocks, Zero Block and custom code",
         "A dark blue palette with orange, catalog migration, \"About\" texts, reviews",
-        "2026 redesign: a new layout and a 3D model of a welding machine for the first screen",
+        "A 2026 redesign concept and a 3D model of a welding machine for the first screen",
         "2026: the NSK name on the site and a welding automation section"
       ],
       "result": "The two stores look different, while the catalog is organized the same way.",
@@ -1771,7 +1771,7 @@
     "brief": {
       "task": "To search my own knowledge base by meaning, not only by words, right from my work tools.",
       "did": [
-        "My own search program that plugs into working tools over the MCP protocol",
+        "My own search program that plugs into working tools",
         "Two searches at once, by meaning and by exact words, with one list of results",
         "Everything is computed on my own computer, only what changed is updated"
       ],
@@ -1825,7 +1825,7 @@
       "did": [
         "Questions arrive in Telegram with answer options on buttons",
         "An answer by button, text, voice or photo goes straight to the agent",
-        "Office tasks, screenshots of finished work and a new task right from the chat"
+        "Agent tasks, screenshots of finished work and a new task right from the chat"
       ],
       "result": "Work goes on while I'm away from the computer, and the bot writes only when it can't go on without me.",
       "role": "My own tool: I came up with the reply scenarios, the buttons and the rules for when the bot writes.",
@@ -1984,7 +1984,7 @@
         "Transcription on the graphics card, by speaker",
         "Breakdown: the gist, agreements and tasks go into the knowledge base; a no-cloud mode for confidential meetings"
       ],
-      "result": "A few minutes after the call ends, the transcript, the gist and the tasks are already in the knowledge base.",
+      "result": "A few minutes after the call ends, I can get straight to the tasks.",
       "role": "My own tool: I came up with the recording, transcription by speaker and the meeting breakdown.",
       "nums": [
         {
@@ -2076,7 +2076,7 @@
         "A bot in the cloud sends the post with buttons and publishes the approved one in its slot",
         "Every edit is saved as a \"before → after\" pair"
       ],
-      "result": "I approve or edit a post with a button, and publishing goes out on schedule.",
+      "result": "All I have to do is check the post and press a button.",
       "role": "My own project: I designed the rubrics, the checking stages and the bot with buttons.",
       "process": [
         "The first drafts came out formulaic, so the text is now built in several passes: author, a cliché check, editor. My edits are saved, and the recurring ones become rules."
@@ -2296,7 +2296,7 @@
         "Reminders about unsubmitted work three days and one day ahead, new assignments and tests",
         "A check in the cloud every 15 minutes, without a server of my own"
       ],
-      "result": "The bot sends only what's needed and costs nothing.",
+      "result": "What’s needed arrives in Telegram by itself, with no server to pay for.",
       "role": "Built it for myself: the rules for what to send and when, and running it without a server of my own.",
       "nums": [
         {
@@ -2632,7 +2632,7 @@
         "items": [
           {
             "shot": 9,
-            "title": "Fourteen fairy-tale characters, each made from two heroes"
+            "title": "Fourteen characters, each made from two heroes"
           }
         ]
       },
@@ -2953,7 +2953,7 @@
     "brief": {
       "task": "Welding equipment stores needed their own 3D graphics for their sites: illustrations, loops and a film.",
       "did": [
-        "Svarnoy 52: a film from the site layout, a service center illustration and the welding mask",
+        "Svarnoy 52: a film from the site layout, a service center illustration and a 3D welding mask for the About section",
         "Svarprom NN: a model of the ATIG 210PAC machine for the first screen",
         "All in Blender: lighting, materials and animation; the film is edited in Remotion"
       ],
@@ -2989,7 +2989,7 @@
         "items": [
           {
             "shot": 3,
-            "title": "A cutaway workshop, render 4480×3840"
+            "title": "A cutaway workshop"
           }
         ]
       },
@@ -3058,7 +3058,7 @@
         "I picked the subject from five directions.",
         "Tokens and components first, then the desktop screens, then mobile.",
         "The grain and the hole came after the first pass and became the signature of the project.",
-        "Themes and Russian were added as variable modes, no screen was redrawn."
+        "Themes and Russian were added, no screen was redrawn."
       ],
       "nums": [
         {
@@ -3169,7 +3169,7 @@
         "kind": "frames",
         "variant": "three",
         "section": 4,
-        "title": "Five themes on the same variables",
+        "title": "Five color themes",
         "items": [
           {
             "shot": 17,
@@ -3257,10 +3257,10 @@
         "Runs a won order through an office of AI agents: maker, checker, fixes",
         "Replies to the client and finished work go out only after a person approves them"
       ],
-      "result": "In a three-week pilot the agent sent 1,348 bids, and clients picked 65. 84 jobs were delivered, 21 of them by direct invitation. The model cost $48.",
-      "role": "Own project: architecture, code and rules. Sign-in, money, messages and delivery stay with a person.",
+      "result": "In a three-week pilot 84 jobs were delivered, and the model cost $48.",
+      "role": "Own project: architecture, code and rules. Sign-in, money, messages and delivery stay with me.",
       "process": [
-        "Two-layer filtering: simple rules cut 83% of the feed, and the model looks only at the rest. That is why it costs about $0.04 per bid.",
+        "Two-layer filtering: simple rules cut 83% of the feed, and the model looks only at the rest.",
         "An analysis of 9,939 other bids showed that speed wins: 19 of 20 wins came from bids within the first 30 minutes.",
         "Reply drafts are saved together with what the person finally sent. 24 such pairs are collected to improve the next replies."
       ],
