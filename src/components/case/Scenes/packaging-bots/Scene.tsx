@@ -3,7 +3,7 @@
 import { Fragment, type CSSProperties, type ReactNode } from 'react'
 import { asset } from '@/lib/asset'
 import type { SceneProps } from '../types'
-import { Brief, Cap, Chat, Controls, Facts, Lead, Mono, Msg, Note, Progress, Reveal, Sys, Top, Typing, usePlay } from '../kit'
+import { Brief, Cap, Chat, Controls, Facts, Lead, Mono, Msg, Note, Progress, Reveal, Sys, Top, Typing, usePlayFrom } from '../kit'
 import { beat, marksOf, schedule, useBeats } from './useBeats'
 import scene from '../Scene.module.css'
 import styles from './Scene.module.css'
@@ -20,7 +20,6 @@ type Data = {
     src: string
     tags: Record<string, string>
     empty: string
-    thumb: string
     cards: { name: string; tags: string[]; chars: string[][] }[]
     spec: { title: string; fields: string[][]; photo: string }
   }
@@ -50,7 +49,8 @@ const LIT = [2, 4, 4, -1, -1, -1]
 /** Условное время реплик по порядку в json (монотонное), у строк системы времени нет */
 const CLOCK = ['10:41', '10:42', '10:43', '10:43', '10:44', '10:44', '', '10:47', '10:47', '']
 
-const PHOTO = '/cases/osq/real/product-box.webp'
+/** Рендеры упаковки по порядку карточек: лоток для роллов, крышка, пакет */
+const PHOTOS = ['roll', 'lid', 'bag'].map((n) => `/cases/packaging-bots/box/${n}.webp`)
 
 const css = (v: Record<string, string | number>) => v as CSSProperties
 
@@ -74,7 +74,7 @@ function Panel({ title, sub, live, className, children }: { title: string; sub?:
  */
 export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
   const d = data as unknown as Data
-  const [ref, play] = usePlay(SPANS)
+  const [ref, play] = usePlayFrom(SPANS, 3)
   const { step } = play
 
   const lit = LIT[step]
@@ -167,12 +167,14 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
                   return (
                     <article key={c.name} className={styles.card} data-open={isOpen || undefined} data-dim={dim || undefined} style={css({ '--i': i })}>
                       <div className={styles.thumb} data-photo={isOpen || undefined}>
+                        {/* eslint-disable-next-line @next/next/no-img-element -- статическая выгрузка, оптимизатора next/image нет */}
+                        <img className={styles.photo} src={asset(PHOTOS[i])} alt="" width={1200} height={900} decoding="async" />
                         {isOpen && (
-                          // eslint-disable-next-line @next/next/no-img-element -- статическая выгрузка, оптимизатора next/image нет
-                          <img className={styles.photo} src={asset(PHOTO)} alt="" width={400} height={400} decoding="async" />
+                          <>
+                            <Mono>{d.photoNote}</Mono>
+                            <span className={styles.link}>{d.shelf.spec.photo}</span>
+                          </>
                         )}
-                        <Mono>{isOpen ? d.photoNote : d.shelf.thumb}</Mono>
-                        {isOpen && <span className={styles.link}>{d.shelf.spec.photo}</span>}
                       </div>
                       <div className={styles.cbody}>
                         <h3 className={styles.name}>{c.name}</h3>
@@ -230,7 +232,7 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
                           {m.link && (
                             <span className={styles.preview}>
                               {/* eslint-disable-next-line @next/next/no-img-element -- статическая выгрузка, оптимизатора next/image нет */}
-                              <img src={asset(PHOTO)} alt="" width={120} height={120} decoding="async" />
+                              <img src={asset(PHOTOS[0])} alt="" width={120} height={120} decoding="async" />
                               <small>{m.link}</small>
                             </span>
                           )}

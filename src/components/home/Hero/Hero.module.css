@@ -106,6 +106,32 @@
   }
 }
 
+/* Низкий широкий экран (2560×950): фото ограничено высотой, иначе кнопки уезжают под нижний край */
+@media (min-width: 1200px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr) min(calc(var(--type-h1) * 2.47), max(260px, 34svh));
+  }
+}
+
+@media (min-width: 1920px) and (max-height: 1050px) {
+  .hero {
+    gap: var(--space-lg);
+    padding-block: var(--space-lg);
+  }
+}
+
+/* Большой монитор: первый экран занимает всё окно, а не обрывается чертой с пустой полосой под ней */
+@media (min-width: 1920px) and (min-height: 1100px) {
+  :global(:is([data-theme='dark'], [data-theme='light'], [data-theme='steel'])) .hero {
+    grid-template-rows: auto 1fr auto auto;
+    min-block-size: min(calc(100svh - var(--nav-h)), 1360px);
+  }
+
+  .main {
+    align-self: center;
+  }
+}
+
 /* Планшет: фото уже, заголовок меньше, строки заголовка не рвутся
    внутри себя («Дизайн-» отдельной строкой выглядело случайно) */
 @media (min-width: 768px) {
@@ -211,9 +237,9 @@
 :global([data-theme='space']) .moon {
   display: block;
   position: absolute;
-  inset-block-start: 50%;
+  inset-block-start: 40%;
   inset-inline-end: var(--bleed);
-  inline-size: min(78svh, 50%);
+  inline-size: min(56svh, 40%);
   aspect-ratio: 1;
   transform: translateY(-52%);
   cursor: grab;
@@ -316,11 +342,40 @@
   }
 
   :global([data-theme='calm']) .photo {
-    max-inline-size: 360px;
+    max-inline-size: 420px;
   }
 
   :global([data-theme='calm']) .title {
     font-size: min(var(--type-h1), calc((100vw - var(--bleed) * 2) * 0.128));
+  }
+}
+
+/* Телефон: кнопки на первом экране, фото под ними (#959, 18а) */
+@media (max-width: 767px) {
+  .hero {
+    gap: var(--space-lg);
+  }
+
+  .main {
+    display: contents;
+  }
+
+  .bottom {
+    order: 1;
+  }
+
+  .photo,
+  .moon {
+    order: 2;
+  }
+
+  .calmWorks {
+    order: 3;
+  }
+
+  :global([data-theme='space']) .hero {
+    grid-template-rows: none;
+    align-content: start;
   }
 }
 

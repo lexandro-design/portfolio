@@ -293,12 +293,12 @@
   /* Квадрат вместо 4:5: лицо остаётся, первая работа ближе */
   .frame {
     aspect-ratio: 1;
-    max-inline-size: 360px;
+    max-inline-size: 420px;
   }
 
   .caption {
     position: static;
-    max-inline-size: 360px;
+    max-inline-size: 420px;
     margin-block-start: 12px;
   }
 }

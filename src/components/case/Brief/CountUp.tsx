@@ -13,6 +13,8 @@ const NUM = /^([^\d]*)(\d(?:[\d\s]*\d)?)(.*)$/
 export function CountUp({ value, className }: { value: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
   const [shown, setShown] = useState(value)
+  // Число не отрывается от единицы и стрелка от итога: перенос только перед «→»
+  const glue = (s: string) => s.replace(/(\d) (?=[^→])/g, '$1\u00a0').replace(/→ /g, '→\u00a0')
 
   useEffect(() => {
     const m = value.match(NUM)
@@ -48,7 +50,7 @@ export function CountUp({ value, className }: { value: string; className?: strin
 
   return (
     <span ref={ref} className={className} aria-label={value}>
-      {shown}
+      {glue(shown)}
     </span>
   )
 }

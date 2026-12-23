@@ -67,4 +67,17 @@
   .arrow svg {
     inline-size: 24px;
   }
+
+  /* Название крупно, подпись своей строкой: одной фразой выходило пять строк */
+  .tagline {
+    display: block;
+    margin-block-start: var(--space-xs);
+    font-size: var(--type-body-lg);
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  .dot {
+    display: none;
+  }
 }

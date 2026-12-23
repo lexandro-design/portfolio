@@ -61,14 +61,14 @@
     "cap": "The person taps “Try for free”."
    },
    {
-    "cap": "The bot shows three demo shots to choose from. No prompt, no settings.",
+    "cap": "The bot shows three demo shots to choose from. Nothing to type or set up.",
     "log": "demo shots: a separate table",
     "msg": {
      "label": "Demo shots",
      "text": "Browse the carousel, pick the shot that speaks to you most and tap the button below. 👇",
      "btns": [
       "Generate this exact shot",
-      "Do I need prompts?"
+      "Do I need to type anything?"
      ]
     }
    },
@@ -103,7 +103,7 @@
     "cap": "Confirms with the button."
    },
    {
-    "cap": "The request goes to the model: the shot's prompt from the database and all the person's photos.",
+    "cap": "The request goes to the model: the shot's description from the database and all the person's photos.",
     "log": "status polled every 10 seconds",
     "msg": {
      "label": "Great! Generation started. It takes about 1-2 minutes."
@@ -167,7 +167,7 @@
     "cap": "The person picks the PRO model."
    },
    {
-    "cap": "A category, then a carousel of shots. Each shot has its own prompt in the database.",
+    "cap": "A category, then a carousel of shots. Each shot has its own description in the database.",
     "log": "category pages with 4 buttons each",
     "msg": {
      "label": "Category shots",

@@ -130,7 +130,7 @@
   padding-inline: 4px;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1199px) {
   .root {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;

@@ -10,7 +10,7 @@
   content: '';
   position: absolute;
   inset-block-start: -20%;
-  inset-inline-end: -10%;
+  inset-inline-end: max(-10%, calc((100% - var(--container)) / 2 - 160px));
   inline-size: min(60vw, calc(var(--container) * 0.53));
   aspect-ratio: 1;
   background: radial-gradient(closest-side, color-mix(in oklab, var(--case-color) 22%, transparent), transparent);
@@ -257,7 +257,7 @@
   position: absolute;
   z-index: -1;
   inset-block-start: calc(var(--space-lg) * -1);
-  inset-inline-end: calc((100vw - 100%) / -2);
+  inset-inline-end: max(calc((100vw - 100%) / -2), -160px);
   inline-size: min(70vw, 1500px);
   block-size: clamp(640px, 45vw + 72px, 900px);
   margin: 0;
@@ -297,7 +297,7 @@
 }
 
 /* Заголовок держится левой колонки и не ложится на сцену */
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .hero[data-stage='world'] .title {
     max-inline-size: min(8em, 40%);
     font-size: clamp(56px, 5.5vw, 96px);
@@ -319,7 +319,7 @@
   position: absolute;
   z-index: -1;
   inset-block-start: calc(var(--space-lg) * -1);
-  inset-inline-end: calc((100vw - 100%) / -2);
+  inset-inline-end: max(calc((100vw - 100%) / -2), -160px);
   inline-size: min(var(--wide), 1500px);
   block-size: clamp(620px, calc(var(--wide) * 0.69), 940px);
   margin: 0;
@@ -340,14 +340,14 @@
   mask-image: none;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .hero[data-cut] {
-    min-block-size: calc(var(--scene) / 1.42 + var(--space-lg));
+    min-block-size: calc(var(--scene) / 1.42 * 0.93 + var(--space-lg));
   }
 
-  /* Оглавление и факты начинаются ниже предметов: 150px занимают ссылка назад и строка над заголовком */
+  /* Оглавление и факты начинаются ниже предметов: внизу кадра пустые 7 %, 150px занимают ссылка назад и строка над заголовком */
   .hero[data-cut] .intro {
-    min-block-size: calc(var(--scene) / 1.42 - 150px);
+    min-block-size: calc(var(--scene) / 1.42 * 0.93 - 150px);
   }
 }
 
@@ -356,6 +356,43 @@
   aspect-ratio: 1.42;
   mask-image: linear-gradient(to right, transparent, #000 3%), linear-gradient(to top, transparent, #000 3%);
   mask-composite: intersect;
+}
+
+/* Широкий монитор: сцена держится колонки, а не края окна, иначе на 5120 текст и предмет разъезжаются на полтора
+   экрана. Ролик шире не становится, поэтому его правый край растворяется, как левый */
+@media (min-width: 2560px) {
+  .hero[data-stage='film'] .stage {
+    mask-image:
+      linear-gradient(to right, transparent, #000 42%), linear-gradient(to left, transparent, #000 22%),
+      linear-gradient(to top, transparent, #000 34%);
+  }
+
+  .hero[data-cut] {
+    --scene: min(calc(var(--container) * var(--part, 0.75)), max(760px, (100svh - 88px) * 1.42));
+  }
+
+  .hero[data-cut] .stage {
+    inset-inline-end: -110px;
+  }
+
+  .hero[data-stage='world'] .title {
+    font-size: min(116px, 10.5svh);
+  }
+
+  .hero[data-stage='world'][data-long] .title {
+    font-size: min(82px, 7.8svh);
+  }
+}
+
+/* Низкое окно ноутбука: заголовок мельче, чтобы описание осталось на первом экране */
+@media (min-width: 1200px) and (max-height: 800px) {
+  .hero[data-stage='world'] .title {
+    font-size: clamp(40px, 7svh, 56px);
+  }
+
+  .hero[data-stage='world'][data-long] .title {
+    font-size: clamp(36px, 6svh, 48px);
+  }
 }
 
 /* Текст поверх сцены: длинная строка заголовка не прячется под предметом */
@@ -484,6 +521,44 @@
   color: var(--fg-tertiary);
 }
 
+/* Сцена рядом с текстом сжимает его в столбик по 15-25 знаков, поэтому до 1200 она стоит под заголовком */
+@media (max-width: 1199px) {
+  .hero:is([data-stage='film'], [data-stage='world']) .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+    min-block-size: 0;
+  }
+
+  .hero:is([data-stage='film'], [data-stage='world']) .stage {
+    position: static;
+    order: -1;
+    inline-size: auto;
+    block-size: auto;
+    margin-block-start: 0;
+    margin-inline: calc((100vw - 100%) / -2);
+    mask-image: none;
+    overflow: hidden;
+  }
+
+  .hero[data-stage='world'] .stage {
+    margin-inline: calc((100vw - 100%) / -2);
+    mask-image: linear-gradient(to top, transparent, #000 14%);
+  }
+
+  .hero[data-cut] .stage {
+    position: relative;
+    inset: auto;
+    justify-self: center;
+    inline-size: min(100vw, 88svh * 1.42);
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .hero[data-cut] .stage > * {
+    mask-image: linear-gradient(transparent, #000 9%, #000 97%, transparent);
+  }
+}
+
 @media (max-width: 1023px) {
   .intro,
   .intro[data-flow] {
@@ -508,8 +583,6 @@
     overflow: hidden;
   }
 
-  .hero[data-stage='film'] .stage,
-  .hero[data-stage='world'] .stage,
   .hero[data-stage='model'] .stage {
     position: static;
     inline-size: auto;
@@ -517,24 +590,6 @@
     mask-image: none;
   }
 
-  .hero[data-stage='world'] .stage {
-    margin-inline: calc((100vw - 100%) / -2);
-    mask-image: linear-gradient(to top, transparent, #000 14%);
-  }
-
-  .hero[data-cut] .stage {
-    position: relative;
-    inset: auto;
-    inline-size: auto;
-    overflow: visible;
-    mask-image: none;
-  }
-
-  .hero[data-cut] .stage > * {
-    mask-image: linear-gradient(transparent, #000 9%, #000 97%, transparent);
-  }
-
-  .hero[data-stage='world'] .intro,
   .hero[data-stage='model'] .intro {
     min-block-size: 0;
   }

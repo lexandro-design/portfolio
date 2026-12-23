@@ -1,4 +1,5 @@
 export { usePlay, useTick, type Play } from './usePlay'
+export { usePlayFrom } from './usePlayFrom'
 export { Controls } from './Controls'
 export { Back, Meta, Title, Lead, Facts, Mono, Note, Cap, Top } from './Head'
 export { Chat, Msg, Keys, Sys, Typing } from './Chat'
