@@ -12,10 +12,18 @@ import styles from './Crash.module.css'
 const FIX = 700
 const never = () => () => {}
 
+const Two = ({ wild, calm }: { wild: string; calm: string }) => (
+  <>
+    <span className={styles.wild}>{wild}</span>
+    <span className={styles.calm}>{calm}</span>
+  </>
+)
+
 /**
  * Страница 404 как авария: сайт открывается целым, по нему идёт сбой, цифры и куски интерфейса
  * падают вниз, шапка повисает на одном углу, сверху отчёт о падении. Кнопка собирает всё обратно
- * и уводит на главную. Движение одно и один раз, в спокойном виде остаётся только текст
+ * и уводит на главную. Движение одно и один раз. В спокойном виде аварии нет, поэтому и слова
+ * там обычные: пары Two переключает CSS, чтобы разметка с сервера не расходилась
  */
 export function Crash() {
   const router = useRouter()
@@ -24,7 +32,7 @@ export function Crash() {
 
   const fix = () => {
     setFixing(true)
-    window.setTimeout(() => router.push('/'), FIX)
+    window.setTimeout(() => router.push('/'), document.documentElement.dataset.theme === 'calm' ? 0 : FIX)
   }
 
   return (
@@ -64,11 +72,18 @@ export function Crash() {
   at styles.apply: стили отвалились
   at gravity.enable: включилась гравитация`}
         </pre>
-        <h1 className={styles.title}>всё сломалось.</h1>
-        <p className={styles.text}>Такой страницы нет, и сайт рухнул, пока её искал. Кейсы при этом целы.</p>
+        <h1 className={styles.title}>
+          <Two wild="всё сломалось." calm="Страница не найдена" />
+        </h1>
+        <p className={styles.text}>
+          <Two
+            wild="Такой страницы нет, и сайт рухнул, пока её искал. Кейсы при этом целы."
+            calm="Возможно, она переехала или в адресе опечатка. Все кейсы на месте."
+          />
+        </p>
         <div className={styles.actions}>
           <button type="button" className={styles.fix} onClick={fix}>
-            собрать обратно
+            <Two wild="собрать обратно" calm="на главную" />
             <Arrow />
           </button>
           <Button href="/#works" variant="ghost">
