@@ -179,6 +179,8 @@
   align-content: start;
   gap: var(--space-sm);
   padding: var(--space-sm) 14px var(--space-md);
+  /* иначе неразрывная цитата распирает колонку за край карточки */
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .subject {

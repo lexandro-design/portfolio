@@ -4,12 +4,13 @@
   display: grid;
   gap: var(--space-lg);
   margin-block-start: var(--space-2xl);
-  padding-inline: clamp(16px, 2.2vw, 40px);
+  /* Те же поля и та же колонка, что у всей страницы: блоки начинались левее остального текста */
+  padding-inline: var(--bleed);
 }
 
 .part > * {
   inline-size: 100%;
-  max-inline-size: 1440px;
+  max-inline-size: calc(var(--container) - var(--bleed) * 2);
   margin-inline: auto;
 }
 
@@ -365,7 +366,6 @@
 @media (max-width: 767px) {
   .part {
     margin-block-start: var(--space-xl);
-    padding-inline: 16px;
   }
 
   .slab {

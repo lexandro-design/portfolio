@@ -1,6 +1,8 @@
 .root {
   display: grid;
   gap: var(--space-md);
+  inline-size: min(100%, var(--max));
+  margin-inline: auto;
 }
 
 /* Место под веер справа, чтобы карты сзади не вылезали за контейнер */

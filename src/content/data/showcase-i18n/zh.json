@@ -3239,17 +3239,16 @@
         ]
       },
       {
-        "kind": "frames",
-        "variant": "two",
+        "kind": "browse",
         "title": "俄语版本",
-        "items": [
+        "pages": [
           {
             "shot": 22,
-            "title": "俄语首屏"
+            "label": "俄语首屏"
           },
           {
             "shot": 23,
-            "title": "俄语首页的区块"
+            "label": "俄语首页的区块"
           }
         ]
       },

@@ -294,7 +294,7 @@
   }
 
   .chat {
-    margin: calc(var(--space-md) * -1) 0 0 auto;
+    margin: var(--space-sm) 0 0 auto;
     inline-size: min(380px, calc(100% - var(--space-md)));
     block-size: 320px;
   }
@@ -364,7 +364,7 @@
   }
 
   .chat {
-    margin: calc(var(--space-sm) * -1) var(--space-sm) 0 var(--space-md);
+    margin: var(--space-sm) 0 0;
     block-size: 300px;
   }
 }

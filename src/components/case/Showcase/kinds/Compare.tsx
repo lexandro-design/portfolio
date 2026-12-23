@@ -43,6 +43,8 @@ export function Compare({ block, shots, drag }: Props) {
   // Длинная страница вписанной стала бы полоской: обе версии едут сверху вниз вместе, как в Browse
   const tall = Math.max(a.h / a.w, bShot.h / bShot.w)
   const long = tall > 1
+  // Почти квадратный кадр в окне 16:10 стоял с полями по бокам: рамка берёт его пропорцию и не шире файла
+  const boxy = !long && a.w / a.h < 1.4 ? a.w / a.h : 0
 
   const move = (e: PointerEvent) => {
     const r = frame.current?.getBoundingClientRect()
@@ -102,7 +104,11 @@ export function Compare({ block, shots, drag }: Props) {
     )
 
   return (
-    <div ref={ref} className={styles.root}>
+    <div
+      ref={ref}
+      className={styles.root}
+      style={boxy ? { inlineSize: `min(100%, ${a.w}px, calc((100vh - var(--nav-h) - 250px) * ${boxy}))` } : undefined}
+    >
       {tabs}
       <div className={styles.col}>
       {/* Метки над кадром: на самом кадре они закрывали логотип и шапку макета */}
@@ -115,7 +121,7 @@ export function Compare({ block, shots, drag }: Props) {
         className={styles.frame}
         data-long={long || undefined}
         data-play={inView || undefined}
-        style={{ '--x': `${x}%`, '--pan': `${Math.min(24, 6 + tall * 3)}s` } as CSSProperties}
+        style={{ '--x': `${x}%`, '--pan': `${Math.min(24, 6 + tall * 3)}s`, aspectRatio: boxy || undefined } as CSSProperties}
         data-drag={dragging || undefined}
         onPointerDown={(e) => {
           setDragging(true)

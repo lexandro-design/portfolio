@@ -3239,17 +3239,16 @@
         ]
       },
       {
-        "kind": "frames",
-        "variant": "two",
+        "kind": "browse",
         "title": "Russian version",
-        "items": [
+        "pages": [
           {
             "shot": 22,
-            "title": "First screen in Russian"
+            "label": "First screen in Russian"
           },
           {
             "shot": 23,
-            "title": "Home sections in Russian"
+            "label": "Home sections in Russian"
           }
         ]
       },

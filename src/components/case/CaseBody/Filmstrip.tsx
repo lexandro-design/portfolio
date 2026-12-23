@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Case } from '@/content/cases'
 import { Arrow } from '@/components/ui/Arrow'
 import { Shot } from '@/components/ui/Shot'
@@ -20,6 +20,16 @@ export function Filmstrip({
   labels: { prev: string; next: string }
 }) {
   const strip = useRef<HTMLDivElement>(null)
+  // Кадры помещаются в ряд целиком — листать нечего, стрелок нет
+  const [fits, setFits] = useState(false)
+  useEffect(() => {
+    const el = strip.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setFits(el.scrollWidth <= el.clientWidth + 4))
+    ro.observe(el)
+    for (const child of el.children) ro.observe(child)
+    return () => ro.disconnect()
+  }, [shots])
   const go = (dir: 1 | -1) => {
     const el = strip.current
     if (el) el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' })
@@ -42,7 +52,7 @@ export function Filmstrip({
           </figure>
         ))}
       </div>
-      <div className="container">
+      <div className="container" hidden={fits}>
         <div className={styles.filmNav}>
           <button type="button" className={styles.filmBtn} onClick={() => go(-1)} aria-label={labels.prev}>
             <Arrow dir="left" />

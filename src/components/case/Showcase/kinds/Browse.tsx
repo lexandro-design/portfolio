@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties } from 'react'
 import type { Shot } from '@/content/cases'
-import { asset, srcSet } from '@/lib/asset'
+import { asset, srcSet, realW } from '@/lib/asset'
 import { useInView, useReduced } from '../hooks'
 import kit from './kit.module.css'
 import styles from './Browse.module.css'
@@ -34,9 +34,11 @@ export function Browse({ pages, shots }: Props) {
   const dur = still ? HOLD : Math.min(11, Math.max(5, 3 + (ratio / WINDOW) * 1.4))
 
   const next = () => setI((k) => (k + 1) % pages.length)
+  // По самому мелкому кадру из вкладок: ширина окна не должна прыгать при переключении
+  const max = Math.min(...pages.map((p) => realW(shots[p.shot].src, shots[p.shot].w)))
 
   return (
-    <div ref={ref} className={styles.root}>
+    <div ref={ref} className={styles.root} style={{ '--max': `${max}px` } as CSSProperties}>
       <div className={kit.tabs} role="tablist">
         {pages.map((p, k) => (
           <button

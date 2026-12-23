@@ -3239,17 +3239,16 @@
         ]
       },
       {
-        "kind": "frames",
-        "variant": "two",
+        "kind": "browse",
         "title": "ロシア語版",
-        "items": [
+        "pages": [
           {
             "shot": 22,
-            "title": "ロシア語のファーストビュー"
+            "label": "ロシア語のファーストビュー"
           },
           {
             "shot": 23,
-            "title": "ロシア語のホームのセクション"
+            "label": "ロシア語のホームのセクション"
           }
         ]
       },
