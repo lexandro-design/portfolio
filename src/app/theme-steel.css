@@ -73,6 +73,21 @@
   color: #4f575c;
 }
 
+/* Шапка с роликом на чёрном: буквы, вырезанные в стали, на ней не видны, там обычный светлый заголовок */
+[data-theme='steel'] header[data-stage='film'] h1 {
+  filter: none;
+  text-shadow: none;
+  color: var(--fg-primary);
+}
+
+[data-theme='steel'] header[data-stage='film'] h1 [class*='tagline'] {
+  color: var(--fg-secondary);
+}
+
+[data-theme='steel'] header[data-stage='film'] :is(p, li, dd, dt, span, small) {
+  text-shadow: none;
+}
+
 /* Мелкий текст не режем: только тонкая светлая кромка, чтобы читался на блике */
 [data-theme='steel'] main :is(p, li, dd, dt, span, small) {
   text-shadow: 0 1px 0 rgb(255 255 255 / 0.28);
