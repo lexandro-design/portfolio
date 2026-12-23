@@ -30,6 +30,9 @@ function clip(text: string, max = 165) {
   return `${cut.slice(0, cut.lastIndexOf(' ') > 0 ? cut.lastIndexOf(' ') : max).replace(/[,;:]$/, '')}…`
 }
 
+/** Превью ссылки на кейс: русское и английское, zh и ja берут английское */
+export const ogCase = (locale: Locale, slug: string) => `/og/${locale === 'ru' ? '' : 'en/'}${slug}.jpg`
+
 export function caseMeta(locale: Locale, slug: string): Metadata {
   const item = getCase(locale, slug)
   if (!item) return {}
@@ -42,7 +45,7 @@ export function caseMeta(locale: Locale, slug: string): Metadata {
       path: `/cases/${slug}/`,
       title,
       description: clip(item.lead),
-      image: `/og/${slug}.jpg`,
+      image: ogCase(locale, slug),
     }),
     title: { absolute: title },
     ...(linkOnly(slug) ? { robots: { index: false } } : {}),
