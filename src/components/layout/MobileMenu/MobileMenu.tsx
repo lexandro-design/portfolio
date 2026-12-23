@@ -8,6 +8,7 @@ import { LOCALE_LABELS, LOCALES, localePath, type Locale } from '@/i18n/config'
 import { hasAi } from '@/content/ai'
 import type { Dict } from '@/i18n/dict'
 import { CalmToggle } from '../CalmToggle'
+import { ThemeSwitch } from '../ThemeSwitch'
 import styles from './MobileMenu.module.css'
 
 type Props = {
@@ -88,6 +89,9 @@ export function MobileMenu({ links, locale, rest, t }: Props) {
 
         <div className={`container ${styles.foot}`}>
           <CalmToggle t={t.calm} place="menu" />
+          <div className={styles.themes}>
+            <ThemeSwitch labels={t.themes} label={t.theme} full />
+          </div>
           <div className={styles.langs} aria-label={t.language}>
             {LOCALES.map((l) => (
               <Link
