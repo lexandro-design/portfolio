@@ -93,7 +93,13 @@
     inset-inline: 14% 10%;
   }
 
+  /* Пламя выходит ниже сцены: подсказка стоит под ним, а не поверх */
+  .root {
+    margin-block-end: 36px;
+  }
+
   .hit span {
+    inset-block-end: -34px;
     inset-inline: 0;
     text-align: center;
   }

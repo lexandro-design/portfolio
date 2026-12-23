@@ -2,7 +2,7 @@
 
 import { useRef, type CSSProperties } from 'react'
 import type { Shot } from '@/content/cases'
-import { asset, srcSet } from '@/lib/asset'
+import { asset, srcSet, realW } from '@/lib/asset'
 import { useAuto, useInView } from '../hooks'
 import kit from './kit.module.css'
 import styles from './Deck.module.css'
@@ -23,9 +23,11 @@ export function Deck({ cards, shots, labels }: Props) {
   const start = useRef<number | null>(null)
   const swiped = useRef(false)
   const n = cards.length
+  // Верхняя карта занимает 91 % блока, остальное веер
+  const max = Math.round(Math.min(...cards.map((c) => realW(shots[c.shot].src, shots[c.shot].w))) / 0.91)
 
   return (
-    <div ref={ref} className={styles.root}>
+    <div ref={ref} className={styles.root} style={{ '--max': `${max}px` } as CSSProperties}>
       <div
         className={styles.stack}
         onPointerDown={(e) => {

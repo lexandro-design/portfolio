@@ -21,6 +21,9 @@ const at2x = (path: string) => path.replace(/(\.\w+)$/, '@2x$1')
 export const srcSet = (path: string, w: number) =>
   X2.has(path) ? `${asset(path)} ${w}w, ${asset(at2x(path))} ${w * 2}w` : undefined
 
+/** Ширина самого крупного файла кадра: блок не шире неё, иначе на широком мониторе мыло */
+export const realW = (path: string, w: number) => (X2.has(path) ? w * 2 : w)
+
 /** Ролик, у которого есть файл @2x: LoopVideo берёт его, когда блок шире натуральной ширины 1x */
 export const video2x = (path: string) => (X2.has(path) ? asset(at2x(path)) : undefined)
 

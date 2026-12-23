@@ -2,7 +2,7 @@
   display: grid;
   gap: var(--space-md);
   /* Кадр 16:10 целиком помещается в экран вместе с вкладками: ширина от высоты окна, по центру */
-  inline-size: min(100%, calc((100vh - var(--nav-h) - 220px) * 16 / 10));
+  inline-size: min(100%, var(--max), calc((100vh - var(--nav-h) - 220px) * 16 / 10));
   margin-inline: auto;
 }
 

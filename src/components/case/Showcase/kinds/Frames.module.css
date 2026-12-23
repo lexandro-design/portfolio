@@ -151,6 +151,17 @@
     background: rgb(0 0 0 / 0.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='white' stroke-width='1.5'%3E%3Cpath d='M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9'/%3E%3C/svg%3E") center no-repeat;
     pointer-events: none;
   }
+
+  /* У широких скринов значок стоит под кадром, в строке подписи: поверх кадра он закрывал текст макета */
+  .root:not([data-variant='phones'], [data-variant='phones-2'], [data-variant='phones-3']) .media::after {
+    inset-block: calc(100% + 6px) auto;
+    inset-inline-end: 0;
+  }
+
+  .root:not([data-variant='phones'], [data-variant='phones-2'], [data-variant='phones-3']) .cap {
+    padding-inline-end: 36px;
+    min-block-size: 24px;
+  }
 }
 
 @media (max-width: 767px) {
@@ -166,14 +177,11 @@
     gap: var(--space-md) var(--space-sm);
   }
 
-  /* Нечётный последний экран занимает ряд целиком: кадр той же ширины, подпись справа от него */
+  /* Нечётный последний экран стоит по центру ряда: кадр той же ширины, подпись под ним, как у остальных */
   .root:is([data-variant='phones'], [data-variant='phones-3']) .item:last-child:nth-child(odd) {
     grid-column: 1 / -1;
-  }
-
-  .root:is([data-variant='phones'], [data-variant='phones-3']) .item:last-child:nth-child(odd) .fig {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: end;
+    justify-self: center;
+    inline-size: calc((100% - var(--space-sm)) / 2);
   }
 
   .root[data-variant='sheet'] .media {

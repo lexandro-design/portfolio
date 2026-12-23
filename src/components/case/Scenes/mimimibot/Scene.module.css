@@ -314,14 +314,16 @@
   animation: tagIn 400ms var(--ease-out-quart) both;
 }
 
-.controls,
-.notes {
+.controls {
   grid-column: 3;
 }
 
+/* Сноски строкой под всем блоком: в узкой третьей колонке они вставали в семь строк мелкого текста */
 .notes {
-  display: grid;
-  gap: 2px;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-md);
 }
 
 /* Низкий широкий экран (2560×1080): демо целиком в окне вместе с кнопками шагов */

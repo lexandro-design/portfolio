@@ -566,10 +566,23 @@
   color: var(--fg-tertiary);
 }
 
-/* Чат ученика */
+/* Чат ученика. На широком окне ростом с мольберт (под коротким чатом оставалась дыра),
+   сам высоту строки не задаёт: свежее сообщение внизу, старое уходит вверх */
 .chat {
-  align-self: start;
+  align-self: stretch;
   min-block-size: 0;
+}
+
+@media (min-width: 1024px) {
+  .chat.chat {
+    block-size: 0;
+    min-block-size: 100% !important;
+  }
+}
+
+.chat.chat[data-fit] > ol {
+  flex: 1;
+  justify-content: flex-end;
 }
 
 .photo {
@@ -623,12 +636,6 @@
   .chat {
     align-self: stretch;
     block-size: 420px !important;
-  }
-
-  /* Окно фиксированной высоты: свежее сообщение внизу, старое уходит вверх, как в Telegram. Иначе итоговый отзыв обрезан */
-  .chat.chat[data-fit] > ol {
-    flex: 1;
-    justify-content: flex-end;
   }
 
   .under {
@@ -687,14 +694,18 @@
     display: grid;
   }
 
+  /* Ярлыки лежат полосой по низу листа: столбиком они закрывали сам рисунок */
   .tags {
-    inset-block-start: 38px;
+    inset-block: auto 6px;
+    inset-inline: 6px;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
     gap: 4px;
   }
 
   .tags li {
-    padding: 4px 8px;
-    font-size: 13px;
+    align-content: start;
+    padding: 4px 6px;
+    font-size: 12px;
   }
 
   /* Лист на телефоне ниже панели: эталон слева, цифры справа, чтобы панель стояла внутри листа целиком */

@@ -504,6 +504,15 @@
 }
 
 @media (max-width: 480px) {
+  /* Подсветка и черта строки не должны упираться в текст и цифры */
+  .row {
+    padding-inline: 10px;
+  }
+
+  .row[data-pass] .post {
+    padding-inline-start: 0;
+  }
+
   .row:nth-child(1),
   .row:nth-child(5) {
     min-block-size: 124px;

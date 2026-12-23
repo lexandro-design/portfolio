@@ -166,4 +166,4 @@ export const caseColor = (slug: string): string | undefined =>
   (accents as Record<string, string>)[slug]
 
 /** Название с подписью такой длины крупным кеглем шапки-мира не помещается на первом экране */
-export const isLong = (item: Pick<Case, 'title' | 'tagline'>): boolean => item.title.length + item.tagline.length > 52
+export const isLong = (item: Pick<Case, 'title' | 'tagline'>): boolean => item.title.length + item.tagline.length > 40

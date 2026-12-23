@@ -259,6 +259,11 @@
     padding-inline-end: 0;
   }
 
+  /* Год крупной карточки встаёт по краю картинки: отступ справа нужен только тексту под стрелку */
+  .card[data-size='hero'] .meta {
+    margin-inline-end: -32px;
+  }
+
   .card[data-size]:not([data-size='hero']) .title {
     margin-block-start: 2px;
     font-size: 17px;

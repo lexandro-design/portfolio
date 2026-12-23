@@ -489,8 +489,8 @@
     --h-head: 44px;
   }
 
+  /* Неделя стоит в полях страницы, как всё остальное */
   .scroll {
-    margin-inline: calc(var(--space-sm) * -1);
     margin-block-start: var(--space-lg);
   }
 
@@ -515,12 +515,17 @@
 
   .corner,
   .lab {
-    padding-inline-start: var(--space-sm);
+    padding-inline-end: 4px;
+  }
+
+  /* Слово «сегодня» шире колонки дня: день и так обведён рамкой */
+  .dayHead small {
+    display: none;
   }
 
   .chip {
-    inline-size: 13px;
-    font-size: 11px;
+    inline-size: 11px;
+    font-size: 9px;
   }
 
   .lab > span {
