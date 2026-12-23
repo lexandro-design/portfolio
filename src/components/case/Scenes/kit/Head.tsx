@@ -61,7 +61,13 @@ export function Top({ item, meta }: Pick<SceneProps, 'item' | 'meta'>) {
       <Title item={item} />
     </>
   )
-  if (!stage?.world) return head
+  if (!stage?.world)
+    return (
+      <>
+        {head}
+        <p className={`${hero.lead} ${styles.under}`}>{item.lead}</p>
+      </>
+    )
 
   const { color, wide = 68, light, cut } = stage.world
   return (
@@ -88,12 +94,15 @@ export function Top({ item, meta }: Pick<SceneProps, 'item' | 'meta'>) {
   )
 }
 
-/** Лид под сценой. Если он уже стоит в шапке-мире, второй раз не нужен */
+/**
+ * Лид под сценой. Если он уже стоит в шапке-мире, второй раз не нужен.
+ * На телефоне он переезжает под заголовок (Top): до низа сцены там несколько экранов
+ */
 export function Lead({ item, className, children }: Pick<SceneProps, 'item'> & { className?: string; children?: ReactNode }) {
   if (getStage(item.slug)?.world) return children ? <div className={hero.lead}>{children}</div> : null
   return (
-    <div className={[hero.lead, className].filter(Boolean).join(' ')}>
-      <p>{item.lead}</p>
+    <div className={[hero.lead, children ? null : styles.later, className].filter(Boolean).join(' ')}>
+      <p className={styles.later}>{item.lead}</p>
       {children}
     </div>
   )

@@ -1,6 +1,8 @@
 .bar {
   position: absolute;
-  inset: auto 0 -1px;
+  inset-block-end: -1px;
+  /* По колонке: от края окна на широком мониторе полоса жила отдельно от страницы */
+  inset-inline: max(0px, (100% - var(--container)) / 2);
   block-size: 1px;
   background: var(--fg-primary);
   transform: scaleX(var(--p, 0));

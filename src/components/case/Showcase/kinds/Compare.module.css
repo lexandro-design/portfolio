@@ -2,7 +2,7 @@
   display: grid;
   gap: var(--space-md);
   /* Кадр 16:10 целиком помещается в экран вместе с вкладками: ширина от высоты окна, по центру */
-  inline-size: min(100%, calc((100vh - var(--nav-h) - 220px) * 16 / 10));
+  inline-size: min(100%, calc((100vh - var(--nav-h) - 250px) * 16 / 10));
   margin-inline: auto;
 }
 
@@ -119,26 +119,25 @@
   box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.6);
 }
 
+.col {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.tags {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
 .tag {
-  position: absolute;
-  inset-block-start: 14px;
-  padding: 6px 10px;
-  background: var(--overlay-tag);
-  backdrop-filter: blur(8px);
   font-family: var(--font-mono);
   font-size: var(--type-mono-sm);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #f5f5f2;
-  pointer-events: none;
-}
-
-.tagA {
-  inset-inline-start: 14px;
-}
-
-.tagB {
-  inset-inline-end: 14px;
+  color: var(--fg-secondary);
 }
 
 /* Два кадра рядом: блок во всю колонку, у каждого своя метка, тянуть нечего */

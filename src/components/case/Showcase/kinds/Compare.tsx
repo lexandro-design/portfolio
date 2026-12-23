@@ -83,8 +83,9 @@ export function Compare({ block, shots, drag }: Props) {
           ).map(([s, src, tag]) => {
             const t = s.h / s.w
             return (
+              <div key={tag} className={styles.col}>
+              <span className={styles.tag}>{tag}</span>
               <figure
-                key={tag}
                 className={styles.frame}
                 data-long={t > 1 || undefined}
                 data-play={inView || undefined}
@@ -92,8 +93,8 @@ export function Compare({ block, shots, drag }: Props) {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- статическая выгрузка */}
                 <img src={asset(src)} srcSet={srcSet(src, s.w)} alt={s.caption} width={s.w} height={s.h} className={kit.img} />
-                <span className={`${styles.tag} ${styles.tagA}`}>{tag}</span>
               </figure>
+              </div>
             )
           })}
         </div>
@@ -103,6 +104,12 @@ export function Compare({ block, shots, drag }: Props) {
   return (
     <div ref={ref} className={styles.root}>
       {tabs}
+      <div className={styles.col}>
+      {/* Метки над кадром: на самом кадре они закрывали логотип и шапку макета */}
+      <div className={styles.tags}>
+        <span className={styles.tag}>{block.a}</span>
+        <span className={styles.tag}>{block.b}</span>
+      </div>
       <div
         ref={frame}
         className={styles.frame}
@@ -125,8 +132,6 @@ export function Compare({ block, shots, drag }: Props) {
           {/* eslint-disable-next-line @next/next/no-img-element -- статическая выгрузка */}
           <img src={asset(bSrc)} srcSet={srcSet(bSrc, bShot.w)} alt={bShot.caption} width={bShot.w} height={bShot.h} className={kit.img} draggable={false} />
         </div>
-        <span className={`${styles.tag} ${styles.tagA}`}>{block.a}</span>
-        <span className={`${styles.tag} ${styles.tagB}`}>{block.b}</span>
         <div
           className={styles.handle}
           role="slider"
@@ -141,6 +146,7 @@ export function Compare({ block, shots, drag }: Props) {
             ‹ ›
           </span>
         </div>
+      </div>
       </div>
     </div>
   )

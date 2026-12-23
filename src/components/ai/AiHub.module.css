@@ -321,6 +321,12 @@
   .seriesList {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* Две карточки в ряд уже узкие: подпись над текстом, иначе он идёт столбиком по слову */
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
 }
 
 @media (max-width: 767px) {
@@ -330,11 +336,6 @@
 
   .card {
     padding: var(--space-sm) var(--space-sm) var(--space-md);
-  }
-
-  .row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
   }
 
   .fig {

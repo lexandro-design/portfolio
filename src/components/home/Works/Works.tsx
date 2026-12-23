@@ -1,11 +1,12 @@
 'use client'
 
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 import Link from 'next/link'
 import type { Case, Direction } from '@/content/cases'
 import type { Flow } from '@/content/flows'
 import type { Dict } from '@/i18n/dict'
 import { Arrow } from '@/components/ui/Arrow'
+import { rememberCard, useReturnToCard, useStored } from './back'
 import { FILTER_EVENT } from './FilterLink'
 import { WorkCard } from './WorkCard'
 import { WorkList } from './WorkList'
@@ -54,19 +55,24 @@ const order = (i: number) => ({ '--i': i }) as CSSProperties
  * экранов вместо двадцати. Номер кейса — его место в общем списке.
  */
 export function Works({ items, flows, facts, t, base }: Props) {
-  const [tab, setTab] = useState<Tab>('pick')
-  const [where, setWhere] = useState<Where>('any')
-  const [view, setView] = useState<View>('grid')
+  const [{ tab, where, view }, set] = useStored<{ tab: Tab; where: Where; view: View }>({
+    tab: 'pick',
+    where: 'any',
+    view: 'grid',
+  })
+  const setTab = (tab: Tab) => set({ tab })
+  const setWhere = (where: Where) => set({ where })
+  const setView = (view: View) => set({ view })
+  useReturnToCard()
 
   useEffect(() => {
     const onFilter = (e: Event) => {
       const detail = (e as CustomEvent<Direction | { where: Case['group'] }>).detail
-      setTab(typeof detail === 'string' ? detail : 'all')
-      setWhere(typeof detail === 'string' ? 'any' : detail.where)
+      set(typeof detail === 'string' ? { tab: detail, where: 'any' } : { tab: 'all', where: detail.where })
     }
     window.addEventListener(FILTER_EVENT, onFilter)
     return () => window.removeEventListener(FILTER_EVENT, onFilter)
-  }, [])
+  })
 
   const numbered = items.map((c, i) => ({ c, index: i + 1 }))
   const byTab = (f: Direction | 'all') => numbered.filter(({ c }) => f === 'all' || c.directions.includes(f))
@@ -158,7 +164,7 @@ export function Works({ items, flows, facts, t, base }: Props) {
         </div>
       )}
 
-      <div role="tabpanel" key={key} className={styles.panel}>
+      <div role="tabpanel" key={key} className={styles.panel} onClickCapture={rememberCard}>
         {tab === 'pick' && (
           <>
             <div className={styles.bento}>

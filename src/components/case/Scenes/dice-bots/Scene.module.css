@@ -284,6 +284,38 @@
   margin-block-start: 0;
 }
 
+/* Узкий монитор: правила переносятся в больше строк и выше 660px. Высоту держит левая колонка, чаты под неё */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .stage {
+    block-size: auto;
+    min-block-size: 660px;
+  }
+
+  .chat,
+  .admin {
+    contain: size;
+    block-size: auto;
+  }
+
+  /* Имена игроков в узкой колонке не должны сжиматься до «ig…» */
+  .player {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  .pips i {
+    inline-size: 12px;
+  }
+
+  .num {
+    min-inline-size: 0;
+  }
+
+  .board {
+    padding-inline: 10px;
+  }
+}
+
 @media (max-width: 1023px) {
   .stage {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

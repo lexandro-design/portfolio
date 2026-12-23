@@ -106,9 +106,9 @@
   display: flex;
   align-items: baseline;
   gap: var(--space-md);
-  padding-block: 14px;
+  padding-block: min(14px, 1.4svh);
   border-block-end: 1px solid var(--border-hair);
-  font-size: clamp(40px, 11vw, 72px);
+  font-size: clamp(30px, min(11vw, 5.6svh), 72px);
   font-weight: 450;
   line-height: 1.05;
   letter-spacing: -0.04em;
@@ -129,10 +129,27 @@
   color: var(--fg-tertiary);
 }
 
+.themes {
+  display: flex;
+  justify-content: start;
+  grid-column: 1 / -1;
+}
+
 .langs {
   display: flex;
-  gap: var(--space-md);
-  margin-block-end: var(--space-sm);
+  gap: var(--space-xs);
+}
+
+.langs a {
+  justify-content: center;
+  min-inline-size: 44px;
+}
+
+/* Палец: все ссылки подвала меню не ниже 44 px */
+.foot a {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
 }
 
 .langs a {
@@ -145,7 +162,9 @@
 
 .foot {
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+  column-gap: var(--space-lg);
   inline-size: 100%;
   padding-block: var(--space-lg) var(--space-xl);
   font-family: var(--font-mono);
@@ -153,4 +172,9 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--fg-secondary);
+}
+
+.foot > :not(a[href*='behance'], a[href*='github']) {
+  grid-column: 1 / -1;
+  justify-self: start;
 }

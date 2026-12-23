@@ -6,6 +6,18 @@
   white-space: nowrap;
 }
 
+/* «Aa» вместо трёх полосок: рядом с меню из двух полосок значок не читался */
+.toggle svg {
+  display: none;
+}
+
+.toggle::before {
+  content: 'Aa';
+  content: 'Aa' / '';
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
 .toggle[data-place='nav'] {
   block-size: 38px;
   padding-inline: 12px;
@@ -33,6 +45,10 @@
 
 .hint {
   color: var(--fg-secondary);
+}
+
+:global([data-theme='space']) .hint {
+  color: var(--fg-primary);
 }
 
 .toggle[data-place='menu'] {
@@ -91,7 +107,14 @@
 }
 
 @media (max-width: 419px) {
-  :global([data-theme='calm']) .toggle[data-place='nav'] svg {
+  :global([data-theme='calm']) .toggle[data-place='nav']::before {
+    display: none;
+  }
+}
+
+/* 320-379: «Написать» важнее, спокойный вид включается с первого экрана и из меню */
+@media (max-width: 379px) {
+  :global(:not([data-theme='calm'])) .toggle[data-place='nav'] {
     display: none;
   }
 }

@@ -1372,7 +1372,7 @@
   },
   "packaging-bots": {
     "typing": "typing…",
-    "photoNote": "Photos: OSQ Group website",
+    "photoNote": "3D sample",
     "chat": {
       "title": "AI consultant",
       "sub": "Bitrix24 chat, Open Channel"
@@ -1415,7 +1415,7 @@
         [
           "roll container",
           "roll container with a lid",
-          "white roll container"
+          "kraft roll container"
         ]
       ]
     },
@@ -1427,7 +1427,6 @@
         "name": "by name"
       },
       "empty": "the shelf is empty until there's a request",
-      "thumb": "image",
       "cards": [
         {
           "name": "Roll container",
@@ -1442,11 +1441,11 @@
             ],
             [
               "Color",
-              "white"
+              "kraft"
             ],
             [
               "Material",
-              "plastic"
+              "microflute cardboard"
             ]
           ]
         },
@@ -1462,7 +1461,7 @@
             ],
             [
               "Color",
-              "transparent"
+              "kraft"
             ]
           ]
         },
@@ -1486,62 +1485,13 @@
       "spec": {
         "title": "The full product card",
         "fields": [
-          [
-            "Size, mm",
-            "000 × 000 × 000"
-          ],
-          [
-            "Volume, ml",
-            "000"
-          ],
-          [
-            "Material",
-            "plastic"
-          ],
-          [
-            "Barrier coating",
-            "···"
-          ],
-          [
-            "Density, g/m²",
-            "000"
-          ],
-          [
-            "Shape",
-            "rectangular"
-          ],
-          [
-            "Color",
-            "white"
-          ],
-          [
-            "Pieces per pack",
-            "000"
-          ],
-          [
-            "Pieces per pallet",
-            "000"
-          ],
-          [
-            "Order multiple",
-            "000"
-          ],
-          [
-            "Price, RUB",
-            "from the price list"
-          ],
-          [
-            "Assembly instructions",
-            "PDF"
-          ],
-          [
-            "Image",
-            "link"
-          ],
-          [
-            "Page on the site",
-            "link"
-          ]
+          ["Material", "microflute cardboard"],
+          ["Shape", "rectangular"],
+          ["Color", "kraft"],
+          ["Price, RUB", "from the price list"],
+          ["Assembly instructions", "PDF"],
+          ["Image", "link"],
+          ["Page on the site", "link"]
         ],
         "photo": "the \"Image\" field goes to the customer as a link"
       }
@@ -1565,7 +1515,7 @@
       {
         "at": 3,
         "side": "in",
-        "text": "Roll container: rectangular, white, plastic. The photo is at the link from the card. Please write your phone number for quick contact.",
+        "text": "Roll container: rectangular, kraft, microflute cardboard. The photo is at the link from the card. Please write your phone number for quick contact.",
         "link": "image link"
       },
       {
@@ -1630,7 +1580,7 @@
         },
         {
           "k": "TIN",
-          "v": "0000000000",
+          "v": "received",
           "at": 5
         },
         {

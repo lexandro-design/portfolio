@@ -39,4 +39,11 @@
     inline-size: 100%;
     flex-direction: column;
   }
+
+  /* «Заказать такую же автоматизацию» капителью не влезала в колонку телефона */
+  .actions > * {
+    padding-inline: 12px;
+    text-align: center;
+    white-space: normal;
+  }
 }

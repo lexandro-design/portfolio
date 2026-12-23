@@ -173,6 +173,10 @@
   color: var(--bg-base);
 }
 
+:global(:is([data-theme='light'], [data-theme='calm'])) :is(.ava, .btn[data-press]) {
+  color: var(--fg-primary);
+}
+
 .shot {
   position: relative;
   display: flex;

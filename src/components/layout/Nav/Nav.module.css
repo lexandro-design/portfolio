@@ -67,7 +67,9 @@
   margin-inline-start: auto;
 }
 
-.lang {
+.lang,
+.theme,
+.write {
   display: contents;
 }
 
@@ -117,8 +119,13 @@
   }
 
   .cta {
-    min-block-size: 36px;
+    min-block-size: 44px;
     padding-inline: 14px;
+  }
+
+  /* Тема уезжает в меню: на телефоне в шапке нужнее «написать» (#959, 18а) */
+  .theme {
+    display: none;
   }
 }
 
@@ -129,9 +136,14 @@
   }
 }
 
-/* На телефоне кнопка уходит: контакты есть в меню и в конце страницы */
+/* Узкий телефон: без стрелки, иначе шапка шире экрана */
 @media (max-width: 479px) {
-  .cta {
+  .cta > span + span {
+    display: none;
+  }
+
+  /* В спокойном виде место занято кнопкой «обычный вид» с подписью */
+  :global([data-theme='calm']) .cta {
     display: none;
   }
 }
