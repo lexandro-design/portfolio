@@ -102,7 +102,7 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
                   <Arrow size={14} dir="up-right" />
                 </a>
               )}
-              {flow && toc}
+              {flow && !stage && toc}
             </div>
 
             {stage ? (
