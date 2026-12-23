@@ -2675,10 +2675,11 @@
     },
     "card": {
       "src": "/cases/call-recorder/tile.jpg",
+      "live": "/cases/call-recorder/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "tool"
   },
@@ -3006,10 +3007,11 @@
     },
     "card": {
       "src": "/cases/ai-console/tile.jpg",
+      "live": "/cases/ai-console/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "app"
   },
@@ -3247,10 +3249,11 @@
     "minor": true,
     "card": {
       "src": "/cases/media-to-rag/tile.jpg",
+      "live": "/cases/media-to-rag/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "automation"
   },
@@ -3959,10 +3962,11 @@
     },
     "card": {
       "src": "/cases/art-school/tile.jpg",
+      "live": "/cases/art-school/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "assistant"
   },
