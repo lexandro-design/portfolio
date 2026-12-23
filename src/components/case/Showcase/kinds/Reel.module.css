@@ -20,6 +20,14 @@
   object-fit: cover;
 }
 
+/* Низкий широкий экран (2560×1080): ролик и ряд миниатюр целиком в окне */
+@media (min-width: 1025px) and (min-aspect-ratio: 2/1) {
+  .root:not([data-single]) {
+    inline-size: min(100%, (100svh - 330px) * 16 / 9);
+    margin-inline: auto;
+  }
+}
+
 /* Одна сцена — в своей пропорции и не во всю ширину, чтобы не раздувать её */
 .root[data-single] .stage {
   justify-self: center;
