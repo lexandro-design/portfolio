@@ -278,7 +278,7 @@
    },
    {
     "cap": "The second track records the other person's sound separately, so the roles don't get mixed up later.",
-    "log": "two tracks, silence is padded by the clock",
+    "log": "two tracks stay in sync",
     "set": {
      "note": "writing"
     }
@@ -590,7 +590,7 @@
    },
    {
     "cap": "The first search goes by meaning and finds similar content even if the words differ.",
-    "log": "vectors, embeddings are computed locally",
+    "log": "meaning is computed on this computer",
     "msg": {
      "text": "search by meaning: 3 chunks"
     },
@@ -602,7 +602,7 @@
    },
    {
     "cap": "The second search goes by words and catches exact terms. Each chunk now has two places in the ranking.",
-    "log": "BM25 in the same SQLite file",
+    "log": "word search in the same file",
     "msg": {
      "text": "search by words: 3 chunks"
     },
@@ -629,7 +629,7 @@
    },
    {
     "cap": "The two lists merge into one: what both searches ranked high goes higher.",
-    "log": "Reciprocal Rank Fusion",
+    "log": "the place in each list counts",
     "msg": {
      "text": "rank fusion"
     },
@@ -689,7 +689,7 @@
   },
   "beats": [
    {
-    "cap": "Lyosha asks by voice. The microphone and speaker here are a Yandex Station, no cloud involved.",
+    "cap": "Lyosha asks by voice. The microphone and speaker here are a Yandex Station, no Yandex cloud involved.",
     "log": "speech is recognized on the graphics card",
     "msg": {
      "text": "Haiku, what do I have tomorrow?"

@@ -33,15 +33,15 @@
       {
         "title": "a real catalog",
         "body": [
-          "The layout and the site are filled with a real assortment, not placeholders. I put together a catalog export from the store’s test site: 951 products, 56 brands, photos, prices and volumes. Products are arranged sensibly: perfumes in perfumery, only that brand on a brand page, a discount only where the catalog has one."
+          "The layout and the site are filled with a real assortment, not placeholders. The catalog has 951 products and 56 brands with photos, prices and volumes. Products are arranged sensibly: perfumes in perfumery, only that brand on a brand page, a discount only where the catalog has one."
         ]
       },
       {
         "title": "the site from the layout",
         "body": [
-          "My own initiative: I wanted to check the design in a browser, not only in Figma, so I built the site from my own layout. I did it for myself.",
-          "Every section of the layout is carried over: home, catalog with filters and sorting, product page with volume options, cart, sign-in, account, checkout, gift cards, brands, promotions, news, stores and help. That came to 33 routes and more than 170 components.",
-          "Next.js, React and TypeScript, styles in CSS Modules, the layout’s tokens moved into CSS variables. The catalog is read through a single data layer, so the product source changes without touching components. Cart and favorites are stored in the browser. Every screen is checked against the layout at 1440, 768 and 375: an automatic check puts a shot of the site next to the layout frame. There are tests, including an accessibility check."
+          "I wanted to check the design in a browser, not only in Figma, so I built the site from the layout on my own initiative.",
+          "Every section of the layout is carried over: home, catalog with filters and sorting, product page with volume options, cart, sign-in, account, checkout, gift cards, brands, promotions, news, stores and help. That came to 33 page types and more than 170 components.",
+          "The site runs on Next.js, with colors and type carried over from the design system. Every screen is checked against the layout at 1440, 768 and 375: a shot of the site sits next to the layout frame. Cart and favorites are saved in the browser. Accessibility is covered by automated tests."
         ]
       }
     ],
@@ -151,8 +151,8 @@
       {
         "title": "under the hood",
         "body": [
-          "I wrote the logic myself: four linked processes: taking the request, the generation queue, payment and delivering the result. Payment through YooKassa, tokens are charged atomically and returned on failure. To those who looked at pricing and didn’t buy, the bot offers a discount on its own.",
-          "Three sequential database queries at the start of a dialog became one PostgreSQL function: preparing a reply went from about two seconds to 60 milliseconds."
+          "I wrote the logic myself. It is four linked processes: taking the request, the generation queue, payment and delivering the result. Payment goes through YooKassa. If a generation fails, the tokens come back. To those who looked at pricing and didn’t buy, the bot offers a discount on its own.",
+          "At the start of a dialog the bot made three database queries in a row. I merged them into one, and a reply is now prepared in 60 milliseconds instead of about two seconds."
         ]
       }
     ],
@@ -220,7 +220,7 @@
   "food-assistants": {
     "title": "AI assistants for a distributor",
     "tagline": "two bots, one base",
-    "lead": "Two bots on one infrastructure: “Andrey” answers clients in the CRM chat, “Sofia” helps warehouse staff and managers.",
+    "lead": "Two bots on one shared base: “Andrey” answers clients in the CRM chat, “Sofia” helps warehouse staff and managers.",
     "client": "freelance · FoodMarket, food distribution",
     "sections": [
       {
@@ -237,9 +237,9 @@
         ]
       },
       {
-        "title": "the key move",
+        "title": "how the bot picks an answer",
         "body": [
-          "The model first works out what the customer needs, and then each intent has its own route. Products are found with a direct SQL query on the catalog and assembled into an answer by code, the price list and standard topics are covered by ready text, and the model answers the rest from the knowledge base. This way the bot answers faster and cheaper."
+          "First the bot works out what the customer needs. It looks for products directly in the catalog, without a neural network. The price list and standard topics get a ready text, and the model answers the rest from the knowledge base. This is faster and cheaper."
         ]
       }
     ],
@@ -404,7 +404,7 @@
   "packaging-bots": {
     "title": "AI bots for a packaging maker",
     "tagline": "packaging picks and CRM leads",
-    "lead": "A bot in the Bitrix24 chat picks packaging from the catalog, collects the client’s details and keeps the lead in the CRM. A summary of the conversation lands in the card, the knowledge base is checked every night.",
+    "lead": "A bot in the Bitrix24 chat picks packaging from the catalog, collects the client’s details and fills in the lead in the CRM. A short summary of the conversation lands in the lead card, and the knowledge base is updated every night.",
     "client": "EnterSales · OSQ Group, food packaging",
     "sections": [
       {
@@ -416,7 +416,7 @@
       {
         "title": "the solution",
         "body": [
-          "The bot merges the client’s messages, works out the intent and searches the catalog two ways: by meaning and by name. The reply is a product card: dimensions, material, volume, pieces per pack and per pallet, assembly instructions.",
+          "The bot waits until the client finishes typing, works out what they need and searches the catalog two ways: by meaning and by name. The reply is a product card: dimensions, material, volume, pieces per pack and per pallet, assembly instructions.",
           "Details are collected in stages: name and phone, then a short form. The profile is written only into empty fields and updates the lead in Bitrix24; once everything is in, the lead moves to a deal. When a person is needed, the chat is handed to a manager.",
           "An hour and a half after the conversation, a summary goes into the lead card as a comment. Knowledge-base files are checked every night, the catalog syncs with the spreadsheet on a schedule."
         ]
@@ -462,7 +462,7 @@
       {
         "title": "ready for handoff",
         "body": [
-          "The file is ready to hand over: 1200+ text layers on styles, screens on auto layout and linked into a prototype."
+          "The file is ready to hand over: text is set with styles, screens are built on auto layout and linked into a prototype."
         ]
       }
     ],
@@ -556,7 +556,7 @@
         "title": "what was done",
         "body": [
           "Two pages, the vacation plan and settings, for three roles: head admin, local admin and user.",
-          "A design system on Taiga UI, component specs for developers and an implementation audit. Tables with frozen columns and double headers for dense data, eight modal variants, a notification popover, checks of the finished interface against the design and an acceptance checklist."
+          "The screens are built on Taiga UI, and the components have specs for developers. The tables are made for dense data: frozen columns and double headers. There are also eight modal variants and a notification popover. I checked the finished interface against the design and wrote an acceptance checklist."
         ]
       }
     ],
@@ -687,8 +687,7 @@
       {
         "title": "what I did",
         "body": [
-          "A home page with a lookbook, a product page with size selection, cart and checkout, delivery, an about page, the offer and privacy policy, and a phone version.",
-          "The design is mine, all the code is by Nika: the site on Tilda and the cart, extended with JavaScript for the store’s logic."
+          "A home page with a lookbook, a product page with size selection, cart and checkout, delivery, an about page, the offer and privacy policy, and a phone version."
         ]
       }
     ],
@@ -759,13 +758,13 @@
   "art-school": {
     "title": "AI assistant for an art school",
     "tagline": "drawing review",
-    "lead": "The student sends a photo of a drawing, the bot finds the teacher’s nearest reference, gives a grade and writes a breakdown: composition, structure, tone, stroke.",
+    "lead": "The student sends a photo of a drawing, the bot finds the teacher’s nearest reference, gives a grade and writes a breakdown: composition, structure, tone, stroke and overall impression.",
     "client": "freelance · art school",
     "sections": [
       {
         "title": "how it works",
         "body": [
-          "The drawing is compared with the teacher’s nearest reference work: the bot finds it in the database by image similarity and reviews the deviations.",
+          "The bot finds the teacher’s most similar work in the database, compares the drawing with it and reviews the deviations.",
           "The feedback is short and uses academic drawing terms. Five criteria and a final grade on a five-point scale come to the student in chat, and every new version gets its own grade."
         ]
       }
@@ -797,14 +796,14 @@
   },
   "brain-search": {
     "tagline": "knowledge base search",
-    "lead": "A local server that searches my knowledge base by meaning. I plug it into my working tools.",
+    "lead": "Search over my knowledge base: it finds things by meaning, even when the query uses other words. It runs on my computer and plugs into my working tools.",
     "client": "personal tool",
     "sections": [
       {
         "title": "how it works",
         "body": [
-          "A Python server talks MCP. The database is SQLite: an FTS5 full-text index and embedding vectors in one file. Embeddings are computed locally, and only the fragments found ever leave the machine.",
-          "Search is hybrid: vector similarity and BM25 over the full-text index, merged with Reciprocal Rank Fusion. The index holds about 17,000 fragments: notes, project documents and chat history. Only what changed gets reindexed."
+          "The whole base sits on the computer in one file: notes, project documents and chat history, about 17,000 fragments. Only the fragments found ever leave the machine.",
+          "Two searches run at once: one by meaning, the other by exact words. The results merge into one list, and what both found ranks higher. After edits only what changed gets updated."
         ]
       }
     ],
@@ -918,13 +917,13 @@
   "media-to-rag": {
     "title": "Documents into a knowledge base",
     "tagline": "a knowledge base for an assistant",
-    "lead": "Documents, videos and voice messages from Yandex Disk are picked up automatically, text is extracted from them, split into chunks and loaded into a vector database.",
+    "lead": "Documents, videos and voice messages from Yandex Disk go into the knowledge base the assistant answers from, with no manual work. When a file changes or is deleted, the base follows.",
     "client": "freelance",
     "sections": [
       {
         "title": "how it works",
         "body": [
-          "New and changed files on Yandex Disk are found by MD5 and picked up automatically. Text is extracted from docx, pdf and txt, while videos and voice messages are converted and transcribed. The text is split into chunks with context, an embedding is calculated for each, and everything goes into the vector database the assistant answers from. A deleted file disappears from the database too."
+          "New and changed files on Yandex Disk are picked up automatically. Text is extracted from docx, pdf and txt, while videos and voice messages are transcribed. The text is split into chunks with context and loaded into a base the assistant searches by meaning. A deleted file disappears from the base too."
         ]
       }
     ],
@@ -934,7 +933,7 @@
       "steps": [
         "Yandex Disk",
         "text",
-        "embeddings",
+        "chunks",
         "knowledge base"
       ]
     }
@@ -942,7 +941,7 @@
   "ai-console": {
     "title": "AI Console",
     "tagline": "all AI services in one window",
-    "lead": "A Windows app that gathers all the computer’s AI setup into one window: the voice assistant, call recording, agents, bots and local models.",
+    "lead": "A Windows app that gathers all the computer’s AI services into one window: the voice assistant, call recording, agents, bots and local models.",
     "client": "personal tool",
     "sections": [
       {
@@ -960,7 +959,7 @@
       {
         "title": "how it’s built",
         "body": [
-          "The console lives in the tray and opens with Ctrl+Alt+P. The interface comes in dark and light themes. It works only on this computer and doesn’t accept commands from other web pages."
+          "The console icon sits next to the Windows clock, and the window opens with Ctrl+Alt+P. The interface comes in dark and light themes. It works only on this computer and doesn’t accept commands from other web pages."
         ]
       }
     ],
@@ -1166,7 +1165,7 @@
       {
         "title": "rubrics",
         "body": [
-          "Three posts a day: news from design and AI, a practical tip, and “A Day Later” about what I did the day before. News only with a primary source, and posts about work come with real screenshots."
+          "Three posts a day: news from design and AI, a practical tip, and “A Day Later” about what I did the day before. On Tuesdays and Fridays there is also a joke. News only with a primary source, and posts about work come with real screenshots."
         ]
       },
       {
@@ -1251,7 +1250,7 @@
       {
         "title": "why",
         "body": [
-          "We had Alice at home, and her answers weren’t enough: she doesn’t remember what we talked about yesterday and knows nothing about our affairs. I wanted an assistant that answers fast, doesn’t cost money every month and knows the family’s context."
+          "We had Alice at home, and her answers weren’t enough: she doesn’t remember what we talked about yesterday and knows nothing about our affairs. I wanted an assistant that answers fast, remembers conversations and knows the family’s context."
         ]
       },
       {
@@ -1262,7 +1261,7 @@
         ]
       },
       {
-        "title": "a speaker without the cloud",
+        "title": "a speaker without the Yandex cloud",
         "body": [
           "A separate stage: Yandex Station became the microphone and speaker of Haiku. All the logic stayed on the computer and Yandex’s cloud is not involved: the speaker listens to the room and talks in its voice."
         ]
@@ -1280,7 +1279,7 @@
     },
     "scheme": {
       "kind": "pipeline",
-      "title": "voice → answer, all on the home computer",
+      "title": "from voice to answer",
       "steps": [
         {
           "label": "“Haiku”",
@@ -1300,7 +1299,7 @@
         },
         {
           "label": "voice",
-          "note": "the Station as a speaker, no cloud"
+          "note": "the Station as a speaker, no Yandex cloud"
         }
       ],
       "loop": {
@@ -1325,7 +1324,7 @@
   "lead-agent": {
     "title": "Inbound request agent",
     "tagline": "orders from channels and boards in one card",
-    "lead": "The agent reads order channels and a freelance exchange, picks the suitable ones and prepares a draft reply. Only a person writes to the client.",
+    "lead": "The agent reads order channels and freelance exchanges, picks the suitable ones and prepares a draft reply. Only a person writes to the client.",
     "client": "own project",
     "sections": [
       {
@@ -1370,7 +1369,7 @@
       "title": "an order in a channel → a reply once a person decides",
       "steps": [
         {
-          "label": "channels and the exchange",
+          "label": "channels and exchanges",
           "note": "only the chosen folder"
         },
         {
@@ -1490,7 +1489,7 @@
   "saldo": {
     "title": "Saldo",
     "tagline": "finances for the self-employed",
-    "lead": "A concept of a money app for a self-employed (NPD) freelancer: a mobile app, a product website and a web dashboard. The main number on screen is how much you can spend today without touching the money set aside for tax.",
+    "lead": "A concept of a money app for the self-employed: a mobile app, a product website and a web dashboard. The main number on screen is how much you can spend today without touching the money set aside for tax.",
     "client": "own concept",
     "sections": [
       {
@@ -1509,7 +1508,7 @@
       {
         "title": "design system",
         "body": [
-          "A separate library: primitives and semantic colors with light and dark modes, spacing, radii, grids, 30 text styles and more than a hundred components and sets with states. Every value in the layouts is bound to a token, and every component has a description. The assistant has its own patterns and its own color, so its suggestions are not mixed up with data."
+          "A separate library: colors for the light and dark themes, spacing, radii, grids, 30 text styles and more than a hundred components and sets with states. Every value in the layouts is bound to a token, and every component has a description. The assistant has its own components and its own color, so its suggestions are not mixed up with data."
         ]
       },
       {
@@ -1539,8 +1538,8 @@
   },
   "tg-assistant": {
     "title": "Telegram assistant",
-    "tagline": "the agent office from the phone",
-    "lead": "The bot connects me with the agent office when I’m away from the computer: questions arrive in Telegram with buttons, the answer goes straight to the agent, and the work goes on.",
+    "tagline": "answering agents from the phone",
+    "lead": "The bot connects me with my AI agents when I’m away from the computer: questions arrive in Telegram with buttons, the answer goes straight to the agent, and the work goes on.",
     "client": "personal tool",
     "sections": [
       {
@@ -1631,7 +1630,7 @@
       {
         "title": "what it sends",
         "body": [
-          "In the evening, tomorrow’s classes, if there are any. A link to a webinar shortly before it starts. A reminder about unsubmitted work three days and one day before the deadline, new assignments and tests. Nothing else: the main requirement was “no spam”."
+          "In the evening, tomorrow’s classes, if there are any. A link to a webinar shortly before it starts. A reminder about unsubmitted work three days and one day before the deadline, new assignments, tests and grades. The main requirement was “no spam”."
         ]
       },
       {
@@ -1643,7 +1642,7 @@
       {
         "title": "no server",
         "body": [
-          "The check is started every 15 minutes by a cloud function on a timer, and the “already sent” marks are stored in the repository. When the free minutes on the previous platform ran out, I moved the bot so that it still costs nothing."
+          "The check runs in the cloud every 15 minutes, and the “already sent” marks are stored next to the bot’s code, so no server of my own is needed. When the free limit on the previous platform ran out, I moved the bot so that it still costs nothing."
         ]
       }
     ],
@@ -1710,13 +1709,13 @@
       {
         "title": "the game",
         "body": [
-          "A merge tower defense in a Russian fairy tale: heroes are summoned onto the field, identical ones merge into stronger ones, and between waves you pick spells. Heroes differ by element and rarity, and pairs cross into hybrids. Seven chapters, each ending with a boss from the tales: Nightingale the Robber, Kikimora, Koschei, Baba Metelitsa, the Sea Tsar, the Leshy and Idolishche the Foul."
+          "A strategy game about defending a vegetable garden in a Russian fairy tale (merge tower defense): heroes are summoned onto the field, identical ones merge into stronger ones, and between waves you pick spells. Heroes differ by element and rarity, and pairs cross into hybrids. Seven chapters, each ending with a boss from the tales: Nightingale the Robber, Kikimora, Koschei, Baba Metelitsa, the Sea Tsar, the Leshy and Idolishche the Foul."
         ]
       },
       {
         "title": "what I did",
         "body": [
-          "The interface is designed in Figma: home, battle, yard, collection, summoning, modes, shop, and a design system with components, tokens and the battle HUD. Art: heroes, hybrids, enemies and bosses, the Gardener with outfits and weapons, chapter backgrounds, seasonal fields and icons. Checking the game against the layout screen by screen."
+          "The interface is designed in Figma: home, battle, yard, collection, summoning, modes, shop, and a design system with components, tokens and battle screen elements. Art: heroes, hybrids, enemies and bosses, the Gardener with outfits and weapons, chapter backgrounds, seasonal fields and icons."
         ]
       },
       {
@@ -1726,7 +1725,7 @@
         ]
       },
       {
-        "title": "boundaries",
+        "title": "who did what",
         "body": [
           "The game code is written by another team member; here is design and art. The screens were taken from the current build of the game in December 2026; for the battle shots the heroes were placed on the field in advance. The game is being prepared for release on Yandex Games."
         ]
@@ -1736,8 +1735,8 @@
       "Battle: Summer field, wave 6",
       "Battle: Autumn field",
       "Battle: Winter field with hybrids in line",
-      "Battle: Night battle",
-      "Battle: Wave 10: the fight with Kikimora",
+      "Night battle",
+      "Wave 10: the fight with Kikimora",
       "Home: Chapter 1, Village Garden",
       "Home: Chapter 3, Koschei's Forest",
       "Home: Chapter 5, Underwater Kingdom",
@@ -1755,16 +1754,16 @@
       "Outfits in the game: Mech Warrior",
       "Outfits in the game: Fairy-tale Bogatyr",
       "Outfits in the game: Disco 2000",
-      "Yard, collection and modes: Yard: garden beds and the house",
-      "Yard, collection and modes: Plant collection",
-      "Yard, collection and modes: The breeding book",
-      "Yard, collection and modes: Summon",
-      "Yard, collection and modes: Deck",
-      "Yard, collection and modes: Chapter select",
-      "Yard, collection and modes: Modes",
-      "Yard, collection and modes: The fair",
-      "Yard, collection and modes: The Gardener's talents",
-      "Yard, collection and modes: Wardrobe"
+      "Yard: garden beds and the house",
+      "Plant collection",
+      "The breeding book",
+      "Summon",
+      "Deck",
+      "Chapter select",
+      "Modes",
+      "The fair",
+      "The Gardener's talents",
+      "Wardrobe"
     ]
   },
   "prosoft": {
@@ -1874,7 +1873,7 @@
   "relay-desk": {
     "title": "RELAY/DESK",
     "tagline": "service concept: design, system and motion",
-    "lead": "A self-initiated concept: a dispatch floor for work that moves from desk to desk. 13 desktop screens and 4 mobile, a design system on variables, five themes, two languages and a prototype where everything moves.",
+    "lead": "A self-initiated concept of a service that shows who has the task right now: an agent at work or a person who has to sign. 13 desktop screens and 4 mobile, a design system on variables, five themes, two languages and an animated prototype.",
     "client": "own project · concept",
     "sections": [
       {
@@ -1886,7 +1885,7 @@
       {
         "title": "idea",
         "body": [
-          "The product works like a dispatch floor. Work moves from desk to desk, every task has a route, every handoff is logged, and a person signs before anything ships. The home page is one shift: scroll runs from 00:00 to 08:00, and the header clock, the progress bar and the now tag read the same time.",
+          "The product works like a dispatch floor. Work moves from desk to desk, every task has a route, every handoff is logged, and a person signs before anything ships. The home page is one shift: scroll runs from 00:00 to 08:00, and the header clock, the progress bar and the now tag show the same time.",
           "The first screen shows the floor as five levels: brief, queue, desks, review, sign-off. Color says who holds the work: orange is a desk working, green is a person, dashed is not started or sent back."
         ]
       },
@@ -1900,7 +1899,7 @@
       {
         "title": "system",
         "body": [
-          "Everything stands on variables: 19 semantic colors, the 1440 and 375 grids, spacing and type scales, motion durations and easings. There are no raw colors in the file, so a theme changes with one mode. One typeface, the monospaced Geist Mono, in sizes that are multiples of 5 px. 18 component families: from button and field to task card, timetable lane, window with widgets, desk passport and stamp."
+          "Everything stands on variables: 19 colors by purpose, the 1440 and 375 grids, spacing, type, motion. Colors are set only through variables, so a theme changes in one move. One typeface, the monospaced Geist Mono, in sizes that are multiples of 5 px. 18 component families: from button and field to task card, timetable lane, window with widgets, desk passport and stamp."
         ]
       },
       {
@@ -1913,8 +1912,8 @@
       {
         "title": "motion",
         "body": [
-          "One rule: everything moves the way a shift clock does. States flip on an 80 ms tick with no smooth fades, work moves left to right, time moves top to bottom, nothing blinks for attention. Six durations, two staggers and three easings live in variables, so design and code read the same numbers.",
-          "Grain is the signature of the project: a ring of dots under the stack of levels, dissolve bands between sections, a horizon that pours into the hole at the end. In Figma the motion can be played: the loader, the first screen and the closing block run on timelines, and clicks, themes and language work in the prototype. Seven sheets are prepared for animation and development: principles, tokens, the scroll storyboard, the component table, key moments, handoff notes and the list of prototype flows."
+          "One rule: everything moves the way a shift clock does. States switch in 80 ms steps with no smooth fades, work moves left to right, time moves top to bottom, nothing blinks for attention. Durations and easings live in variables, so design and code use the same numbers.",
+          "Grain is the main device of the project. Dots build the ring under the floor, the transitions between sections and the horizon that is pulled into a hole at the end. In Figma the motion can be played: the loader, the first screen and the closing block are animated, and clicks, themes and language work in the prototype. For the animator and the developer there are seven sheets: motion rules, the scroll storyboard, the component table and the list of flows."
         ]
       },
       {
@@ -1961,7 +1960,7 @@
   "tsekh": {
     "title": "Workshop",
     "tagline": "an order agent from feed to delivery",
-    "lead": "The agent finds document orders on a freelance marketplace by itself, decides whether to take them, bids and runs a won order through an office of AI agents up to delivery. A person approves everything that reaches the client. A three-week pilot.",
+    "lead": "The agent finds document orders on a freelance marketplace by itself, decides whether to take them, bids and runs a won order up to delivery. Replies to the client and the finished work are approved by a person. A three-week pilot.",
     "client": "own project · pilot",
     "sections": [
       {
@@ -1974,27 +1973,27 @@
         "title": "how it works",
         "body": [
           "The agent polls the feed every 30–60 seconds. Rules without the model filter orders by type, size, deadline, number of bids and required software, and only the rest reaches the model. The model decides whether to take an order and at what price, and if the description is thin it downloads and reads the attachments: PDFs, documents, photos.",
-          "The bid goes through the regular form in a browser, and success is checked by the bid appearing on the page, not by the click. Every 15 minutes the agent checks whom the client picked. In the pilot everything ran on a home computer, and the model was called only where text can’t be avoided."
+          "The bid goes through the regular form in a browser. The agent makes sure the bid has appeared on the page and every 15 minutes checks whom the client picked. In the pilot everything ran on a home computer."
         ]
       },
       {
         "title": "the agent office",
         "body": [
-          "A won order becomes a folder: brief, all attachments and status. The dispatcher hands it to a desk in the office of AI agents: a maker does the work, an independent checker reviews it against one of nine checklists and sends it back for fixes. Two rounds were enough most often: 37 orders went that way, 12 in one round, 13 in three, 3 in four."
+          "A won order becomes a folder: brief, all attachments and status. The dispatcher hands it to AI agents: a maker does the work, an independent checker reviews it against one of nine checklists and sends it back for fixes. Two rounds were enough most often, 37 orders went that way."
         ]
       },
       {
         "title": "what a person decides",
         "body": [
-          "The agent does the routine and the drafts, a person is responsible for everything the client sees and for money. The model writes a reply to the client as a draft, and it goes out only after a “Yes” in Telegram. Topics about payment, disputes and cancellations are passed to a person by code before the model sees them. A person presses deliver after checking the message and the file.",
+          "The agent does the routine and the drafts, a person is responsible for the correspondence, delivery and money. The model writes a reply to the client as a draft, and it goes out only after a “Yes” in Telegram. Questions about payment, disputes and cancellations go straight to a person, the model never sees them. A person presses deliver after checking the message and the file.",
           "A fuse: two errors in a row pause bidding for 60–90 minutes and one probe, then a full stop until a command. Pause and shutdown with one button in the remote on the phone."
         ]
       },
       {
         "title": "the pilot in numbers",
         "body": [
-          "The pilot ran for three weeks, from October 21 to November 11, 2026. 11,731 orders passed through the feed, 83% were filtered out, 1,348 bids were sent, and 65 bids were picked, 4.8% of all bids. Peak: 225 bids a day. Median from an order being published to our bid: 2.9 minutes.",
-          "84 jobs were delivered, 21 of them came as a direct invitation from the client. Median from being picked to delivery: 20.2 hours, 2 of 84 late. The model cost $47.90 for the whole pilot over 3,554 calls, about $0.04 per bid. Code: 57 TypeScript files, 12,425 lines, 156 commits."
+          "The pilot ran for three weeks, from October 21 to November 11, 2026. 11,731 orders passed through the feed, 83% were filtered out, 1,348 bids were sent, and 65 bids were picked, 4.8% of all bids. Half of the bids went out within 2.9 minutes of the order being published.",
+          "84 jobs were delivered, 21 of them came as a direct invitation from the client. Half were delivered within about 20 hours of being picked, 2 of 84 were late. The model cost $47.90 for the whole pilot, about $0.04 per bid."
         ]
       }
     ],

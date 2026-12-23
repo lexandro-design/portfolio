@@ -258,8 +258,8 @@
       "result": "A concept where one number answers the main question and below it you can see why to trust it.",
       "role": "My own concept: product logic, app screens, the site and web account, the design system and the prototype.",
       "process": [
-        "The main flows are linked into a prototype, and screens have states: empty, loading, low on money, negative, offline, bank error.",
-        "Text contrast is checked against WCAG AA."
+        "I am self-employed myself, so the problem comes from my own experience: income is uneven, client invoices get lost, and you remember the income limit at the end of the year.",
+        "Text contrast is checked against the WCAG AA accessibility standard."
       ],
       "nums": [
         {
@@ -326,7 +326,7 @@
           {
             "shot": 12,
             "title": "Color",
-            "text": "Semantic colors with light and dark modes."
+            "text": "Colors by purpose, with light and dark modes."
           },
           {
             "shot": 11,
@@ -472,7 +472,7 @@
       {
         "kind": "deck",
         "section": 1,
-        "title": "Edges of the flows",
+        "title": "Edge cases",
         "cards": [
           {
             "shot": 13,
@@ -506,7 +506,7 @@
         "Four linked processes: request, generation queue, payment through YooKassa, delivery",
         "All content in the database: the owner changes the bot without touching code"
       ],
-      "result": "Preparing a reply got faster from about two seconds to 60 milliseconds.",
+      "result": "The owner changes shots, texts and pricing on their own, and payment happens inside the bot. A reply is prepared in 60 milliseconds, down from about two seconds.",
       "role": "I wrote the bot's logic myself: request intake, the generation queue, payments, content in the database.",
       "nums": [
         {
@@ -551,7 +551,7 @@
             "value": "≈ 2 s"
           },
           {
-            "label": "one PostgreSQL function",
+            "label": "one combined query",
             "ms": 60,
             "value": "60 ms"
           }
@@ -765,7 +765,7 @@
       },
       {
         "kind": "deck",
-        "title": "Rules and edges",
+        "title": "Rules and edge cases",
         "cards": [
           {
             "shot": 4,
@@ -793,14 +793,14 @@
       "did": [
         "\"Andrey\" answers customers in the CRM chat and fills in the lead himself",
         "“Sofia” searches the catalog and knowledge base for the warehouse and managers",
-        "Routing by intent: SQL on the catalog, a ready answer, the model on the knowledge base, or a manager"
+        "The bot decides where the answer comes from: the catalog, ready texts, the knowledge base or a manager"
       ],
       "result": "The model is brought in only where you can’t do without it: products are found in the catalog, standard topics are covered by ready text.",
-      "role": "I built both bots myself: intent detection, client onboarding and the lead in Bitrix24, catalog search, the knowledge base for staff.",
+      "role": "I built both bots myself: working out the question, client onboarding and the lead in Bitrix24, catalog search, the knowledge base for staff.",
       "nums": [
         {
           "v": "2",
-          "l": "bots on one infrastructure"
+          "l": "bots on one shared base"
         }
       ]
     },
@@ -812,7 +812,7 @@
         "lanes": [
           {
             "label": "catalog",
-            "out": "SQL, no neural network"
+            "out": "direct search, no neural network"
           },
           {
             "label": "model",
@@ -854,7 +854,7 @@
       "did": [
         "Speech is recognized on the graphics card, the answer is spoken within a couple of seconds",
         "Recognizes by voice who is speaking and remembers conversations",
-        "Yandex Station became the microphone and speaker, the cloud is not involved"
+        "Yandex Station became the microphone and speaker, the Yandex cloud is not involved"
       ],
       "result": "The assistant answers with the person and memory in mind, and meetings appear at once in the calendar on the phone.",
       "role": "My own project: from the idea and conversation scenarios to a working system on a home computer.",
@@ -1095,7 +1095,7 @@
         "Two roles, light and dark theme"
       ],
       "result": "Every interface element rests on a requirement of the spec, so extras like a dashboard were removed.",
-      "role": "Interface design: screens in two themes, one consistent system of component variants.",
+      "role": "Interface design: screens in two themes and one shared set of components for them.",
       "process": [
         "The product narrowed along the way: the dashboard, manual choice of projects and glossaries, a separate proofreading step and the \"Redo\" button were removed. The translation is refined in the chat."
       ],
@@ -1211,16 +1211,16 @@
         "Client details are collected in stages, the Bitrix24 lead updates itself",
         "A conversation summary goes into the lead card after an hour and a half"
       ],
-      "result": "One bot takes the client from a question to a CRM lead and takes the routine on itself.",
-      "role": "I built the client-facing bot myself: matching against a vector database of the catalog, collecting client details and the lead in Bitrix24.",
+      "result": "The bot takes the client from a question to a filled-in lead by itself. A manager joins when a live person is needed.",
+      "role": "I built the client-facing bot myself: matching products from the catalog, collecting client details and the lead in Bitrix24.",
       "nums": [
         {
           "v": "15 s",
-          "l": "merging the client’s messages"
+          "l": "the bot waits for the client to finish"
         },
         {
           "v": "10+",
-          "l": "search phrases per request"
+          "l": "search variants per question"
         },
         {
           "v": "90 min",
@@ -1270,11 +1270,11 @@
   },
   "pix-bi": {
     "brief": {
-      "task": "Reporting for the nuclear industry in PIX BI: contract security.",
+      "task": "The task was a PIX BI report that shows, contract by contract, how urgently the contract security needs attention.",
       "did": [
         "A \"Contract security\" report: six screens and a reference board",
         "Five urgency levels and a chart of obligations by month and type",
-        "A file on styles and auto layout, linked into a prototype"
+        "Screens linked into a prototype"
       ],
       "result": "The design is ready to hand over to development.",
       "role": "Design of the report to the spec: a dashboard design ready for handover.",
@@ -1381,7 +1381,7 @@
       "did": [
         "Parses the phrase into fields: dates, adults, children, phone, and asks for what’s missing",
         "Answers questions about the resort by searching documents",
-        "The lead and deal are created in Bitrix24 through Open Channels"
+        "The lead and deal are created in Bitrix24 automatically"
       ],
       "result": "The manager gets a filled-in request and sees the whole conversation.",
       "role": "I built the bot myself: message parsing, search across the resort’s documents, leads and deals in Bitrix24.",
@@ -1461,7 +1461,7 @@
           {
             "shot": 5,
             "title": "Local administrator",
-            "text": "The third role with its own access."
+            "text": "The vacation plan and employee settings."
           },
           {
             "shot": 2,
@@ -1589,12 +1589,7 @@
       ],
       "result": "A bundle is clear from a single screen: what is included and what it costs.",
       "role": "Design of the product page for bundles and the phone layout, plus autoposting of the store's news.",
-      "nums": [
-        {
-          "v": "3",
-          "l": "autoposting platforms"
-        }
-      ]
+      "nums": []
     },
     "blocks": [
       {
@@ -1798,7 +1793,7 @@
       "task": "A student needs feedback on a drawing right away, not at the next lesson.",
       "did": [
         "The bot finds the teacher’s nearest reference",
-        "A model compares the work’s embedding with the reference",
+        "It compares the drawing with the reference and finds the deviations",
         "Five criteria and a grade on a five-point scale"
       ],
       "result": "The student sees what to fix and can show a new version as many times as they like.",
@@ -1846,12 +1841,12 @@
     "brief": {
       "task": "To search my own knowledge base by meaning, not only by words, right from my work tools.",
       "did": [
-        "A Python server on the MCP protocol, an SQLite database: FTS5 and vectors in one file",
-        "Hybrid search: vectors and BM25, merged with Reciprocal Rank Fusion",
-        "Embeddings are computed locally, only what changed is reindexed"
+        "My own search program that plugs into working tools over the MCP protocol",
+        "Two searches at once, by meaning and by exact words, with one list of results",
+        "Everything is computed on my own computer, only what changed is updated"
       ],
       "result": "Only the found fragments go out, and the whole knowledge base stays on the computer.",
-      "role": "My own tool: the index, hybrid search and the connection to my working tools.",
+      "role": "My own tool: the base, the double search and the connection to my working tools.",
       "nums": [
         {
           "v": "~17,000",
@@ -1859,7 +1854,7 @@
         },
         {
           "v": "1",
-          "l": "SQLite file"
+          "l": "file with the whole base"
         }
       ]
     },
@@ -1870,7 +1865,7 @@
         "title": "Two searches, one answer",
         "query": "what did we decide on the catalog?",
         "a": {
-          "label": "by meaning · vectors",
+          "label": "by meaning",
           "items": [
             "chat · sort by price",
             "decisions.md · catalog and filters",
@@ -1878,7 +1873,7 @@
           ]
         },
         "b": {
-          "label": "by words · BM25",
+          "label": "by words",
           "items": [
             "decisions.md · catalog and filters",
             "session · product page",
@@ -1890,7 +1885,7 @@
           "chat · sort by price",
           "session · product page"
         ],
-        "label": "Reciprocal Rank Fusion"
+        "label": "one list"
       }
     ]
   },
@@ -1985,7 +1980,7 @@
       "result": "What is running and how to switch it off is visible in one window on Ctrl+Alt+P.",
       "role": "My own tool: I designed the window, service statuses, the office tab, dark and light themes.",
       "process": [
-        "First a window that switches services on and off, then a badge for failures of background services, and the office tab the next day."
+        "First I made a window that switches services on and off, then failure alerts, and the tab with agents the next day."
       ],
       "nums": [
         {
@@ -2147,7 +2142,7 @@
     "brief": {
       "task": "To run a channel with three posts a day without spending the whole day on it.",
       "did": [
-        "Drafts are built in several passes: the author, a code check for clichés, the editor",
+        "A draft goes through several checks before it reaches me",
         "A bot in the cloud sends the post with buttons and publishes the approved one in its slot",
         "Every edit is saved as a \"before → after\" pair and teaches the next drafts"
       ],
@@ -2216,7 +2211,7 @@
     "brief": {
       "task": "Design and development orders are scattered across dozens of channels, and by the time you read the feed, the good ones are taken.",
       "did": [
-        "The agent reads a chosen folder of channels and the exchange feed",
+        "The agent reads the chosen channels and exchanges",
         "Scores the order against our skills and sends a card with a price range from the price list",
         "Prepares a draft on a button, a person writes to the client"
       ],
@@ -2298,7 +2293,7 @@
       "result": "The bot answers at once and only from the company's materials, and the knowledge base grows with every question that had no answer.",
       "role": "A study project: role-aware search, the chat, the training specialist's panel and quality checks.",
       "process": [
-        "After changes the bot goes through a set of 24 control questions."
+        "On December 20, 2026 the bot was tested on 50 questions: 94% correct answers, up from 84% before the changes."
       ],
       "nums": []
     },
@@ -2369,7 +2364,7 @@
       "did": [
         "In the evening, classes for tomorrow; a webinar link shortly before it starts",
         "Reminders about unsubmitted work three days and one day ahead, new assignments and tests",
-        "A check every 15 minutes by a cloud function, without a server of my own"
+        "A check in the cloud every 15 minutes, without a server of my own"
       ],
       "result": "The bot sends only what's needed and costs nothing.",
       "role": "Built it for myself: the rules for what to send and when, and running it without a server of my own.",
@@ -2508,7 +2503,7 @@
         "Suggests recipes and answers questions as a trainer and a dietitian",
         "Personal reminders and an evening report for the day"
       ],
-      "result": "Progress shows every evening without manual tracking.",
+      "result": "Food, workouts and weight are logged in one chat, and a report for the day arrives in the evening.",
       "nums": [],
       "role": "Built together with developer Nika."
     },
@@ -2590,7 +2585,7 @@
       "did": [
         "New files are picked up from the Disk automatically",
         "Text is extracted from docx, pdf and txt, videos and voice messages are transcribed",
-        "Chunking, embeddings and loading into a vector database"
+        "The text is split into chunks and loaded into the base the assistant searches"
       ],
       "result": "The assistant answers from the content of the files, and the knowledge base tracks changes on the Disk by itself.",
       "nums": []
@@ -2620,7 +2615,7 @@
     "brief": {
       "task": "A game for Yandex Games needed its own world, characters and interface that read on a small phone screen.",
       "did": [
-        "The interface: screens, a Figma design system and the battle HUD",
+        "The interface: screens, a Figma design system and battle screen elements",
         "Heroes, hybrids, enemies and bosses of seven chapters",
         "The Gardener with outfits and weapons, chapter backgrounds, seasonal fields, icons"
       ],
@@ -3091,16 +3086,16 @@
   },
   "relay-desk": {
     "brief": {
-      "task": "A self-initiated concept: a dispatch floor where work moves from desk to desk, handoffs are logged and a person signs before anything ships. Take the idea to a file that is ready for animation and development.",
+      "task": "Come up with a service that shows who has the task now, who handed it over and who signed the result. Take the idea to a file that is ready for animation and development.",
       "did": [
         "13 desktop screens and 4 mobile",
         "A design system on variables: 18 component families, five themes, two languages",
-        "Motion: seven spec sheets and a prototype with timelines"
+        "Motion: seven sheets of rules and an animated prototype"
       ],
-      "result": "A Figma file with a prototype: seven starting flows on desktop and two on mobile. It is a concept, there is no product.",
+      "result": "A Figma file with a prototype: seven flows on desktop and two on mobile. It is a concept, there is no finished product.",
       "role": "The idea, design, system and motion are mine.",
       "process": [
-        "The subject was picked from five directions in one genre.",
+        "I picked the subject from five directions.",
         "Tokens and components first, then the desktop screens, then mobile.",
         "The grain and the hole came after the first pass and became the signature of the project.",
         "Themes and Russian were added as variable modes, no screen was redrawn."
@@ -3308,17 +3303,17 @@
     "brief": {
       "task": "The feed of document orders runs into thousands, and clients mostly pick those who bid within the first half hour. By hand you can neither sort it nor deliver on time.",
       "did": [
-        "The agent reads the feed, rules filter out 83%, and only the rest goes to the model",
+        "The agent reads the feed and filters out what doesn’t fit",
         "Bids and checks whom the client picked",
         "Runs a won order through an office of AI agents: maker, checker, fixes",
-        "Only what a person approved goes to the client and to delivery"
+        "Replies to the client and finished work go out only after a person approves them"
       ],
-      "result": "In a three-week pilot: 1,348 bids, 65 orders won and 84 jobs delivered (21 of them by direct invitation) for $48 of model costs.",
+      "result": "In a three-week pilot the agent sent 1,348 bids, and clients picked 65. 84 jobs were delivered, 21 of them by direct invitation. The model cost $48.",
       "role": "Own project: architecture, code and rules. Sign-in, money, messages and delivery stay with a person.",
       "process": [
-        "Two-layer filtering: rules without the model cut 83% of the feed, so the model costs about $0.04 per bid.",
+        "Two-layer filtering: simple rules cut 83% of the feed, and the model looks only at the rest. That is why it costs about $0.04 per bid.",
         "An analysis of 9,939 other bids showed that speed wins: 19 of 20 wins came from bids within the first 30 minutes.",
-        "Reply drafts collect “draft → what the person sent” pairs, 24 such pairs gathered to improve the replies."
+        "Reply drafts are saved together with what the person finally sent. 24 such pairs are collected to improve the next replies."
       ],
       "nums": [
         {
@@ -3335,7 +3330,7 @@
         },
         {
           "v": "20 h",
-          "l": "median from pick to delivery"
+          "l": "typical time from pick to delivery"
         }
       ]
     },
@@ -3386,7 +3381,7 @@
           "button",
           "text"
         ],
-        "rule": "only approved messages reach the client"
+        "rule": "a reply reaches the client only after “Yes”"
       }
     ]
   }
