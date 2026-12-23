@@ -1139,11 +1139,11 @@
       "task": "A welding equipment store needed a site that holds the whole range, not a couple of showcases.",
       "did": [
         "Structure, a layout in Figma, graphics and a build on Tilda with custom code",
-        "Migration of the client's database: thousands of items with filters and cards",
-        "2026 redesign: a new layout for desktop and phone and a 3D scene"
+        "Migration of the client's database: the whole catalog with filters and product pages",
+        "2026 redesign on the live site: home, catalog, product, service center, About"
       ],
-      "result": "The store runs on its own domain with the whole catalog. The new layout is ready as a concept.",
-      "role": "The full cycle on my own: structure, design in Figma, graphics, build on Tilda and catalog migration.",
+      "result": "The new version runs on its own domain with the whole catalog.",
+      "role": "I did the full cycle on my own: structure, design in Figma, graphics, the Tilda build and catalog migration.",
       "process": [
         "Started with the brief and structure, then design, graphics and the build.",
         "I have maintained the site since February 2025."
@@ -1155,35 +1155,35 @@
         },
         {
           "v": "2026",
-          "l": "new layout"
+          "l": "redesign live"
         }
       ]
     },
     "blocks": [
       {
         "kind": "compare",
-        "section": 1,
+        "section": 2,
         "title": "Before and after",
         "a": "2025 site",
-        "b": "2026 redesign",
+        "b": "2026 site",
         "pairs": [
           {
-            "a": 6,
+            "a": 8,
             "b": 1,
             "label": "catalog"
           },
           {
-            "a": 5,
+            "a": 7,
             "b": 0,
             "label": "home"
           },
           {
-            "a": 8,
+            "a": 10,
             "b": 2,
             "label": "product card"
           },
           {
-            "a": 7,
+            "a": 9,
             "b": 3,
             "label": "phone"
           }
@@ -1191,13 +1191,27 @@
         "side": true
       },
       {
-        "kind": "reel",
-        "section": 2,
-        "title": "3D for the redesign",
+        "kind": "frames",
+        "variant": "two",
+        "title": "Service center and About",
         "items": [
           {
             "shot": 4,
-            "title": "Mask and welding for the \"About\" block"
+            "title": "Service center: a 3D workshop of my own"
+          },
+          {
+            "shot": 5,
+            "title": "About: the welding mask"
+          }
+        ]
+      },
+      {
+        "kind": "reel",
+        "title": "3D for the site",
+        "items": [
+          {
+            "shot": 6,
+            "title": "Mask and welding for the About block"
           }
         ]
       }
@@ -1729,7 +1743,8 @@
       "did": [
         "A site on Tilda: standard blocks, Zero Block and custom code",
         "A dark blue palette with orange, catalog migration, \"About\" texts, reviews",
-        "2026 redesign: a new layout and a 3D model of a welding machine for the first screen"
+        "2026 redesign: a new layout and a 3D model of a welding machine for the first screen",
+        "2026: the NSK name on the site and a welding automation section"
       ],
       "result": "The two stores look different, while the catalog is organized the same way.",
       "role": "Design and build on Tilda, catalog migration and the \"About\" texts.",
@@ -1740,17 +1755,33 @@
         },
         {
           "v": "2026",
-          "l": "new layout"
+          "l": "became NSK"
         }
       ]
     },
     "blocks": [
       {
+        "kind": "frames",
+        "variant": "one",
+        "section": 2,
+        "title": "2026: the NSK site",
+        "items": [
+          {
+            "shot": 11,
+            "title": "The welding automation section"
+          },
+          {
+            "shot": 12,
+            "title": "Phone: home, catalog, automation"
+          }
+        ]
+      },
+      {
         "kind": "compare",
-        "section": 0,
-        "title": "Before and after",
+        "section": 1,
+        "title": "2025 site and the concept",
         "a": "2025 site",
-        "b": "2026 redesign",
+        "b": "2026 concept",
         "pairs": [
           {
             "a": 5,
@@ -1777,7 +1808,6 @@
       },
       {
         "kind": "reel",
-        "section": 1,
         "title": "3D for the first screen",
         "items": [
           {
@@ -2841,7 +2871,7 @@
         "A design system on variables and a Figma prototype",
         "Seven 3D scenes on the first screens: models, light and animation in Blender"
       ],
-      "result": "The layout is approved by the client, the prototype and 3D are done. Nika is building the site.",
+      "result": "The layout is approved by the client, the prototype and 3D are done.",
       "role": "The design, design system, prototype and 3D are mine. The site is being developed by Nika.",
       "process": [
         "First the whole desktop at 1440, then a round of fixes on feedback, and after that the mobile versions and the prototype."
@@ -2872,6 +2902,21 @@
             "title": "Headline on the left, model on the right"
           }
         ]
+      },
+      {
+        "kind": "compare",
+        "section": 5,
+        "title": "Before and after",
+        "a": "one-pager",
+        "b": "new design",
+        "pairs": [
+          {
+            "a": 17,
+            "b": 0,
+            "label": "first screen"
+          }
+        ],
+        "side": true
       },
       {
         "kind": "browse",
@@ -2958,12 +3003,27 @@
       },
       {
         "kind": "frames",
-        "variant": "narrow",
+        "variant": "one",
         "title": "Phone",
         "items": [
           {
             "shot": 13,
             "title": "Mobile home screens on their own component variants"
+          },
+          {
+            "shot": 18,
+            "title": "Moving off UPP, ERP and KA, support"
+          }
+        ]
+      },
+      {
+        "kind": "frames",
+        "variant": "one",
+        "title": "The 404 page",
+        "items": [
+          {
+            "shot": 19,
+            "title": "Even “page not found” has its own 3D scene"
           }
         ]
       },
@@ -2995,9 +3055,9 @@
       "did": [
         "Svarnoy 52: a film from the site layout, a service center illustration and the welding mask",
         "Svarprom NN: a model of the ATIG 210PAC machine for the first screen",
-        "Blender, Cycles and Remotion, at the resolution the site needs"
+        "All in Blender: lighting, materials and animation; the film is edited in Remotion"
       ],
-      "result": "Each store has its own scene.",
+      "result": "The mask and the workshop are on the Svarnoy 52 site.",
       "role": "The 3D, lighting, materials and the edit of the video are mine.",
       "nums": []
     },
@@ -3078,7 +3138,7 @@
         "items": [
           {
             "shot": 11,
-            "title": "Loop with an 8° sway"
+            "title": "The machine sways slightly"
           }
         ]
       }

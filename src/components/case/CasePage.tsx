@@ -47,7 +47,10 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
   const pace = paceOf(item, show)
   const chapters = (show?.blocks ?? []).map((b, i) => ({ id: chapterId(i), title: b.title }))
   // Разделы текста, ставшие пояснением к главам, в хвосте не повторяются
-  const used = (show?.blocks ?? []).flatMap((b) => (b.section === undefined ? [] : [b.section]))
+  // Только из тех глав, что выводятся: у кейса со сценой первую заменяет сцена, и её текст иначе пропал бы
+  const all = show?.blocks ?? []
+  const printed = !SCENES[slug] || WHOLE.has(slug) ? all : all.length > 1 ? all.slice(1) : []
+  const used = printed.flatMap((b) => (b.section === undefined ? [] : [b.section]))
   // Задача уже сказана в блоке «Коротко»
   if (show) {
     const task = t.case.brief.task.toLowerCase()

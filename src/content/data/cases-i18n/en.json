@@ -364,7 +364,7 @@
   "svarnoy52": {
     "title": "Svarnoy 52",
     "tagline": "store on Tilda",
-    "lead": "An online store for welding equipment in Nizhny Novgorod: design, a Tilda build with custom code and the whole catalog moved onto the site.",
+    "lead": "An online store for welding equipment in Nizhny Novgorod: design, a Tilda build with custom code and the whole catalog on the site. In 2026 I redesigned it, and the new version is live.",
     "client": "freelance · welding equipment",
     "sections": [
       {
@@ -376,24 +376,32 @@
       {
         "title": "what I did",
         "body": [
-          "The full cycle: structure, a Figma layout, graphics in Photoshop, the Tilda build. Where standard blocks fell short, I built with Zero Block and added code.",
-          "I exported the client’s product database and moved it onto the site, so the catalog holds the full range, thousands of items, with filters and product pages. Responsive layout, basic SEO, request forms."
+          "The full cycle: structure, a Figma layout, graphics in Photoshop, the Tilda build. Where standard blocks fell short, I built with Zero Block (Tilda’s free-form editor) and added code.",
+          "I exported the client’s product database and moved it onto the site: the whole catalog, hundreds of items, with filters and product pages. Responsive layout, basic SEO, request forms."
         ]
       },
       {
         "title": "2026 redesign",
         "body": [
-          "A new site layout in Figma: home, catalog, product page, about and contacts, for desktop and phone. It is a concept and has not been moved onto the site yet.",
-          "The gallery shows the new layouts first, then the 2025 site."
+          "I redid the home page, catalog, product page, service center and About, for desktop and phone. All of it is on the live site.",
+          "Product pages have a spec table, cut-out photos, lead time and delivery terms. The “Order” button carries the product name into the request."
+        ]
+      },
+      {
+        "title": "after launch",
+        "body": [
+          "I have maintained the site since February 2025: catalog edits, new sections, a monthly check. I set up order tracking in Tilda: stages, items and totals."
         ]
       }
     ],
     "captions": [
-      "2026 redesign: home.",
-      "2026 redesign: catalog.",
-      "2026 redesign: product page.",
-      "2026 redesign, phone: home, catalog, product.",
-      "2026 redesign: 3D scene for the About block, helmet and welding, loop.",
+      "2026 site: home.",
+      "2026 site: catalog with filters.",
+      "2026 site: product page with specs and delivery terms.",
+      "2026 site on a phone: home, catalog, product.",
+      "2026 site: service center with a 3D workshop scene.",
+      "2026 site: About page with the 3D welding mask.",
+      "3D scene for the About block: mask and welding, loop.",
       "2025 site: home.",
       "2025 site: catalog with filters.",
       "2025 site: phone: home, catalog, product.",
@@ -724,7 +732,7 @@
   "svarprom-nn": {
     "title": "Svarprom NN",
     "tagline": "second store on Tilda",
-    "lead": "A second site from the same client as Svarnoy 52: its own visual key, the same approach to the catalog.",
+    "lead": "A second site from the same client as Svarnoy 52: its own style, the same approach to the catalog. In 2026 it became the site of NSK, the Nizhny Novgorod Welding Company.",
     "client": "freelance · welding equipment",
     "sections": [
       {
@@ -737,8 +745,14 @@
       {
         "title": "2026 redesign",
         "body": [
-          "A new site layout in Figma: home, catalog, product page, about and contacts, for desktop and phone. It is a concept and has not been moved onto the site yet.",
-          "The gallery shows the new layouts first, then the 2025 site."
+          "A concept for a new site in Figma, desktop and phone: home, catalog, product page, About and contacts. It has not been moved onto the live site yet."
+        ]
+      },
+      {
+        "title": "Svarprom became NSK",
+        "body": [
+          "In December 2026 the company became the Nizhny Novgorod Welding Company. I changed the name and logo on the site and in the search tags.",
+          "I added a welding automation section: classic automation, robots and welding lines. It is on the live site."
         ]
       }
     ],
@@ -752,7 +766,10 @@
       "2025 site: catalog.",
       "2025 site: phone: home, catalog, about.",
       "2025 site: product page.",
-      "2025 site: about."
+      "2025 site: about.",
+      "NSK, 2026: the home page under the new name.",
+      "NSK, 2026: the welding automation section.",
+      "NSK on a phone: home, catalog, automation."
     ]
   },
   "art-school": {
@@ -1769,13 +1786,13 @@
   "prosoft": {
     "title": "PRO-SOFT",
     "tagline": "1C integrator site: design and 3D",
-    "lead": "A site for a 1C integrator: eight pages, mobile versions, a design system and seven 3D scenes on the first screens. Design and 3D are mine, the code is written by developer Nika.",
+    "lead": "A site for a 1C integrator: eight desktop pages, seven phone pages, a design system and seven 3D scenes on the first screens. Design and 3D are mine.",
     "client": "freelance · 1C integrator",
     "sections": [
       {
         "title": "task",
         "body": [
-          "The company had two one-pagers on Tilda. They are being merged into one site about 1C only: moving off UPP, ERP and KA rollout, custom work, support. Its clients are manufacturers and retailers with 50 people or more. A visitor has to see within a minute which of the four jobs is theirs, what happens at each stage and what they pay for, then request a diagnostic."
+          "The company had two one-pagers on Tilda. They are being merged into one site about 1C only: moving off the old 1C:UPP product, rolling out 1C:ERP and Complex Automation (KA), custom work and support. Its clients are manufacturers and retailers with 50 people or more. A visitor has to see within a minute which of the four jobs is theirs, what happens at each stage and what they pay for, then request a diagnostic."
         ]
       },
       {
@@ -1794,13 +1811,19 @@
       {
         "title": "system",
         "body": [
-          "A design system on variables: color and type tokens, components, a separate page of tools. The palette comes from the company: blue, dark blue for dark sections, orange as the second accent. Onest for text, IBM Plex Mono for numbers and dates. A grid with no fractions: margins 64, content 1312, rhythm between blocks 96. Mobile screens use their own component variants, not desktop overrides."
+          "A design system: colors, type and components in one place, so pages look alike and are quick to assemble. The company palette: blue, navy for dark blocks and orange as the accent. Onest for text, the monospaced IBM Plex Mono for numbers and dates. Phone screens are built for the phone, not shrunk from the desktop."
         ]
       },
       {
         "title": "who did what",
         "body": [
           "Design, the design system, the Figma prototype and the 3D scenes are mine. Nika runs the research and builds the site on Next.js and Payload. The layout is approved, the site is in development, data in the samples is illustrative."
+        ]
+      },
+      {
+        "title": "before and after",
+        "body": [
+          "The company used to have two one-pagers on Tilda. The new site is one and about 1C only: the first screen shows what you pay for and where to start."
         ]
       }
     ],
@@ -1821,7 +1844,10 @@
       "Phone: mobile screens of the home page.",
       "Color: semantic tokens.",
       "Buttons and their states.",
-      "Scenario card."
+      "Scenario card.",
+      "Before: the company’s one-pager on Tilda.",
+      "Phone: moving off UPP, ERP and KA, support.",
+      "The 404 page with its own 3D scene."
     ]
   },
   "svarka-3d": {
@@ -1851,7 +1877,7 @@
       {
         "title": "Svarprom NN",
         "body": [
-          "For the first screen of Svarprom NN I built an ATIG 210PAC machine in Blender from photos in the store's catalog. Three-quarter view, an 8° sway around the vertical axis, light on the display and a glint along the edges. The background is transparent."
+          "For the first screen of Svarprom NN I built an ATIG 210PAC machine in Blender from photos in the store's catalog. Three-quarter view, the machine sways slightly, light on the display and a glint along the edges. The background is transparent."
         ]
       }
     ],
