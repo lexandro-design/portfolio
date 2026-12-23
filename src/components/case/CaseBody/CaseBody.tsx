@@ -13,13 +13,14 @@ type Props = {
   t: Dict['case']
   /** Разделы, которые уже стоят пояснением в главах раскрытия — здесь не повторяются */
   used: number[]
+  gallery: boolean
 }
 
 /**
  * Хвост кейса после глав: схема «как работает», разделы текста, которым
  * не нашлось демо, и все экраны лентой — для тех, кто хочет рассмотреть
  */
-export function CaseBody({ item, t, used }: Props) {
+export function CaseBody({ item, t, used, gallery }: Props) {
   const rest = item.sections.filter((_, i) => !used.includes(i))
   return (
     <>
@@ -57,7 +58,7 @@ export function CaseBody({ item, t, used }: Props) {
         </section>
       )}
 
-      {item.shots.length > 0 && (
+      {gallery && item.shots.length > 0 && (
         <section className={styles.section}>
           <div className="container">
             <Reveal className={styles.galleryHead}>

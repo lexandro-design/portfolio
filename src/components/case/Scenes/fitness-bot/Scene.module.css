@@ -587,3 +587,10 @@
     transition: none;
   }
 }
+
+/* Заливка нужна только подписям при прокрутке на узком; на металле и в космосе это пятно поверх фона */
+@media (min-width: 1024px) {
+  :global(:is([data-theme='steel'], [data-theme='space'])) :is(.corner, .lab) {
+    background: transparent;
+  }
+}

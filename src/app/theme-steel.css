@@ -45,6 +45,11 @@
   --case-color: #14171a !important;
 }
 
+/* Кейс без своего цвета брал сигнальный оранжевый */
+[data-theme='steel'] [data-case] {
+  --case-color: #14171a;
+}
+
 /* Плеер и живые карточки тоже без цвета: на листе акцент только чёрный */
 [data-theme='steel'] :is([data-screen], [data-variant]) {
   --case-color: #14171a;

@@ -94,7 +94,7 @@ export const AI_UI: Record<'ru' | 'en', {
         name: 'Хайку',
         tag: 'голосовой помощник',
         what: 'Голосом включает свет и ставит таймеры, узнаёт, кто из жильцов говорит. Звук разбирает домашний компьютер, разговоры хранятся дома.',
-        who: 'Дому, где умная колонка отвечает медленно, а разговоры не хочется отдавать на чужие серверы.',
+        who: 'Дому, где умная колонка отвечает медленно и ничего не помнит.',
         figs: [{ v: '0,36\u00a0с', l: 'от конца фразы до решения, медиана 146 команд' }],
       },
       leads: {
@@ -153,7 +153,7 @@ export const AI_UI: Record<'ru' | 'en', {
         name: 'Haiku',
         tag: 'voice assistant',
         what: 'Turns on the lights and sets timers by voice and knows which resident is speaking. Audio is processed on the home computer and conversations stay at home.',
-        who: 'A home where the smart speaker is slow and conversations should not go to someone else’s servers.',
+        who: 'A home where the smart speaker is slow and remembers nothing.',
         figs: [{ v: '0.36\u00a0s', l: 'from the end of a phrase to a decision, median of 146 commands' }],
       },
       leads: {

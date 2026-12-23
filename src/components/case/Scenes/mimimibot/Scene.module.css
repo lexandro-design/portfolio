@@ -439,3 +439,13 @@
     transition: none;
   }
 }
+
+/* На светлом листе чёрная сцена читается дырой: оформлена как окно */
+:global(:is([data-theme='light'], [data-theme='calm'], [data-theme='steel'])) .stage {
+  border-radius: 20px;
+  box-shadow: 0 30px 60px -36px rgb(0 0 0 / 0.6);
+}
+
+:global(:is([data-theme='light'], [data-theme='calm'], [data-theme='steel'])) .view {
+  border-radius: inherit;
+}

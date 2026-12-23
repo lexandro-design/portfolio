@@ -278,6 +278,11 @@
   opacity: 0.6;
 }
 
+/* На металле 0.6 читается как выключенная кнопка */
+:global([data-theme='steel']) .secondary:not([href]) {
+  opacity: 0.85;
+}
+
 .secondary {
   border: 1px solid var(--border-hair);
   color: var(--fg-primary);

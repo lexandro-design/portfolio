@@ -23,7 +23,7 @@
   overflow: hidden;
   border: 1px solid transparent;
   text-align: start;
-  color: var(--fg-tertiary);
+  color: var(--fg-secondary);
   cursor: pointer;
   transition:
     color var(--dur-base),
@@ -142,7 +142,7 @@
   .text span,
   .step[aria-pressed='true'] .text span {
     max-block-size: none;
-    opacity: 0.6;
+    opacity: 0.85;
   }
 
   .step[aria-pressed='true'] .text span {

@@ -147,3 +147,8 @@
     display: none;
   }
 }
+
+/* На металле тонкий моно в меню бледный */
+:global([data-theme='steel']) .nav {
+  --fg-secondary: #0c0e10;
+}

@@ -18,7 +18,7 @@
     "tags": [{"k": "drawing embedding", "v": "image vector"}, {"k": "search", "v": "among the teacher's references"}],
     "match": {
       "title": "closest reference",
-      "vector": "embedding similarity",
+      "vector": "similarity",
       "meta": "reference caption", "sim": "0.87", "note": "to the review"
     },
     "score": {
@@ -57,7 +57,7 @@
     },
     "steps": [
       {
-        "cap": "The student sends a drawing photo; the bot computes its embedding.",
+        "cap": "The student sends a drawing photo; the bot prepares it for comparison.",
         "log": "drawing embedding ready"
       },
       {
@@ -450,7 +450,7 @@
         "cap": "BAR BAR BAR came up. The bot waits for the animation to end, 3-4 seconds, and replies. This is olya's first luck of the day in this chat."
       },
       {
-        "cap": "The dart misses the bullseye: silence. The bot doesn't reply to a loss, the branch just ends."
+        "cap": "The dart misses the bullseye: silence. The bot doesn't reply to a loss."
       },
       {
         "cap": "Second luck of the day. The counter in the database went up, and the reply says how many are left until the prize."
@@ -893,7 +893,7 @@
         ]
       },
       {
-        "cap": "Two windows, one parser: intent decides the route.",
+        "cap": "Two windows, one parser: the meaning of the question picks the route.",
         "log": "",
         "lead": "",
         "who": "both",
@@ -1047,23 +1047,23 @@
     "steps": [
       {
         "cap": "A letter arrives, Bitrix24 opens a deal, the model names the type.",
-        "log": "webhook: new deal from email → type and \"processed\" flag"
+        "log": "new deal from email → type and \"processed\" mark"
       },
       {
         "cap": "An invoice from an outside company: type \"supplier\".",
-        "log": "in the deal: type field and \"processed\" flag"
+        "log": "in the deal: type and \"processed\" mark"
       },
       {
         "cap": "Not about buying, not from a supplier: spam, deal to rejection.",
-        "log": "in the deal: rejection stage, no flag"
+        "log": "in the deal: rejection stage, no mark"
       },
       {
-        "cap": "A customer gets the mark again: type and flag in the deal.",
+        "cap": "A customer again: the type and the mark are in the deal.",
         "log": "in the deal: type field and \"processed\" flag"
       },
       {
         "cap": "Managers open ready deals; spam is already in rejection.",
-        "log": "type field and flag in the deal, spam to rejection"
+        "log": "type and mark in the deal, spam to rejection"
       }
     ],
     "letters": [
@@ -1207,8 +1207,8 @@
     ],
     "tags": {
       "skip": "not taken",
-      "same": "md5 matches, skipped",
-      "changed": "md5 changed",
+      "same": "unchanged, skipped",
+      "changed": "file changed",
       "new": "new file"
     },
     "wait": "waiting",
@@ -1221,7 +1221,7 @@
         "cap": "Each chunk gets a vector and lands in the database, the counter grows."
       },
       {
-        "cap": "A new file goes through the pipeline on its own, old ones are checked by md5 and skipped."
+        "cap": "A new file goes through the pipeline on its own, and unchanged ones are skipped."
       },
       {
         "cap": "The file changed: old chunks go, and it goes through the whole pipeline again."
@@ -1365,7 +1365,7 @@
         "log": "delivering the result: one shot per tap"
       },
       {
-        "cap": "Then model choice: LITE or PRO.",
+        "cap": "Then the paid modes: Pinterest has two models, LITE and PRO.",
         "log": "tokens are deducted atomically, returned on failure"
       }
     ]
@@ -1661,12 +1661,12 @@
         "rows": [
           [
             "file A",
-            "same MD5",
+            "unchanged",
             "skipped"
           ],
           [
             "file B",
-            "different MD5",
+            "changed",
             "replaced"
           ],
           [
@@ -1713,7 +1713,7 @@
         "log": "chat with the manager, summary saved"
       },
       {
-        "cap": "At night the bot checks files by MD5 and products against the table.",
+        "cap": "At night the bot finds changed files and updates products from the table.",
         "log": "scheduled sync"
       }
     ]
@@ -2576,7 +2576,7 @@
       ]
     },
     "memory": {
-      "title": "Marks in the repository",
+      "title": "The bot’s memory",
       "sub": "what has already been sent",
       "dup": "{n} more checks, 0 repeats",
       "rows": [
@@ -2691,12 +2691,12 @@
     },
     "hud": {
       "title": "Widgets",
-      "text": "Four widgets from the component set. Each one draws when it enters the view: the load curve from left to right, the time ring clockwise from the zero mark, the cells column by column, the route station by station. Colors follow the theme picked above.",
+      "text": "Four widgets from the component set. Each one draws itself when it enters the view. Colors change with the theme picked above.",
       "note": "Widget labels are in English in the design. The Russian ones follow the glossary of the Russian version"
     },
     "flow": {
       "title": "Screens and transitions",
-      "text": "Twelve prototype screens with its click map: a shift block opens the task, a route station leads to the desk, a log line opens the log, the manual contents scroll to a chapter. Screens change with a 300 ms dissolve. A click outside highlights the active areas.",
+      "text": "Twelve prototype screens you can click through: a shift block opens the task, a route station leads to the desk, a log line opens the log, the manual contents scroll to a chapter. A click outside highlights the active areas.",
       "note": "Design frames in the main theme. Sign-off and Manual stay on paper in any theme",
       "label": "RELAY/DESK prototype screens",
       "back": "Back",
@@ -2783,7 +2783,7 @@
         {
           "k": "bid",
           "t": "In 3 minutes",
-          "n": "median 2.9 min from publication"
+          "n": "usually 2.9 min from publication"
         },
         {
           "k": "picked",
@@ -2803,7 +2803,7 @@
         {
           "k": "delivered",
           "t": "Delivered",
-          "n": "median 20 h from the pick"
+          "n": "usually 20 h from the pick"
         }
       ]
     },
@@ -2821,13 +2821,13 @@
     "steps": [
       "The agent polls the feed every 30–60 seconds and sees every new order.",
       "Rules without the model cut what can’t be done or done in time: 83% of the feed never reaches the model.",
-      "The model decides whether to take it and reads attachments when needed. The bid goes out in 2.9 minutes (median).",
+      "The model decides whether to take it and reads attachments when needed. A bid usually goes out in 2.9 minutes.",
       "The order is won: the agent builds a folder with the brief and attachments and hands it to the agent office.",
       "The maker does the work, the checker reviews it against a checklist and sends it back for fixes.",
-      "Only what a person approved goes out: the message and file are delivered on their button."
+      "A person delivers the finished work: the message and file go out on their button."
     ],
     "rules": [
-      "to the client only after “Yes”",
+      "a reply to the client only after “Yes”",
       "money and disputes go to a person",
       "pause and stop with one button",
       "$0.04 of model per bid"

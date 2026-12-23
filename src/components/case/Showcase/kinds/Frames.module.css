@@ -57,7 +57,8 @@
 :global([data-scene='prosoft']) .root[data-variant='one'] .item:nth-child(even) .media {
   max-inline-size: none !important;
   padding: clamp(16px, 5vw, 72px);
-  background: color-mix(in oklab, var(--case-color) 62%, #04102b);
+  /* фирменный синий клиента: на металле цвет кейса графитовый, поле становилось чёрным */
+  background: #0a347e;
 }
 
 /* Лист спрайтов: на плашке, в родном размере по центру */
@@ -152,15 +153,15 @@
     pointer-events: none;
   }
 
-  /* У широких скринов значок стоит под кадром, в строке подписи: поверх кадра он закрывал текст макета */
-  .root:not([data-variant='phones'], [data-variant='phones-2'], [data-variant='phones-3']) .media::after {
+  /* Значок стоит под кадром, в строке подписи: поверх кадра он закрывал текст макета и нижнее меню */
+  .root .media::after {
     inset-block: calc(100% + 6px) auto;
     inset-inline-end: 0;
   }
 
-  .root:not([data-variant='phones'], [data-variant='phones-2'], [data-variant='phones-3']) .cap {
+  .root .cap {
     padding-inline-end: 36px;
-    min-block-size: 24px;
+    min-block-size: 28px;
   }
 }
 

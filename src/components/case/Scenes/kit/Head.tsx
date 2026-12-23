@@ -5,6 +5,7 @@ import { Arrow } from '@/components/ui/Arrow'
 import { ClientLogo } from '@/components/ui/ClientLogo'
 import { getStage } from '@/content/stage'
 import { HeroStage } from '@/components/case/HeroStage'
+import { nobr } from '@/components/ui/Nobr'
 import type { SceneProps } from '../types'
 import { Mine } from '@/components/case/CaseHero/CaseHero'
 import hero from '@/components/case/CaseHero/CaseHero.module.css'
@@ -43,8 +44,8 @@ export function Meta({ item, meta, className }: Pick<SceneProps, 'item' | 'meta'
 export function Title({ item, className }: Pick<SceneProps, 'item'> & { className?: string }) {
   return (
     <h1 className={[hero.title, className].filter(Boolean).join(' ')}>
-      {item.title}
-      <span className={hero.tagline}>{item.tagline}</span>
+      {nobr(item.title)}
+      <span className={hero.tagline}>{nobr(item.tagline)}</span>
     </h1>
   )
 }

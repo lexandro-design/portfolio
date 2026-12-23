@@ -58,8 +58,9 @@ export function Brief({ brief, t }: { brief: Data | null; t: Dict['case']['brief
             )}
           </Reveal>
         )}
-        {brief.nums.length > 0 && (
-          <Reveal className={brief.nums.length === 1 ? `${styles.nums} ${styles.one}` : styles.nums} delay={120}>
+        {/* Одна крупная цифра выглядит заглушкой: ряд цифр ставим от двух */}
+        {brief.nums.length > 1 && (
+          <Reveal className={styles.nums} delay={120}>
             {brief.nums.map((n) => (
               <div key={n.l} className={styles.num}>
                 <CountUp value={n.v} className={styles.v} />
