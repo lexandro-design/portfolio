@@ -191,4 +191,6 @@ img[data-variant='dark'],
 /* Мелкий текст цветом кейса на светлом фоне: цвет кейса сам по себе там не читается (янтарь на бумаге 1,9), берём его темнее */
 :is([data-theme='light'], [data-theme='calm']) [data-case] {
   --case-ink: color-mix(in oklab, var(--case-color) 55%, var(--fg-primary));
+  /* Заливка под белой буквой: аватарка и нажатая кнопка в чате */
+  --case-fill: color-mix(in oklab, var(--case-color) 74%, var(--fg-primary));
 }
