@@ -152,3 +152,15 @@
     transform: scaleX(1);
   }
 }
+
+/* Копия панели на телефоне: внизу экрана, под шапкой и меню по слоям */
+.float {
+  position: fixed;
+  inset-inline: 12px;
+  inset-block-end: calc(12px + env(safe-area-inset-bottom));
+  z-index: 8;
+  padding: 6px;
+  border: 1px solid var(--border-hair);
+  background-color: var(--bg-base);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+}
