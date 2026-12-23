@@ -22,8 +22,20 @@
   gap: var(--space-xl) var(--space-lg);
 }
 
+/* Один раздел: заголовок слева, текст справа, без пустой трети */
 .story[data-count='1'] {
-  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1024px) {
+  .story[data-count='1'] .part {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--space-lg);
+  }
+
+  .story[data-count='1'] .body {
+    max-inline-size: 68ch;
+  }
 }
 
 .story[data-count='2'] {
@@ -203,8 +215,15 @@
     inline-size: min(calc(220px * var(--ratio)), 78vw);
   }
 
+  /* Высота по пропорции: при фиксированной вокруг широкого кадра оставались тёмные поля */
   .image {
+    block-size: auto;
+    aspect-ratio: var(--ratio);
+  }
+
+  .figure[data-tall] .image {
     block-size: 220px;
+    aspect-ratio: auto;
   }
 
   .filmNav {

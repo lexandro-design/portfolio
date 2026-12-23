@@ -1,7 +1,7 @@
 'use client'
 
 import type { SceneProps } from '../types'
-import { Brief, Cap, Chat, Controls, Dots, Facts, Keys, Lead, Mono, Msg, Note, Progress, Reveal, Sys, Top, Typing, usePlayFrom } from '../kit'
+import { Brief, Cap, Chat, Controls, Dots, Facts, Keys, Mono, Msg, Note, Progress, Reveal, Sys, Top, Typing, usePlayFrom } from '../kit'
 import { Dart, Die, Slot } from './Stickers'
 import { usePhase, useRise } from './timers'
 import scene from '../Scene.module.css'
@@ -224,7 +224,6 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
         </div>
 
         <Reveal className={styles.intro}>
-          <Lead item={item} />
           <Facts facts={facts} className={styles.facts} />
         </Reveal>
       </div>

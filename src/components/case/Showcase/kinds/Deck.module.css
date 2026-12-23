@@ -78,8 +78,9 @@
 }
 
 @media (max-width: 767px) {
+  /* На узком экране веер едва виден: отдаём ширину самому кадру */
   .stack {
-    margin-inline-end: 12%;
+    margin-inline-end: 5%;
   }
 
   .caption {

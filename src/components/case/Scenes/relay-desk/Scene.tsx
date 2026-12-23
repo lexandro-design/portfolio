@@ -3,7 +3,7 @@
 import '@fontsource-variable/geist-mono'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import type { SceneProps } from '../types'
-import { Brief, Facts, Lead, Note, Reveal, Top, useInView, useReduced } from '../kit'
+import { Brief, Facts, Note, Reveal, Top, useInView, useReduced } from '../kit'
 import scene from '../Scene.module.css'
 import styles from './Scene.module.css'
 import extra from './Extra.module.css'
@@ -422,7 +422,6 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
       <div className="container">
         <Note className={styles.note}>{d.note}</Note>
         <Reveal className={styles.intro}>
-          <Lead item={item} />
           <Facts facts={facts} className={styles.caseFacts} />
         </Reveal>
       </div>

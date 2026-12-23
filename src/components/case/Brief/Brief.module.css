@@ -75,7 +75,7 @@
   line-height: 1.55;
 }
 
-/* Роль и ход работы: вторая строка той же таблицы. Левая колонка стоит под задачей */
+/* Ход работы: вторая строка той же таблицы */
 .more {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
@@ -89,12 +89,6 @@
 
 .wide {
   padding-inline-end: 0;
-}
-
-.role {
-  max-inline-size: 64ch;
-  font-size: var(--type-body);
-  line-height: 1.55;
 }
 
 .process {
@@ -246,9 +240,3 @@
 }
 
 /* На телефоне роль уже стоит в шапке под лидом (CaseHero) */
-@media (max-width: 767px) {
-  .mine,
-  .more:has(> .mine:only-child) {
-    display: none;
-  }
-}

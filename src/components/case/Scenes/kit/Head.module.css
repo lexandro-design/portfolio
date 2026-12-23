@@ -47,19 +47,8 @@
   }
 }
 
-/* Лид сразу под заголовком только на телефоне, на широком он стоит под сценой */
+/* Вступление сразу под заголовком: это первое, что читают */
 p.under {
   margin-block-start: var(--space-md);
-}
-
-@media (min-width: 768px) {
-  p.under {
-    display: none;
-  }
-}
-
-@media (max-width: 767px) {
-  .later.later {
-    display: none;
-  }
+  max-inline-size: 64ch;
 }

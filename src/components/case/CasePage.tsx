@@ -33,7 +33,7 @@ const SAID: Record<string, number[]> = {
 }
 
 /** Кадров мало и все уже стоят в главах: лента «Все экраны» повторила бы их второй раз */
-const NO_GALLERY = new Set(['tetrasis', 'osq', 'ubiray-rf', 'lotus', 'reckon', 'prof-study'])
+const NO_GALLERY = new Set(['tetrasis', 'osq', 'ubiray-rf', 'lotus', 'reckon', 'prof-study', 'garden-td', 'meeting-rooms'])
 
 /** Сцены, которые не заменяют первую главу: показ под ними идёт целиком */
 const WHOLE = new Set(['relay-desk'])
