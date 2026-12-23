@@ -44,6 +44,7 @@
     "search": "搜索与命令"
   },
   "hero": {
+    "label": "开始",
     "metaLeft": [
       "LEXANDRO · 圣彼得堡 · 远程",
       "ux/ui · 设计系统 · 网站"
@@ -473,6 +474,8 @@
     "place": "Alexey Sveshnikov · 圣彼得堡"
   },
   "case": {
+    "num": "案例",
+    "prevCase": "上一个案例",
     "back": "全部案例",
     "cta": "聊聊您的项目？",
     "facts": {

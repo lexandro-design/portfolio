@@ -44,6 +44,7 @@
     "search": "Search and commands"
   },
   "hero": {
+    "label": "intro",
     "metaLeft": [
       "LEXANDRO · saint petersburg · remote",
       "ux/ui · design systems · websites"
@@ -473,6 +474,8 @@
     "place": "Alexey Sveshnikov · saint petersburg"
   },
   "case": {
+    "num": "case",
+    "prevCase": "previous case",
     "back": "all work",
     "cta": "Let’s talk about your project",
     "facts": {

@@ -94,7 +94,7 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
 
           <div className={styles.meta}>
             <span>
-              case {pad(index)} / {pad(total)} · {item.label}
+              {t.num} {pad(index)} / {pad(total)} · {item.label}
             </span>
             <span className={styles.metaEnd}>
               {item.logo && <ClientLogo logo={item.logo} label={item.client} className={styles.logo} />}

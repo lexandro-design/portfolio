@@ -90,7 +90,7 @@ export function Hero({ t, calm, locale, works }: Props) {
       </ul>
 
       <div className={styles.foot}>
-        <span>01 / {String(SECTION_COUNT).padStart(2, '0')} · intro</span>
+        <span>01 / {String(SECTION_COUNT).padStart(2, '0')} · {t.label}</span>
         <a href="#works" className={styles.scroll}>
           {t.scroll}
           <span aria-hidden="true">↓</span>
