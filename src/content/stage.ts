@@ -56,7 +56,7 @@ const STAGES: Record<string, Stage> = {
     },
   },
   otrx: { world: { src: '/cases/otrx/3d', color: '#1560c0', focus: 0.55, cut: true } },
-  'meeting-rooms': { world: { src: '/cases/meeting-rooms/3d', color: '#4d8fd6', focus: 0.5, wide: 55, cut: true } },
+  'meeting-rooms': { world: { src: '/cases/meeting-rooms/3d', color: '#4d8fd6', focus: 0.5, wide: 52, cut: true } },
   saldo: { world: { src: '/cases/saldo/3d', color: '#0f9b67', focus: 0.5, wide: 64, cut: true } },
   'pix-bi': { world: { src: '/cases/pix-bi/3d', color: '#5b3fd6', focus: 0.5, wide: 62, cut: true } },
   'vacation-plan': { world: { src: '/cases/vacation-plan/3d', color: '#f0a93a', focus: 0.5, wide: 60, cut: true } },
@@ -70,7 +70,7 @@ const STAGES: Record<string, Stage> = {
   'tg-assistant': { world: { src: '/cases/tg-assistant/3d', color: '#2f6fc8', focus: 0.5, cut: true } },
   haiku: { world: { src: '/cases/haiku/3d', color: '#8d74f0', focus: 0.5, cut: true } },
   'ai-office': { world: { src: '/cases/ai-office/3d', color: '#1b8fa3', focus: 0.5, wide: 62, cut: true } },
-  'channel-pipeline': { world: { src: '/cases/channel-pipeline/3d', color: '#f59a1c', focus: 0.5, cut: true, scrub: { tap: 2.37, stops: [3.18, 3.82, 4.47, 5.13, 5.85, 1.17, 2.2] } } },
+  'channel-pipeline': { world: { src: '/cases/channel-pipeline/3d', color: '#f59a1c', focus: 0.5, cut: true } },
   'prof-study': { world: { src: '/cases/prof-study/3d', color: '#1b62c4', focus: 0.5, cut: true } },
   'svarka-3d': { world: { src: '/cases/svarka-3d/3d', color: '#e07b1f', focus: 0.5, cut: true } },
   'resort-bot': { world: { src: '/cases/resort-bot/3d', color: '#f2a07a', focus: 0.5, wide: 58, cut: true } },
@@ -89,6 +89,7 @@ const STAGES: Record<string, Stage> = {
   'ai-console': { world: { src: '/cases/ai-console/3d', color: '#f2a63b', focus: 0.5, cut: true } },
   'call-recorder': { world: { src: '/cases/call-recorder/3d', color: '#b0306f', focus: 0.5, wide: 57, cut: true } },
   'art-school': { world: { src: '/cases/art-school/3d', color: '#e9654a', focus: 0.5, wide: 62, cut: true } },
+  'team-reports': { world: { src: '/cases/team-reports/3d', color: '#c99a4a', focus: 0.5, cut: true } },
   'garden-td': { model: { src: '/cases/garden-td/3d/zmey.bin', poster: '/cases/garden-td/3d/zmey.webp' } },
 }
 
