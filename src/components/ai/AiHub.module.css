@@ -97,7 +97,7 @@
 }
 
 .cardN {
-  color: var(--case-accent);
+  color: var(--case-ink, var(--case-accent));
 }
 
 .cardTitle {
@@ -152,7 +152,7 @@
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: var(--case-accent);
+  color: var(--case-ink, var(--case-accent));
 }
 
 .fig span {
@@ -288,7 +288,7 @@
   font-family: var(--font-mono);
   font-size: var(--type-mono-sm);
   letter-spacing: 0.08em;
-  color: var(--case-accent);
+  color: var(--case-ink, var(--case-accent));
 }
 
 .seriesName {
@@ -307,7 +307,7 @@
 }
 
 .seriesItem[aria-current] .seriesTag {
-  color: var(--case-accent);
+  color: var(--case-ink, var(--case-accent));
 }
 
 /* ---------- Планшет и телефон ---------- */

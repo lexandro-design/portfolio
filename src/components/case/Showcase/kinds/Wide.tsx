@@ -22,6 +22,8 @@ export function Wide({ shot }: { shot: Shot }) {
             loading="lazy"
             decoding="async"
             data-zoom
+            role="button"
+            tabIndex={0}
           />
         </div>
       </div>

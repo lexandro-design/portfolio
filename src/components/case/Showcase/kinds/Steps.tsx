@@ -67,6 +67,8 @@ export function Steps({ steps, shots }: Props) {
               loading="lazy"
               decoding="async"
               data-zoom
+              role="button"
+              tabIndex={k === i ? 0 : -1}
             />
           )
         })}

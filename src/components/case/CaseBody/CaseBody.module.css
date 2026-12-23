@@ -117,6 +117,16 @@
     transform var(--dur-slow) var(--ease-out-expo);
 }
 
+/* Длинная страница по пропорции выходила полоской 65 px: ширина читаемая, в кадре её верх */
+.figure[data-tall] {
+  inline-size: 200px;
+}
+
+.figure[data-tall] .image {
+  object-fit: cover;
+  object-position: top;
+}
+
 .image:hover {
   border-color: var(--border-hover);
   transform: translateY(-3px);

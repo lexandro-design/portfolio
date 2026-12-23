@@ -49,6 +49,7 @@ export function LangSwitch({ locale, rest, label }: Props) {
               <Link
                 href={localePath(l, rest.startsWith('/ai') && !hasAi(l) ? '/' : rest)}
                 hrefLang={l}
+                scroll={rest.startsWith('/ai') && !hasAi(l)}
                 lang={l}
                 className={styles.item}
                 aria-current={l === locale ? 'true' : undefined}

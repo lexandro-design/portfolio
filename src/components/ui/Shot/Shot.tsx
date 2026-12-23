@@ -71,6 +71,8 @@ function Single({ shot, className, eager, zoom, screen }: Props & { screen?: 'wi
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       data-zoom={zoom || undefined}
+      role={zoom ? 'button' : undefined}
+      tabIndex={zoom ? 0 : undefined}
       data-variant={variant}
       data-screen={screen}
     />

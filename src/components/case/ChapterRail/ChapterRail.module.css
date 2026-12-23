@@ -86,7 +86,7 @@
 }
 
 .rail li[data-active] .n {
-  color: var(--case-accent);
+  color: var(--case-ink, var(--case-accent));
 }
 
 /* На узких экранах рельс наезжал бы на демо */

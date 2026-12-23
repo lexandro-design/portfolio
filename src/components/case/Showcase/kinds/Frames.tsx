@@ -34,6 +34,8 @@ export function Frames({ block, shots }: Props) {
                   loading="lazy"
                   decoding="async"
                   data-zoom
+                  role="button"
+                  tabIndex={0}
                 />
               </div>
               <figcaption className={styles.cap}>

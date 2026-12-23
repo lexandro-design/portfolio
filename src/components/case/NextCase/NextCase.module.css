@@ -37,7 +37,9 @@
   letter-spacing: -0.04em;
 }
 
+/* Название и суть двумя строками, как в шапке кейса */
 .tagline {
+  display: block;
   color: var(--fg-secondary);
 }
 
@@ -70,14 +72,9 @@
 
   /* Название крупно, подпись своей строкой: одной фразой выходило пять строк */
   .tagline {
-    display: block;
     margin-block-start: var(--space-xs);
     font-size: var(--type-body-lg);
     line-height: 1.4;
     letter-spacing: 0;
-  }
-
-  .dot {
-    display: none;
   }
 }
