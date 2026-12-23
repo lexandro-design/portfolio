@@ -5,7 +5,7 @@
     "client": "Parfumeria.by · e-commerce, Belarus",
     "sections": [
       {
-        "title": "the task",
+        "title": "task",
         "body": [
           "The store needed a new design for the whole site: from the home page and catalog to the cart, checkout and account. Most people shop from their phones, so the mobile version is worked out in as much detail as desktop."
         ]
@@ -145,7 +145,7 @@
       {
         "title": "a platform, not a bot",
         "body": [
-          "All content lives in the database: shots and prompts, texts, buttons, pricing. The owner changes them in tables and rebuilds the bot for a new niche without touching code."
+          "All content lives in the database: shots, texts, buttons, pricing. The owner changes them in tables and rebuilds the bot for a new niche without touching code."
         ]
       },
       {
@@ -182,7 +182,7 @@
     "client": "Engineering holding · internal product",
     "sections": [
       {
-        "title": "the task",
+        "title": "task",
         "body": [
           "The module checks OTRX cost estimate files and is built into the corporate document management system. It needed an admin panel: a separate web app where checks are run and rules are configured."
         ]
@@ -224,7 +224,7 @@
     "client": "freelance · FoodMarket, food distribution",
     "sections": [
       {
-        "title": "the task",
+        "title": "task",
         "body": [
           "Clients wait for a reply in chat, the warehouse searches a large catalog by hand, managers spend time checking clients and creating deals."
         ]
@@ -279,7 +279,7 @@
     "client": "Max Engineering Group",
     "sections": [
       {
-        "title": "the task",
+        "title": "task",
         "body": [
           "A website to the client’s spec on real content: section texts, a services deck, ISO and GOST certificates, reviews, including ones from international customers."
         ]
@@ -312,7 +312,7 @@
     "client": "EnterSales · OSQ Group, food packaging",
     "sections": [
       {
-        "title": "the task",
+        "title": "task",
         "body": [
           "OSQ was launching OctoBox, an eight-sided container made of cellulose board. They needed a page that shows the product through scroll animation rather than a wall of text. Along the way we refreshed the home page and built a portal for wholesale clients."
         ]
@@ -327,7 +327,6 @@
     ],
     "captions": [
       "Home with the news feed.",
-      "OctoBox promo page.",
       "Portal: dashboard.",
       "Portal: catalog.",
       "Packaging for HoReCa.",
@@ -343,7 +342,7 @@
     "client": "Engineering holding · legal translation",
     "sections": [
       {
-        "title": "the task",
+        "title": "task",
         "body": [
           "Translators work with contracts and regulations. They needed an interface where a translation relies on glossaries and a library of regulatory documents from the start, and scans are recognized automatically."
         ]
@@ -354,18 +353,11 @@
           "A chat interface. Paste text or upload a document, get a translation and refine it in plain words, like “make it more formal”. The source language is detected automatically, you only pick the target one. Alternative translations are one click away.",
           "Two roles: an admin works with translation, history and settings, a linguist with translation and history."
         ]
-      },
-      {
-        "title": "the principle",
-        "body": [
-          "Every interface element has to rest on a specific requirement in the spec. That is why I removed the dashboard and manual project selection."
-        ]
       }
     ],
     "captions": [
       "Start screen.",
-      "Translating a contract and refining it in chat.",
-      "The whole Figma file."
+      "Translating a contract and refining it in chat."
     ],
     "note": "All screenshots use demo data."
   },
@@ -376,7 +368,7 @@
     "client": "freelance · welding equipment",
     "sections": [
       {
-        "title": "the task",
+        "title": "task",
         "body": [
           "The company needed a store holding its whole range, not just a couple of showcases. Later the same client came back for a second site, Svarprom NN."
         ]
@@ -416,7 +408,7 @@
     "client": "EnterSales · OSQ Group, food packaging",
     "sections": [
       {
-        "title": "the task",
+        "title": "task",
         "body": [
           "First-line sales took a lot of the managers’ time: first you have to understand what the client packs, and only then pick the packaging."
         ]
@@ -491,7 +483,7 @@
     "client": "EnterSales · Ubiray.rf, cleaning marketplace",
     "sections": [
       {
-        "title": "the task",
+        "title": "task",
         "body": [
           "The marketplace was adding a business community: users publish articles and news and run their own profile. The whole section was needed."
         ]
@@ -507,7 +499,6 @@
       "Profile: feed.",
       "Profile: photos.",
       "Phone: feed, photos, career.",
-      "Profile: videos.",
       "Profile: career.",
       "Feed at 1200."
     ]
@@ -574,7 +565,6 @@
       "Settings: employees.",
       "Vacation plan: user.",
       "Settings: positions.",
-      "The table on a 3440 monitor.",
       "The whole Figma file.",
       "Vacation plan: local administrator.",
       "Settings: employees for the local administrator."
@@ -583,7 +573,7 @@
   },
   "lotus": {
     "tagline": "restaurant website",
-    "lead": "A concept website for an Asian restaurant in five breakpoints: 1440, 1280, 838, 697 and 375. The design is mine, the front end is by Nika.",
+    "lead": "A concept website for an Asian restaurant in five breakpoints: 1440, 1280, 838, 697 and 375. The design is mine, the front end is by developer Nika.",
     "client": "concept",
     "sections": [
       {
@@ -616,7 +606,7 @@
     "client": "EnterSales · packaging supplier",
     "sections": [
       {
-        "title": "the task",
+        "title": "task",
         "body": [
           "Requests arrived at a shared mailbox and managers moved them into the CRM by hand. Some emails got lost, some ended up in the wrong funnel."
         ]
@@ -624,7 +614,7 @@
       {
         "title": "how it works",
         "body": [
-          "Bitrix24 creates a deal from the email, then the bot steps in: it takes the email text, strips HTML and quotes and hands it to the model. The model answers with one word: customer, supplier or spam. The bot sets the request type and a “processed” mark in the deal, and moves spam to the rejection stage."
+          "Bitrix24 creates a deal from the email, then the bot steps in: it takes the email text, strips HTML and quotes and hands it to the model. The model answers with one word: customer, supplier or spam. The bot sets the request type and a “processed” mark in the deal, and moves spam to rejected deals."
         ]
       }
     ],
@@ -663,7 +653,7 @@
     "client": "EnterSales · Tetrasis, home appliances",
     "sections": [
       {
-        "title": "the task",
+        "title": "task",
         "body": [
           "A new category appeared in the catalog: appliance bundles. A shopper has to see right away what is in a bundle, what it costs and why it beats buying items separately."
         ]
@@ -680,17 +670,16 @@
       "Bundle page.",
       "Item from a bundle.",
       "Phone: bundle, item, catalog.",
-      "Catalog.",
-      "Action buttons."
+      "Catalog."
     ]
   },
   "reckon": {
     "tagline": "clothing brand store",
-    "lead": "An online store for a streetwear brand: monochrome, a monospaced typeface and a lookbook on the home page. The design is mine, the code is by Nika.",
+    "lead": "An online store for a streetwear brand: monochrome, a monospaced typeface and a lookbook on the home page. The design is mine, the code is by developer Nika.",
     "client": "freelance · clothing brand",
     "sections": [
       {
-        "title": "the task",
+        "title": "task",
         "body": [
           "The brand wanted a store in its own aesthetic: no usual colored buttons and banners, the collection photos front and center."
         ]
@@ -928,7 +917,7 @@
   },
   "media-to-rag": {
     "title": "Documents into a knowledge base",
-    "tagline": "data prep for RAG",
+    "tagline": "a knowledge base for an assistant",
     "lead": "Documents, videos and voice messages from Yandex Disk are picked up automatically, text is extracted from them, split into chunks and loaded into a vector database.",
     "client": "freelance",
     "sections": [
@@ -1340,7 +1329,7 @@
     "client": "own project",
     "sections": [
       {
-        "title": "the task",
+        "title": "task",
         "body": [
           "Design and development orders are scattered across dozens of channels. By the time you read the feed, the good ones are gone. We built it together with a developer partner: we both look for orders and wanted to spend less time on it."
         ]
@@ -1423,7 +1412,7 @@
     "client": "study project",
     "sections": [
       {
-        "title": "the task",
+        "title": "task",
         "body": [
           "A newcomer in retail needs to get a grip on regulations, assortment and rules quickly in the first weeks. A human mentor is busy, the documents are long. The bot answers right away and only from company materials."
         ]
@@ -1505,7 +1494,7 @@
     "client": "own concept",
     "sections": [
       {
-        "title": "the task",
+        "title": "task",
         "body": [
           "A self-employed person sees one amount on the card, but part of that money is already not theirs: tax, mandatory payments, a cushion for a slow month. I’m self-employed (NPD) myself, so I built the problem from my own experience: income comes unevenly, client invoices get lost, and you remember the income limit at the end of the year."
         ]
@@ -1781,7 +1770,7 @@
   "prosoft": {
     "title": "PRO-SOFT",
     "tagline": "1C integrator site: design and 3D",
-    "lead": "A site for a 1C integrator: eight pages, mobile versions, a design system and seven 3D scenes on the first screens. Design and 3D are mine, development is by Nika.",
+    "lead": "A site for a 1C integrator: eight pages, mobile versions, a design system and seven 3D scenes on the first screens. Design and 3D are mine, the code is written by developer Nika.",
     "client": "freelance · 1C integrator",
     "sections": [
       {
@@ -1964,12 +1953,8 @@
       "Phone: the shift board as a list by desk.",
       "Phone: sign-off and the acceptance sheet.",
       "Phone: the loader.",
+      "Sheet M01: the motion rules, what to do and what to avoid.",
       "Sheet M02: six durations, two staggers and three easings in variables.",
-      "Sheet M03: the home page tied to scroll as one shift from 00:00 to 08:00.",
-      "Sheet M04: what triggers a component, what moves and for how long.",
-      "Sheet M05: three key moments in milliseconds and the grain card.",
-      "Sheet M06: handoff notes, 11 points for motion and 14 for the build.",
-      "Sheet M07: which flows play in the prototype and what Figma cannot show.",
       "File cover: 13 desktop screens, 4 mobile, 18 component families."
     ]
   },
@@ -1980,7 +1965,7 @@
     "client": "own project · pilot",
     "sections": [
       {
-        "title": "the task",
+        "title": "task",
         "body": [
           "A marketplace of document orders: texts, calculations, spreadsheets, presentations, diagrams. The feed runs into thousands, and clients mostly pick the fast ones: in an analysis of 9,939 other bids on 474 orders, 19 of 20 wins came from bids placed within the first 30 minutes. By hand you can neither read the feed nor deliver on time."
         ]
@@ -2008,7 +1993,7 @@
       {
         "title": "the pilot in numbers",
         "body": [
-          "The pilot ran for three weeks, from October 21 to November 11, 2026. 11,731 orders passed through the feed, 83% were filtered out, 1,348 bids were sent, and we were picked 65 times, 4.8% of all bids. Peak: 225 bids a day. Median from an order being published to our bid: 2.9 minutes.",
+          "The pilot ran for three weeks, from October 21 to November 11, 2026. 11,731 orders passed through the feed, 83% were filtered out, 1,348 bids were sent, and 65 bids were picked, 4.8% of all bids. Peak: 225 bids a day. Median from an order being published to our bid: 2.9 minutes.",
           "84 jobs were delivered, 21 of them came as a direct invitation from the client. Median from being picked to delivery: 20.2 hours, 2 of 84 late. The model cost $47.90 for the whole pilot over 3,554 calls, about $0.04 per bid. Code: 57 TypeScript files, 12,425 lines, 156 commits."
         ]
       }

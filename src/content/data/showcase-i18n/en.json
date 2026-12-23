@@ -6,7 +6,7 @@
         "Design system: color and type in variables, a component library",
         "450+ screens at 1440, 768 and 375 with every state",
         "3D video banners in Blender",
-        "The site from the layout in Next.js: my own initiative, built for myself"
+        "The site built from the design in Next.js"
       ],
       "result": "Every store flow is drawn down to empty states and errors, and the design is filled with the real catalog.",
       "role": "The design system and all the design of the project: pages at three widths, the 3D banners and filling the design with the real catalog. I built the Next.js site myself, on my own initiative.",
@@ -700,10 +700,6 @@
         {
           "v": "3",
           "l": "versions of the panel, the last one after a client meeting"
-        },
-        {
-          "v": "1",
-          "l": "AIPlan-R design system"
         }
       ]
     },
@@ -867,7 +863,7 @@
       ],
       "nums": [
         {
-          "v": "seconds",
+          "v": "≈2 s",
           "l": "to a spoken answer"
         }
       ]
@@ -1044,19 +1040,15 @@
         "title": "Site",
         "pages": [
           {
-            "shot": 1,
-            "label": "OctoBox"
-          },
-          {
             "shot": 0,
             "label": "home"
           },
           {
-            "shot": 4,
+            "shot": 3,
             "label": "HoReCa"
           },
           {
-            "shot": 7,
+            "shot": 6,
             "label": "phone"
           }
         ]
@@ -1066,27 +1058,27 @@
         "title": "Wholesale client portal",
         "steps": [
           {
-            "shot": 8,
+            "shot": 7,
             "title": "Sign-in",
             "text": "Signing in to the portal."
           },
           {
-            "shot": 2,
+            "shot": 1,
             "title": "Dashboard",
             "text": "Manager, orders, invoices, surveys."
           },
           {
-            "shot": 3,
+            "shot": 2,
             "title": "Catalog",
             "text": "Search and cart."
           },
           {
-            "shot": 5,
+            "shot": 4,
             "title": "Materials",
             "text": "Marketing materials to download."
           },
           {
-            "shot": 6,
+            "shot": 5,
             "title": "Employees",
             "text": "The client's employees and their access rights."
           }
@@ -1176,14 +1168,14 @@
         "b": "2026 redesign",
         "pairs": [
           {
-            "a": 5,
-            "b": 0,
-            "label": "home"
-          },
-          {
             "a": 6,
             "b": 1,
             "label": "catalog"
+          },
+          {
+            "a": 5,
+            "b": 0,
+            "label": "home"
           },
           {
             "a": 8,
@@ -1292,10 +1284,6 @@
           "l": "urgency levels"
         },
         {
-          "v": "1200+",
-          "l": "text layers on styles"
-        },
-        {
           "v": "6",
           "l": "report screens"
         }
@@ -1368,7 +1356,7 @@
             "label": "feed"
           },
           {
-            "shot": 4,
+            "shot": 3,
             "label": "career"
           },
           {
@@ -1376,11 +1364,7 @@
             "label": "photos"
           },
           {
-            "shot": 3,
-            "label": "videos"
-          },
-          {
-            "shot": 5,
+            "shot": 4,
             "label": "1200"
           },
           {
@@ -1393,7 +1377,7 @@
   },
   "resort-bot": {
     "brief": {
-      "task": "Booking requests in chat: from the guest’s first message to a deal in the CRM.",
+      "task": "Guests write about bookings in free text, while the manager needs a filled-in request in the CRM.",
       "did": [
         "Parses the phrase into fields: dates, adults, children, phone, and asks for what’s missing",
         "Answers questions about the resort by searching documents",
@@ -1475,7 +1459,7 @@
             "text": "The vacation plan of the whole department."
           },
           {
-            "shot": 6,
+            "shot": 5,
             "title": "Local administrator",
             "text": "The third role with its own access."
           },
@@ -1495,11 +1479,6 @@
             "text": "Settings: positions."
           }
         ]
-      },
-      {
-        "kind": "wide",
-        "title": "On a 3440 monitor",
-        "shot": 4
       }
     ]
   },
@@ -1574,7 +1553,7 @@
       "did": [
         "The email text is stripped of HTML and quotes",
         "The model decides the type: customer, supplier or spam",
-        "The type and a mark are set in the Bitrix24 deal, spam goes to rejection"
+        "The type and a mark are set in the Bitrix24 deal, spam goes to rejected deals"
       ],
       "result": "Managers no longer sort the mail by hand.",
       "role": "Built it myself: incoming email parsing and the transfer of requests into Bitrix24.",
@@ -1638,13 +1617,10 @@
         ]
       },
       {
-        "kind": "deck",
-        "title": "Details",
-        "cards": [
-          {
-            "shot": 4,
-            "title": "Action buttons"
-          },
+        "kind": "frames",
+        "variant": "one",
+        "title": "Phone",
+        "items": [
           {
             "shot": 2,
             "title": "Phone: bundle, product, catalog"
@@ -2087,12 +2063,12 @@
       "role": "My own tool: I came up with the recording, transcription by speaker and the meeting breakdown.",
       "nums": [
         {
-          "v": "15 s → 1 s",
-          "l": "of recording per recognition"
+          "v": "≈1 s",
+          "l": "for 15 s of recording"
         },
         {
-          "v": "12 min → 30 s",
-          "l": "a whole call"
+          "v": "30 s",
+          "l": "for a 12-minute call"
         },
         {
           "v": "2",
@@ -2534,7 +2510,7 @@
       ],
       "result": "Progress shows every evening without manual tracking.",
       "nums": [],
-      "role": "Built together with Nika."
+      "role": "Built together with developer Nika."
     },
     "blocks": [
       {
@@ -2566,7 +2542,7 @@
   },
   "dice-bots": {
     "brief": {
-      "task": "Mini-games with prizes in Telegram group chats.",
+      "task": "A group chat needs games with prizes, and someone has to count the wins.",
       "did": [
         "Games on built-in emoji: slot, dice, bowling, darts, basketball",
         "A counter of the day’s wins and prize tables",
@@ -3026,7 +3002,7 @@
         "Svarprom NN: a model of the ATIG 210PAC machine for the first screen",
         "Blender, Cycles and Remotion, at the resolution the site needs"
       ],
-      "result": "Each store has its own scene. The two companies' sites stay separate.",
+      "result": "Each store has its own scene.",
       "role": "The 3D, lighting, materials and the edit of the video are mine.",
       "nums": []
     },
@@ -3308,27 +3284,11 @@
         "items": [
           {
             "shot": 28,
-            "title": "M02: time tokens"
+            "title": "M01: principles"
           },
           {
             "shot": 29,
-            "title": "M03: one page, one shift"
-          },
-          {
-            "shot": 30,
-            "title": "M04: component motion"
-          },
-          {
-            "shot": 31,
-            "title": "M05: key moments"
-          },
-          {
-            "shot": 32,
-            "title": "M06: handoff notes"
-          },
-          {
-            "shot": 33,
-            "title": "M07: what plays in Figma"
+            "title": "M02: time tokens"
           }
         ]
       },
@@ -3338,8 +3298,8 @@
         "title": "File cover",
         "items": [
           {
-            "shot": 34,
-            "title": "Every page of the file is signed off"
+            "shot": 30,
+            "title": "Every page of the file is labeled"
           }
         ]
       }
@@ -3354,12 +3314,12 @@
         "Runs a won order through an office of AI agents: maker, checker, fixes",
         "Only what a person approved goes to the client and to delivery"
       ],
-      "result": "In a three-week pilot: 1,348 bids, 65 orders won and 84 jobs delivered for $48 of model costs.",
-      "role": "Own project: architecture, code, rules and prompts. Sign-in, money, messages and delivery stay with a person.",
+      "result": "In a three-week pilot: 1,348 bids, 65 orders won and 84 jobs delivered (21 of them by direct invitation) for $48 of model costs.",
+      "role": "Own project: architecture, code and rules. Sign-in, money, messages and delivery stay with a person.",
       "process": [
         "Two-layer filtering: rules without the model cut 83% of the feed, so the model costs about $0.04 per bid.",
         "An analysis of 9,939 other bids showed that speed wins: 19 of 20 wins came from bids within the first 30 minutes.",
-        "Reply drafts collect “draft → what the person sent” pairs, 24 such pairs gathered to tune the prompt."
+        "Reply drafts collect “draft → what the person sent” pairs, 24 such pairs gathered to improve the replies."
       ],
       "nums": [
         {
@@ -3368,11 +3328,11 @@
         },
         {
           "v": "65",
-          "l": "times we were picked"
+          "l": "bids picked"
         },
         {
           "v": "84",
-          "l": "jobs delivered"
+          "l": "jobs delivered, 21 of them by invitation"
         },
         {
           "v": "20 h",

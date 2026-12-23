@@ -70,8 +70,8 @@
       "launch"
     ],
     "scroll": "scroll down",
-    "photoAlt": "Alexey Sveshnikov on an embankment in Saint Petersburg",
-    "photoCaption": "that's me · saint petersburg"
+    "photoAlt": "Alexey Sveshnikov",
+    "photoCaption": "that's me"
   },
   "sections": {
     "services": {
@@ -131,7 +131,7 @@
     },
     {
       "code": "web",
-      "title": "Websites and back end",
+      "title": "Websites and backend",
       "text": "A working site or web app, from front end to server and database, matching the design at every width.",
       "items": [
         "Tilda or React and Next.js",
@@ -156,7 +156,7 @@
       "items": [
         "Telegram bots and AI assistants",
         "CRM and payment integrations",
-        "RAG search across documents"
+        "Answers found in your documents"
       ],
       "price": "",
       "tags": [
@@ -357,10 +357,10 @@
       "label": "Download CV (PDF)",
       "file": "/cv/Alexey-Sveshnikov-CV.pdf"
     },
-    "lead": "I'm Alexey, a designer and developer from Saint Petersburg. I build the whole product: from analysis and design to the website and automation, so nothing gets lost between contractors.",
+    "lead": "I'm Alexey, a designer and developer from Saint Petersburg. I build the whole product: from analysis and design to the website and automation.",
     "text": [
       "I start with the system, not the screens: tokens, components, states, rules. Once the foundation is solid, a new screen takes hours and the product does not fall apart as it grows.",
-      "Design, code and automation in one pair of hands: the layout is built to be implemented, and bots and integrations become part of the same product instead of being bolted on."
+      "The layout is built to be implemented, and bots and integrations become part of the same product instead of being bolted on."
     ],
     "timeline": [
       {
@@ -395,8 +395,8 @@
     },
     "facts": [
       {
-        "v": "16",
-        "l": "bots and automations among the cases"
+        "v": "19",
+        "l": "cases with bots and automation"
       },
       {
         "v": "450+",
@@ -513,7 +513,7 @@
       "next": "Next",
       "incoming": "incoming",
       "cast": {
-        "demo": "Screen simulation with sample data. Figures come from the case.",
+        "demo": "Screen simulation with sample data.",
         "inside": "under the hood",
         "play": "Play",
         "pause": "Pause",
