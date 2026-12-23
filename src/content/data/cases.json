@@ -1896,7 +1896,7 @@
     ],
     "shots": [
       {
-        "src": "/cases/meg-site/01.jpg",
+        "src": "/cases/meg-site/01.webp",
         "caption": "Главная.",
         "w": 1600,
         "h": 4622
@@ -1938,7 +1938,7 @@
         "h": 1927
       },
       {
-        "src": "/cases/meg-site/08.jpg",
+        "src": "/cases/meg-site/08.webp",
         "caption": "Жалобы и апелляции.",
         "w": 1600,
         "h": 2031
@@ -3436,7 +3436,7 @@
         "h": 3214
       },
       {
-        "src": "/cases/osq/02.jpg",
+        "src": "/cases/osq/02.webp",
         "caption": "Промо-страница OctoBox.",
         "w": 1600,
         "h": 5200
@@ -3448,7 +3448,7 @@
         "h": 1359
       },
       {
-        "src": "/cases/osq/04.jpg",
+        "src": "/cases/osq/04.webp",
         "caption": "Кабинет: каталог.",
         "w": 1600,
         "h": 1794
