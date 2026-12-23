@@ -470,6 +470,8 @@
 }
 
 :global([data-theme='calm']) .fix {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   background: var(--cta-bg, var(--fg-primary));
   color: var(--fg-inverse);
 }
