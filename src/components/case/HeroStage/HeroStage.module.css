@@ -252,10 +252,10 @@
     inset-inline: calc(10 * var(--u));
   }
 
-  .film {
-    block-size: auto;
-  }
+}
 
+@media (max-width: 1199px) {
+  .film,
   .video {
     block-size: auto;
   }
