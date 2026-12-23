@@ -18,7 +18,10 @@ export function NextCase({ item, index, total, href, label }: Props) {
         <div className={styles.row}>
           <span className={styles.title}>
             {item.title}
-            <span className={styles.tagline}> · {item.tagline}</span>
+            <span className={styles.tagline}>
+              <span className={styles.dot}> · </span>
+              {item.tagline}
+            </span>
           </span>
           <span className={styles.arrow}>
             <Arrow size={40} />

@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore, type CSSProperties } from 'react'
 import type { Dict } from '@/i18n/dict'
 import { Reveal } from '@/components/ui/Reveal'
+import { useReduced } from '@/components/case/Showcase/hooks'
 import { ThemeSwitch } from '@/components/layout/ThemeSwitch'
 import { THEME_EVENT } from '@/components/layout/ThemeSwitch/ThemeSwitch'
 import { features } from '@/content/site'
@@ -60,6 +61,7 @@ type Props = {
  * по кривой out-expo бежит точка в такт шару на дорожке.
  */
 export function System({ t, themes, numbers }: Props) {
+  const still = useReduced()
   const values = useSyncExternalStore(subscribe, readValues, () => '').split('|')
   const [copied, setCopied] = useState<string | null>(null)
 
@@ -149,8 +151,9 @@ export function System({ t, themes, numbers }: Props) {
               <path d="M0 120 L200 0" className={styles.linear} />
               <path d="M0 120 C32 0 60 0 200 0" className={styles.ease} />
               {/* Точка идёт по кривой за то же время, что шар по дорожке */}
-              <circle r="4" className={styles.dot}>
-                <animateMotion dur="2.6s" repeatCount="indefinite" path="M0 120 C32 0 60 0 200 0" />
+              {/* SMIL правилами CSS не остановить: без движения точка стоит в конце кривой */}
+              <circle r="4" className={styles.dot} cx={still ? 200 : undefined} cy={still ? 0 : undefined}>
+                {!still && <animateMotion dur="2.6s" repeatCount="indefinite" path="M0 120 C32 0 60 0 200 0" />}
               </circle>
             </svg>
             <div className={styles.track}>

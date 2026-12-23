@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import type { SceneProps } from '../types'
-import { Brief, Cap, Chat, Controls, Facts, Lead, Mono, Msg, Note, Progress, Reveal, Sheet, Sys, Top, type SheetRow, Typing, usePlay } from '../kit'
+import { Brief, Cap, Chat, Controls, Facts, Lead, Mono, Msg, Note, Progress, Reveal, Sheet, Sys, Top, type SheetRow, Typing, usePlayFrom } from '../kit'
 import scene from '../Scene.module.css'
 import styles from './Scene.module.css'
 
@@ -38,7 +38,7 @@ const MARKS = [600, 900, 1500, 1900, 2100]
  */
 export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
   const d = data as unknown as Data
-  const [ref, play] = usePlay(SPANS, { hold: 1800 })
+  const [ref, play] = usePlayFrom(SPANS, 2, { hold: 1800 })
   const { step } = play
 
   // Внутри шага: отметки времени. Пауза и reduced-motion показывают итог

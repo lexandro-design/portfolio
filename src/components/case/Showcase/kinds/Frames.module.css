@@ -29,11 +29,6 @@
   cursor: zoom-in;
 }
 
-/* Подсказка свайпа: только на телефоне, где кадр шире окна */
-.pan {
-  display: none;
-}
-
 .cap {
   display: flex;
   flex-wrap: wrap;
@@ -140,59 +135,21 @@
   }
 }
 
-@media (max-width: 767px) {
-  /* Широкий экран на телефоне не сжимается до нечитаемого: кадр шире окна, его листают пальцем вбок */
-  .root[data-variant='one'] .media {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
+/* Телефон и планшет: кадр целиком, а не срезанный краем окна. Значок говорит, что по тапу он крупнее */
+@media (max-width: 1023px) {
+  .media {
+    position: relative;
   }
 
-  .root[data-variant='one'] .img {
-    inline-size: max(100%, 880px);
-    max-inline-size: none;
-  }
-
-  /* Лежит поверх кадра у правого края и не едет вместе с ним; по подписи снизу не попадает */
-  .root[data-variant='one'] .pan {
-    display: grid;
-    place-items: center;
-    grid-row: 1;
-    grid-column: 1;
-    align-self: end;
-    justify-self: end;
-    z-index: 1;
-    inline-size: 44px;
+  .media::after {
+    content: '';
+    position: absolute;
+    inset-block-end: var(--space-xs);
+    inset-inline-end: var(--space-xs);
+    inline-size: 28px;
     block-size: 28px;
-    margin: var(--space-sm);
-    color: #fff;
-    background: rgb(0 0 0 / 0.62);
+    background: rgb(0 0 0 / 0.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='white' stroke-width='1.5'%3E%3Cpath d='M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9'/%3E%3C/svg%3E") center no-repeat;
     pointer-events: none;
-    transition: opacity 0.24s var(--ease-in-out);
-  }
-
-  .root[data-variant='one'] .pan svg {
-    animation: nudge 1.6s var(--ease-in-out) 3;
-  }
-
-  .root[data-variant='one'] .media {
-    grid-row: 1;
-    grid-column: 1;
-  }
-
-  .media[data-moved] + .pan {
-    opacity: 0;
-  }
-
-  @keyframes nudge {
-    0%,
-    100% {
-      transform: translateX(0);
-    }
-
-    50% {
-      transform: translateX(-4px);
-    }
   }
 }
 
@@ -221,11 +178,5 @@
 
   .root[data-variant='sheet'] .media {
     padding: var(--space-sm);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .root[data-variant='one'] .pan svg {
-    animation: none;
   }
 }

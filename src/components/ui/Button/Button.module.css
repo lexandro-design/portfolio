@@ -80,3 +80,18 @@
     font-size: 14px;
   }
 }
+
+/* Спокойный вид: «крупнее текст» касается и кнопок */
+:global([data-theme='calm']) .button {
+  font-size: var(--type-mono);
+}
+
+/* Крупный шрифт и длинная подпись («заказать такую же систему агентов») на телефоне шире экрана: переносим */
+@media (max-width: 767px) {
+  :global([data-theme='calm']) .button {
+    max-inline-size: 100%;
+    padding-block: 10px;
+    text-align: center;
+    white-space: normal;
+  }
+}

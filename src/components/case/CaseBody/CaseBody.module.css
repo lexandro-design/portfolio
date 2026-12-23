@@ -77,6 +77,11 @@
   gap: var(--space-md);
 }
 
+/* В сетке контейнер с полями auto сжимается до кнопок, и стрелки встают посреди страницы */
+.film > :global(.container) {
+  inline-size: 100%;
+}
+
 .strip {
   display: flex;
   gap: var(--space-sm);
@@ -144,6 +149,17 @@
 .filmBtn:hover {
   border-color: var(--fg-primary);
   color: var(--fg-primary);
+}
+
+/* Широкий монитор: лента держится колонки, как остальная страница, правый край растворяется */
+@media (min-width: 2200px) {
+  .strip {
+    inline-size: calc(var(--container) - var(--bleed) * 2);
+    margin-inline: auto;
+    padding-inline: 0 12%;
+    scroll-padding-inline: 0;
+    mask-image: linear-gradient(to left, transparent, #000 12%);
+  }
 }
 
 @media (max-width: 1023px) {

@@ -120,3 +120,12 @@
     animation: none;
   }
 }
+
+/* Спокойный вид: то же, полоса отсчёта не нужна вовсе */
+:global([data-theme='calm']) .page {
+  animation: none;
+}
+
+:global([data-theme='calm']) .progress {
+  display: none;
+}

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import type { SceneProps } from '../types'
-import { Brief, Cap, Chat, Controls, Facts, Keys, Lead, Mono, Msg, Note, Progress, Reveal, Sys, Top, usePlay } from '../kit'
+import { Brief, Cap, Chat, Controls, Facts, Keys, Lead, Mono, Msg, Note, Progress, Reveal, Sys, Top, usePlayFrom } from '../kit'
 import scene from '../Scene.module.css'
 import styles from './Scene.module.css'
 
@@ -46,7 +46,7 @@ type Row = { items: string[]; pressed?: number; leave?: boolean; enter?: boolean
  */
 export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
   const d = data as unknown as Data
-  const [ref, play] = usePlay(SPANS)
+  const [ref, play] = usePlayFrom(SPANS, 3)
   const { step } = play
   const k = d.keys
 

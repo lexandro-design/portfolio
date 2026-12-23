@@ -583,7 +583,9 @@
 }
 
 .caseNo {
+  flex: none;
   color: var(--case-accent);
+  white-space: nowrap;
 }
 
 .caseHead {

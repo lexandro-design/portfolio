@@ -391,3 +391,19 @@
     animation: none;
   }
 }
+
+/* Планшет: четыре шага в ряд, поля и кегль меньше, иначе «расшифровка» выходит из клетки */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .scheme {
+    --gap: 14px;
+    padding-inline: 20px;
+  }
+
+  .node {
+    padding: 14px 10px;
+  }
+
+  .label {
+    font-size: 17px;
+  }
+}

@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { Cast as Data, CastBeat, CastMsg } from '@/content/casts'
-import { useInView, useReduced } from '../../hooks'
+import { useInView, useReduced, useWant } from '../../hooks'
 import kit from '../kit.module.css'
 import styles from './Cast.module.css'
 import { Frame } from './Frame'
@@ -155,13 +155,14 @@ export function Cast({ cast, t }: { cast: Data; t: Labels }) {
   const still = useReduced()
   const { beats } = cast
   const last = beats.length - 1
-  const [at, setAt] = useState(0)
-  const [paused, setPaused] = useState(false)
+  // Первый вид с середины сценария: пустое окно в начале читалось как недоделанное
+  const [at, setAt] = useState(Math.ceil(last / 2))
+  const [want, setWant] = useWant(still)
   const screen = useRef<HTMLDivElement>(null)
   const cursor = useRef<HTMLSpanElement>(null)
 
-  const stopped = paused || still
-  const shown = still && !paused ? last : at
+  const stopped = !(want ?? !still)
+  const shown = still && want === null ? last : at
 
   useEffect(() => {
     if (!inView || stopped) return
@@ -218,12 +219,12 @@ export function Cast({ cast, t }: { cast: Data; t: Labels }) {
   }, [shown, beats])
 
   const go = (i: number) => {
-    setPaused(true)
+    setWant(false)
     setAt(Math.max(0, Math.min(last, i)))
   }
   const toggle = () => {
-    if (paused && at === last) setAt(0)
-    setPaused(!paused)
+    if (stopped) setAt(shown === last ? 0 : shown)
+    setWant(stopped)
   }
   const total = beats.reduce((s, b) => s + span(b), 0)
   const passed = beats.slice(0, shown).reduce((s, b) => s + span(b), 0)

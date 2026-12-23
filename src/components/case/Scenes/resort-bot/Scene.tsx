@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { asset } from '@/lib/asset'
 import type { SceneProps } from '../types'
-import { Brief, Cap, Chat, Controls, Facts, Lead, Mono, Msg, Note, Reveal, Top, Typing, usePlay } from '../kit'
+import { Brief, Cap, Chat, Controls, Facts, Lead, Mono, Msg, Note, Reveal, Top, Typing, usePlayFrom } from '../kit'
 import scene from '../Scene.module.css'
 import styles from './Scene.module.css'
 
@@ -60,7 +60,7 @@ const SPANS = [2600, 3600, 3400, 3000, 3400]
  */
 export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
   const d = data as unknown as Data
-  const [ref, play] = usePlay(SPANS)
+  const [ref, play] = usePlayFrom(SPANS, 2)
   const { step } = play
 
   const cal = d.calendar

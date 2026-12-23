@@ -258,22 +258,22 @@
   color: #14140f;
 }
 
-/* В светлой теме бежевый акцент сливается с фоном — кнопка и галочки тёмные, как главная кнопка сайта */
-:global(:is([data-theme='light'], [data-theme='calm'])) .primary {
+/* В светлой и стали бежевый или оранжевый акцент не держит контраст — кнопка и галочки тёмные, как главная кнопка сайта */
+:global(:is([data-theme='light'], [data-theme='calm'], [data-theme='steel'])) .primary {
   background: var(--fg-primary);
   color: var(--fg-inverse);
 }
 
-:global(:is([data-theme='light'], [data-theme='calm'])) .service[aria-pressed='true'] .check {
+:global(:is([data-theme='light'], [data-theme='calm'], [data-theme='steel'])) .service[aria-pressed='true'] .check {
   border-color: var(--fg-primary);
   background: var(--fg-primary);
 }
 
-:global(:is([data-theme='light'], [data-theme='calm'])) .service[aria-pressed='true'] .check::after {
+:global(:is([data-theme='light'], [data-theme='calm'], [data-theme='steel'])) .service[aria-pressed='true'] .check::after {
   border-color: var(--fg-inverse);
 }
 
-.primary[aria-disabled='true'],
+/* Главную кнопку не гасим: бледная читалась как выключенная, а подсказка и так есть по нажатию */
 .secondary:not([href]) {
   opacity: 0.6;
 }

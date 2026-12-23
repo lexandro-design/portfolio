@@ -1,7 +1,7 @@
 'use client'
 
 import type { SceneProps } from '../types'
-import { Brief, Cap, Chat, Controls, Dots, Facts, Keys, Lead, Mono, Msg, Note, Progress, Reveal, Sys, Top, Typing, usePlay } from '../kit'
+import { Brief, Cap, Chat, Controls, Dots, Facts, Keys, Lead, Mono, Msg, Note, Progress, Reveal, Sys, Top, Typing, usePlayFrom } from '../kit'
 import { Dart, Die, Slot } from './Stickers'
 import { usePhase, useRise } from './timers'
 import scene from '../Scene.module.css'
@@ -120,7 +120,7 @@ function Request({ a, live, d }: { a: Admin; live: boolean; d: Data }) {
  */
 export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
   const d = data as unknown as Data
-  const [ref, play] = usePlay(SPANS)
+  const [ref, play] = usePlayFrom(SPANS, 5)
   const { step } = play
 
   const throws = d.events.filter((e) => e.at <= step)

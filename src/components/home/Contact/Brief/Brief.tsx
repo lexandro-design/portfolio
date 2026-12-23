@@ -68,7 +68,7 @@ export function Brief({ t, services, steps, likes }: Props) {
 
   const message = [
     t.hello,
-    chosen.length ? `${t.need}: ${chosen.map((s) => s.title.toLowerCase()).join(', ')}` : '',
+    chosen.length ? `${t.need}: ${chosen.map((s) => s.title).join(', ')}` : '',
     deadline !== null ? `${t.when}: ${t.deadlines[deadline]}` : '',
     about.trim() ? `${t.task}: ${about.trim()}` : '',
   ]
@@ -140,6 +140,7 @@ export function Brief({ t, services, steps, likes }: Props) {
             <textarea
               className={styles.textarea}
               rows={3}
+              maxLength={1000}
               value={about}
               placeholder={t.aboutPlaceholder}
               onChange={(e) => setAbout(e.target.value)}

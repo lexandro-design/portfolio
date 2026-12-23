@@ -1,7 +1,7 @@
 .rail {
   position: fixed;
   inset-block-start: 50%;
-  inset-inline-end: 20px;
+  inset-inline-end: max(20px, calc((100vw - var(--container)) / 2 - 96px));
   z-index: 15;
   translate: 12px -50%;
   opacity: 0;

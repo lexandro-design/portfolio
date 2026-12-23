@@ -31,8 +31,19 @@
   text-underline-offset: 4px;
 }
 
+.icon {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
 .hint {
   color: var(--fg-secondary);
+}
+
+:global([data-theme='space']) .hint {
+  color: var(--fg-primary);
 }
 
 .toggle[data-place='menu'] {
@@ -91,7 +102,14 @@
 }
 
 @media (max-width: 419px) {
-  :global([data-theme='calm']) .toggle[data-place='nav'] svg {
+  :global([data-theme='calm']) .toggle[data-place='nav'] .icon {
+    display: none;
+  }
+}
+
+/* 320-379: «Написать» важнее, спокойный вид включается с первого экрана и из меню */
+@media (max-width: 379px) {
+  :global(:not([data-theme='calm'])) .toggle[data-place='nav'] {
     display: none;
   }
 }

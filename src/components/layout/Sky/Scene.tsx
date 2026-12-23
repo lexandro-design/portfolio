@@ -11,7 +11,7 @@ type V3 = [number, number, number]
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 /** Сколько пикселей считаем за кадр: на широком мониторе холст рисуется мельче и растягивается */
-const BUDGET = 4_200_000
+const BUDGET = 7_400_000
 const BUDGET_WEAK = 1_000_000
 /** Вращение рисуем раз в 66 мс: край Луны за это время сдвигается на четверть пикселя, глазу разницы нет, а видеокарте вдвое легче. Курсор и жест рисуются на каждом кадре */
 const FRAME = 66
@@ -380,7 +380,7 @@ export default function Scene() {
       const key = `${scrollY} ${el.width} ${el.height} ${skyIn} ${at.top === -1}`
       const lazy = (weak || slowed > 0) && (at.top === -1 || scrollY > innerHeight * 1.2)
       /* Курсор, скролл и жест рисуем на каждом кадре, одно вращение раз в FRAME */
-      if (settling || (key !== drawn && (!lazy || now - last >= FRAME_SCROLL)) || (turning && now - last >= FRAME)) {
+      if ((settling && (at.top !== -1 || now - last >= FRAME_SCROLL)) || (key !== drawn && (!lazy || now - last >= FRAME_SCROLL)) || (turning && now - last >= FRAME)) {
         last = now
         draw(at)
         drawn = key
