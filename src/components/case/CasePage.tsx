@@ -104,7 +104,7 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
       >
         <Scene
           item={item}
-          meta={{ index: index + 1, total: items.length, back, drag: t.case.drag }}
+          meta={{ index: index + 1, total: items.length, back, drag: t.case.drag, role: study ? undefined : show.brief?.role, roleLabel: t.case.brief.role }}
           facts={facts}
           brief={study ? null : show.brief}
           t={t.case}
@@ -150,6 +150,7 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
         back={back}
         chapters={study ? [] : chapters}
         flow={liveOf(item, show, cast)}
+        role={study ? undefined : show?.brief?.role}
       />
       {study ? (
         <AiStudy locale={locale} id={study} />

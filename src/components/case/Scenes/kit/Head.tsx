@@ -6,6 +6,7 @@ import { ClientLogo } from '@/components/ui/ClientLogo'
 import { getStage } from '@/content/stage'
 import { HeroStage } from '@/components/case/HeroStage'
 import type { SceneProps } from '../types'
+import { Mine } from '@/components/case/CaseHero/CaseHero'
 import hero from '@/components/case/CaseHero/CaseHero.module.css'
 import styles from './Head.module.css'
 
@@ -66,6 +67,7 @@ export function Top({ item, meta }: Pick<SceneProps, 'item' | 'meta'>) {
       <>
         {head}
         <p className={`${hero.lead} ${styles.under}`}>{item.lead}</p>
+        <Mine role={meta.role} label={meta.roleLabel} />
       </>
     )
 
@@ -86,6 +88,7 @@ export function Top({ item, meta }: Pick<SceneProps, 'item' | 'meta'>) {
           <div className={hero.intro} data-stage="">
             <div className={hero.lead}>
               <p>{item.lead}</p>
+              <Mine role={meta.role} label={meta.roleLabel} />
             </div>
             <div className={hero.stage}>
               <HeroStage stage={stage} label={`${item.title}: ${item.tagline}`} hint="" drag={meta.drag} />

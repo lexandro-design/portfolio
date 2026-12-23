@@ -113,6 +113,10 @@
 }
 
 /* Схема автоматизации в рамке справа от лида */
+.mine {
+  display: none;
+}
+
 .intro[data-flow] {
   grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
 }
@@ -650,6 +654,28 @@
 
   .lead {
     font-size: 18px;
+  }
+
+  .mine {
+    display: grid;
+    gap: 6px;
+    font-size: var(--type-body);
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: var(--fg-primary);
+  }
+
+  /* Сцены без своей полосы: лид там сам абзац, роль идёт следом */
+  .lead + .mine {
+    margin-block-start: var(--space-md);
+  }
+
+  .mine span {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--fg-tertiary);
   }
 
   .facts {

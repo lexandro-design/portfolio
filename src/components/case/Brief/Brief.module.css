@@ -269,3 +269,11 @@
     font-size: 28px;
   }
 }
+
+/* На телефоне роль уже стоит в шапке под лидом (CaseHero) */
+@media (max-width: 767px) {
+  .mine,
+  .more:has(> .mine:only-child) {
+    display: none;
+  }
+}
