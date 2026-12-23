@@ -141,31 +141,6 @@
   color: var(--fg-secondary);
 }
 
-/* Одна цифра: она и есть итог кейса, стоит крупно, подпись рядом */
-.nums.one {
-  display: block;
-}
-
-.nums.one .num {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-xs) var(--space-lg);
-  padding: var(--space-lg) 0;
-}
-
-.nums.one .v {
-  font-size: clamp(64px, 11vw, 168px);
-  font-weight: 400;
-  letter-spacing: -0.05em;
-  color: var(--case-accent);
-  white-space: nowrap;
-}
-
-.nums.one .l {
-  font-size: var(--type-body);
-}
-
 @media (max-width: 1023px) {
   .grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

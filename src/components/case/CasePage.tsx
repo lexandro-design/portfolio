@@ -22,7 +22,18 @@ import { AiStudy } from '@/components/ai/AiStudy'
 import { AI_IDS, AI_SLUG, aiIdOf, aiUi, hasAi, linkOnly } from '@/content/ai'
 
 /** Разделы, которые почти дословно повторяют блок «Коротко»: дважды одно и то же не показываем */
-const SAID: Record<string, number[]> = { 'meeting-rooms': [2], lotus: [0], 'tg-assistant': [0], 'ai-console': [0] }
+const SAID: Record<string, number[]> = {
+  'meeting-rooms': [2],
+  lotus: [0],
+  'tg-assistant': [0, 2],
+  'ai-console': [0],
+  'pix-bi': [1],
+  'garden-td': [3],
+  'relay-desk': [6],
+}
+
+/** Кадров мало и все уже стоят в главах: лента «Все экраны» повторила бы их второй раз */
+const NO_GALLERY = new Set(['tetrasis', 'osq', 'ubiray-rf', 'lotus', 'reckon', 'prof-study'])
 
 /** Сцены, которые не заменяют первую главу: показ под ними идёт целиком */
 const WHOLE = new Set(['relay-desk'])
@@ -120,7 +131,7 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
             {(WHOLE.has(slug) || show.blocks.length > 1) && (
               <Showcase data={show} item={item} t={t.case.show} pace={pace} part={WHOLE.has(slug) ? 'all' : 'rest'} from={1} />
             )}
-            <CaseBody item={item} t={t.case} used={used} />
+            <CaseBody item={item} t={t.case} used={used} gallery={!NO_GALLERY.has(slug)} />
           </>
         )}
         {cta}
@@ -162,7 +173,7 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
           {show && pace === 'show' && <Showcase data={show} item={item} t={t.case.show} pace={pace} part="lead" />}
           {show && <Brief brief={show.brief} t={t.case.brief} />}
           {show && <Showcase data={show} item={item} t={t.case.show} pace={pace} part={pace === 'show' ? 'rest' : 'all'} cast={cast} />}
-          <CaseBody item={item} t={t.case} used={used} />
+          <CaseBody item={item} t={t.case} used={used} gallery={!NO_GALLERY.has(slug)} />
           {chapters.length > 1 && <ChapterRail chapters={chapters} label={t.case.toc} />}
         </>
       )}

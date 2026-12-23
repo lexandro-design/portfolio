@@ -93,6 +93,16 @@
   color: var(--fg-secondary);
 }
 
+/* Длинное название с подписью на телефоне шло в пять-шесть строк и занимало весь первый экран */
+@media (max-width: 640px) {
+  .hero[data-long] .tagline {
+    margin-block-start: 0.35em;
+    font-size: 0.7em;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+}
+
 /* Лид слева, оглавление глав справа */
 .intro {
   display: grid;

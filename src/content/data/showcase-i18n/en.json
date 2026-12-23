@@ -9,7 +9,7 @@
         "The site built from the design in Next.js"
       ],
       "result": "Every store flow is drawn down to empty states and errors, and the design is filled with the real catalog.",
-      "role": "The design system and all the design of the project: pages at three widths, the 3D banners and filling the design with the real catalog. I built the Next.js site myself, on my own initiative.",
+      "role": "The design system and all the design of the project: pages at three widths, the 3D banners and filling the design with the real catalog.",
       "process": [
         "The design system came first, and screens were then built only from its components.",
         "The design was delivered to the client in three stages: catalog and product page, footer pages and the account, then another 38 pages and 9 modals."
@@ -178,7 +178,7 @@
       {
         "kind": "deck",
         "section": 5,
-        "title": "Phone",
+        "title": "The design on a phone",
         "cards": [
           {
             "shot": 16,
@@ -221,7 +221,7 @@
       {
         "kind": "frames",
         "variant": "phones",
-        "title": "The same site on a phone",
+        "title": "The site on a phone",
         "items": [
           {
             "shot": 31,
@@ -367,7 +367,7 @@
   },
   "meeting-rooms": {
     "brief": {
-      "task": "An internal service for the holding's employees to book meeting rooms. Built to a spec.",
+      "task": "Employees need to book a room without time clashes, the administrator needs to manage rooms, bookings and equipment.",
       "did": [
         "Two roles: an employee books, an administrator manages rooms, bookings and equipment",
         "Loading, empty screens, errors and every dialog, including a time conflict",
@@ -500,13 +500,13 @@
   },
   "mimimibot": {
     "brief": {
-      "task": "Built for a client: Pinterest-style shots with the person’s face right in Telegram, with payment inside the bot.",
+      "task": "The client wanted to sell AI photo sessions right in Telegram and change shots, texts and pricing without a developer.",
       "did": [
         "A carousel of ready-made shots, 3–5 of your own photos, a shot in one tap",
         "Four linked processes: request, generation queue, payment through YooKassa, delivery",
         "All content in the database: the owner changes the bot without touching code"
       ],
-      "result": "The owner changes shots, texts and pricing on their own, and payment happens inside the bot. A reply is prepared in 60 milliseconds, down from about two seconds.",
+      "result": "The owner changes shots, texts and pricing on their own, and payment happens inside the bot.",
       "role": "I wrote the bot's logic myself: request intake, the generation queue, payments, content in the database.",
       "nums": [
         {
@@ -539,22 +539,6 @@
           "a shot from a reference",
           "makeup and hairstyle",
           "filter"
-        ]
-      },
-      {
-        "kind": "speed",
-        "title": "Start of a dialog",
-        "rows": [
-          {
-            "label": "three database queries in a row",
-            "ms": 2000,
-            "value": "≈ 2 s"
-          },
-          {
-            "label": "one combined query",
-            "ms": 60,
-            "value": "60 ms"
-          }
         ]
       }
     ]
@@ -933,7 +917,7 @@
   },
   "meg-site": {
     "brief": {
-      "task": "A corporate site for an engineering company, built to the client's spec and on its real content: services, ISO and GOST certificates, reviews.",
+      "task": "The company needed to present its services, ISO and GOST certificates and client reviews with its own real content, following a spec.",
       "did": [
         "Ten pages: home, services, about, documents, reviews, for suppliers and others",
         "Every page at three widths: 1440, 834 and 393",
@@ -1020,9 +1004,9 @@
     "brief": {
       "task": "OSQ was launching OctoBox packaging. It needed a page that shows the product with scroll animation, not a wall of text.",
       "did": [
-        "OctoBox promo page: one screen, one message about the product",
         "An updated home page with a live news feed",
-        "A wholesale client portal: dashboard, catalog, materials, employees"
+        "A wholesale client portal: dashboard, catalog, materials, employees",
+        "OctoBox promo page: one screen, one message about the product"
       ],
       "result": "The new product has its own page, and the wholesale client has a portal where the manager, orders and invoices sit on one dashboard.",
       "role": "Design of the pages and the portal: the OctoBox promo page with scroll storytelling, the updated home page, the wholesale client portal interface.",
@@ -1097,7 +1081,7 @@
       "result": "Every interface element rests on a requirement of the spec, so extras like a dashboard were removed.",
       "role": "Interface design: screens in two themes and one shared set of components for them.",
       "process": [
-        "The product narrowed along the way: the dashboard, manual choice of projects and glossaries, a separate proofreading step and the \"Redo\" button were removed. The translation is refined in the chat."
+        "The product narrowed along the way: the dashboard, manual choice of projects and glossaries and a separate proofreading step were removed. The translation is refined in the chat."
       ],
       "nums": [
         {
@@ -1435,7 +1419,7 @@
   },
   "vacation-plan": {
     "brief": {
-      "task": "A corporate vacation planning service with dense tables and three roles.",
+      "task": "Dense vacation data had to fit into readable tables, with separate rights for three roles.",
       "did": [
         "The vacation plan and settings for the head admin, a local admin and a user",
         "Tables with frozen columns and double headers, eight modal variants",
@@ -1498,7 +1482,7 @@
   },
   "lotus": {
     "brief": {
-      "task": "A concept site for an Asian restaurant, made for ourselves, to take the design all the way to a live site.",
+      "task": "Test on our own project how a design reaches a live site: from a dark palette to markup at five widths.",
       "did": [
         "A dark palette with burgundy, large dish photos and the focus on booking a table",
         "Home, About, a menu with tabs and dish cards with nutrition facts, contacts",
@@ -1688,7 +1672,7 @@
   },
   "prof-study": {
     "brief": {
-      "task": "A landing page for the holding's career guidance event for school and university students.",
+      "task": "The holding needed one page where a school or university student learns about the stages, sponsored education and professions, and applies.",
       "did": [
         "A first screen with a request form and the steps of taking part",
         "Blocks about the company, universities, the holding's professions and reviews from sponsored students",
@@ -2082,7 +2066,7 @@
       "did": [
         "Recording on two tracks: my microphone and the other person's sound",
         "Transcription on the graphics card, by speaker",
-        "Breakdown: the gist, agreements and tasks go into the knowledge base; a no-cloud mode for meetings under NDA"
+        "Breakdown: the gist, agreements and tasks go into the knowledge base; a no-cloud mode for confidential meetings"
       ],
       "result": "A few minutes after the call ends, the transcript, the gist and the tasks are already in the knowledge base.",
       "role": "My own tool: I came up with the recording, transcription by speaker and the meeting breakdown.",
@@ -2174,10 +2158,10 @@
       "did": [
         "A draft goes through several checks before it reaches me",
         "A bot in the cloud sends the post with buttons and publishes the approved one in its slot",
-        "Every edit is saved as a \"before → after\" pair and teaches the next drafts"
+        "Every edit is saved as a \"before → after\" pair"
       ],
-      "result": "I approve or edit a post with a button, publishing goes out on schedule, and the system writes closer and closer to my voice.",
-      "role": "My own project: I designed the rubrics, the drafting passes, the bot with buttons and learning from my edits.",
+      "result": "I approve or edit a post with a button, and publishing goes out on schedule.",
+      "role": "My own project: I designed the rubrics, the checking stages and the bot with buttons.",
       "process": [
         "The first drafts came out formulaic, so the text is now built in several passes: author, a cliché check, editor. My edits are saved, and the recurring ones become rules."
       ],
@@ -2457,7 +2441,7 @@
   },
   "salon-booking": {
     "brief": {
-      "task": "Online booking for salons and clinics through a bot, with a visit reminder.",
+      "task": "A client needs to book without a phone call and not forget the visit.",
       "did": [
         "Nearest days and free slots on buttons",
         "After booking, the time closes for others",
@@ -2527,7 +2511,7 @@
   },
   "fitness-bot": {
     "brief": {
-      "task": "A tracker of workouts, weight and diet in Telegram.",
+      "task": "Keep workouts, weight and meals in one chat instead of separate apps.",
       "did": [
         "Logs workouts and measurements, counts calories and macros from a photo of a dish",
         "Suggests recipes and answers questions as a trainer and a dietitian",
@@ -3343,17 +3327,6 @@
           {
             "shot": 29,
             "title": "M02: time tokens"
-          }
-        ]
-      },
-      {
-        "kind": "frames",
-        "variant": "one",
-        "title": "File cover",
-        "items": [
-          {
-            "shot": 30,
-            "title": "Every page of the file is labeled"
           }
         ]
       }

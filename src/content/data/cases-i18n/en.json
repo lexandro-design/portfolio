@@ -308,7 +308,7 @@
   },
   "osq": {
     "tagline": "website & client portal",
-    "lead": "One of the largest food packaging makers in the CIS: a home page with a live news feed, a scroll-animated promo page for the new OctoBox and a portal for wholesale clients.",
+    "lead": "One of the largest food packaging makers in the CIS: an updated home page with a live news feed and a portal for wholesale clients. Plus a scroll-animated promo page for the new OctoBox.",
     "client": "EnterSales · OSQ Group, food packaging",
     "sections": [
       {
@@ -410,7 +410,7 @@
     ]
   },
   "packaging-bots": {
-    "title": "AI bots for a packaging maker",
+    "title": "AI bot for a packaging maker",
     "tagline": "packaging picks and CRM leads",
     "lead": "A bot in the Bitrix24 chat picks packaging from the catalog, collects the client’s details and fills in the lead in the CRM. A short summary of the conversation lands in the lead card, and the knowledge base is updated every night.",
     "client": "EnterSales · OSQ Group, food packaging",
@@ -1123,7 +1123,7 @@
       {
         "title": "confidentiality",
         "body": [
-          "For meetings under NDA there is a separate mode: a local model does the breakdown, nothing goes to the cloud, and the result is stored apart from the general knowledge base."
+          "For confidential meetings there is a separate mode: a local model does the breakdown, nothing goes to the cloud, and the result is stored apart from the general knowledge base."
         ]
       }
     ],
@@ -1159,7 +1159,7 @@
         }
       ],
       "loop": {
-        "title": "meetings under NDA",
+        "title": "confidential meetings",
         "steps": [
           {
             "label": "local model",
@@ -1176,7 +1176,7 @@
   "channel-pipeline": {
     "title": "Telegram Channel Pipeline",
     "tagline": "posts approved in one tap",
-    "lead": "A system for running my channel: post drafts prepare themselves, I approve or edit them with buttons in a bot, and publishing goes out on schedule. My edits teach the system to write closer to my voice.",
+    "lead": "A system for running my channel: post drafts line up in a queue, I approve or edit them with buttons in a bot, and publishing goes out on schedule.",
     "client": "channel @lexandro_design",
     "sections": [
       {
@@ -1193,7 +1193,7 @@
         ]
       },
       {
-        "title": "learning",
+        "title": "edits",
         "body": [
           "Every edit is saved as a “before → after” pair, and the next drafts take it into account. A rubric in which ten posts in a row went out without edits can switch to automatic mode."
         ]

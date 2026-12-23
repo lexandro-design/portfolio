@@ -7,6 +7,7 @@ import type { Dict } from '@/i18n/dict'
 import { Arrow } from '@/components/ui/Arrow'
 import { ClientLogo } from '@/components/ui/ClientLogo'
 import { FlowCard } from '@/components/ui/FlowCard'
+import { nobr } from '@/components/ui/Nobr'
 import { HeroStage } from '../HeroStage'
 import styles from './CaseHero.module.css'
 
@@ -53,7 +54,8 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
     { label: t.facts.stack, value: item.stack.join(' · ') },
   ]
 
-  const toc = chapters.length > 0 && (
+  // Оглавление из одного пункта ничего не сообщает
+  const toc = chapters.length > 1 && (
     <nav className={styles.toc} aria-label={t.toc}>
       <span className={styles.tocLabel}>{t.toc}</span>
       <ol style={{ '--cols': chapters.length > 5 ? Math.ceil(chapters.length / 2) : chapters.length } as CSSProperties}>
@@ -101,8 +103,8 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
           </div>
 
           <h1 className={styles.title}>
-            {item.title}
-            <span className={styles.tagline}>{item.tagline}</span>
+            {nobr(item.title)}
+            <span className={styles.tagline}>{nobr(item.tagline)}</span>
           </h1>
 
           <div className={styles.intro} data-flow={flow ? '' : undefined} data-stage={stage ? '' : undefined}>
