@@ -41,6 +41,7 @@
 .tagline {
   display: block;
   color: var(--fg-secondary);
+  text-wrap: balance;
 }
 
 .arrow {
