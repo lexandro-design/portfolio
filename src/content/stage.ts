@@ -83,7 +83,7 @@ const STAGES: Record<string, Stage> = {
   'brain-search': { world: { src: '/cases/brain-search/3d', color: '#a04a72', focus: 0.5, cut: true } },
   'media-to-rag': { world: { src: '/cases/media-to-rag/3d', color: '#4f9a7c', focus: 0.5, cut: true } },
   'ai-console': { world: { src: '/cases/ai-console/3d', color: '#f2a63b', focus: 0.5, cut: true } },
-  'call-recorder': { world: { src: '/cases/call-recorder/3d', color: '#b0306f', focus: 0.5, wide: 60, cut: true } },
+  'call-recorder': { world: { src: '/cases/call-recorder/3d', color: '#b0306f', focus: 0.5, wide: 57, cut: true } },
   'art-school': { world: { src: '/cases/art-school/3d', color: '#e9654a', focus: 0.5, wide: 62, cut: true } },
   'garden-td': { model: { src: '/cases/garden-td/3d/zmey.bin', poster: '/cases/garden-td/3d/zmey.webp' } },
 }
