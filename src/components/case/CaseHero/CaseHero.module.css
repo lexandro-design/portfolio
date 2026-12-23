@@ -118,8 +118,8 @@
 }
 
 .flow {
+  align-self: start;
   aspect-ratio: 5 / 4;
-  max-block-size: 520px;
   overflow: hidden;
   border: 1px solid var(--border-hair);
   animation: rise var(--dur-reveal) var(--ease-out-expo) 240ms both;
@@ -177,7 +177,7 @@
 }
 
 .toc a:hover .tocN {
-  color: var(--case-accent);
+  color: var(--case-ink, var(--case-accent));
 }
 
 /* Кейс с объёмной сценой */
@@ -460,7 +460,7 @@
 /* Факты таблицей на линиях, как услуги на главной */
 .facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   margin-block-start: var(--space-3xl);
   border-block-start: 1px solid var(--border-hair);
   animation: rise var(--dur-reveal) var(--ease-out-expo) 240ms both;

@@ -32,6 +32,7 @@ export function Filmstrip({
           <figure
             key={shot.src}
             className={styles.figure}
+            data-tall={shot.w / shot.h < 0.66 || undefined}
             style={{ '--ratio': `${shot.w} / ${shot.h}` } as CSSProperties}
           >
             <Shot shot={shot} className={styles.image} zoom />

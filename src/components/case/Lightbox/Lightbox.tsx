@@ -57,8 +57,20 @@ export function Lightbox({ labels }: { labels: Labels }) {
       setZoom(null)
       setIndex(all.indexOf(img))
     }
+    // С клавиатуры: картинка в фокусе открывается Enter или пробелом, как кнопка
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return
+      const img = e.target as HTMLElement
+      if (!img.matches?.('img[data-zoom]')) return
+      e.preventDefault()
+      img.click()
+    }
     document.addEventListener('click', onClick)
-    return () => document.removeEventListener('click', onClick)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('click', onClick)
+      document.removeEventListener('keydown', onKey)
+    }
   }, [])
 
   useEffect(() => {
@@ -67,6 +79,19 @@ export function Lightbox({ labels }: { labels: Labels }) {
     if (index !== null && !dialog.open) dialog.showModal()
     if (index === null && dialog.open) dialog.close()
   }, [index])
+
+  // «Назад» на телефоне закрывает просмотр, а не уводит с кейса: у открытого просмотра своя запись в истории
+  const open = index !== null
+  useEffect(() => {
+    if (!open) return
+    history.pushState({ ...history.state, viewer: true }, '')
+    const onPop = () => setIndex(null)
+    window.addEventListener('popstate', onPop)
+    return () => {
+      window.removeEventListener('popstate', onPop)
+      if (history.state?.viewer) history.back()
+    }
+  }, [open])
 
   const step = (d: number) => {
     setZoom(null)

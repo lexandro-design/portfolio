@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { contacts } from '@/content/site'
 import { LOCALE_LABELS, LOCALES, localePath, type Locale } from '@/i18n/config'
 import { hasAi } from '@/content/ai'
+import { asset } from '@/lib/asset'
 import type { Dict } from '@/i18n/dict'
 import { CalmToggle } from '../CalmToggle'
 import { ThemeSwitch } from '../ThemeSwitch'
@@ -16,6 +17,7 @@ type Props = {
   locale: Locale
   rest: string
   t: Dict['nav']
+  cv: Dict['about']['cv']
 }
 
 /**
@@ -23,7 +25,7 @@ type Props = {
  * с разделами, языками и контактами. Нативный <dialog>: фокус, Esc и
  * инертный фон браузер держит сам.
  */
-export function MobileMenu({ links, locale, rest, t }: Props) {
+export function MobileMenu({ links, locale, rest, t, cv }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
@@ -98,6 +100,7 @@ export function MobileMenu({ links, locale, rest, t }: Props) {
                 key={l}
                 href={localePath(l, rest.startsWith('/ai') && !hasAi(l) ? '/' : rest)}
                 hrefLang={l}
+                scroll={rest.startsWith('/ai') && !hasAi(l)}
                 lang={l}
                 aria-current={l === locale ? 'true' : undefined}
                 onClick={() => setOpen(false)}
@@ -116,6 +119,11 @@ export function MobileMenu({ links, locale, rest, t }: Props) {
           <a href={contacts.github} target="_blank" rel="noreferrer">
             github
           </a>
+          {cv.file && (
+            <a href={asset(cv.file)} download={cv.file.split('/').pop()}>
+              {cv.label}
+            </a>
+          )}
         </div>
       </dialog>
     </>

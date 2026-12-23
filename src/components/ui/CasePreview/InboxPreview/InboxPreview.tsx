@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import styles from './InboxPreview.module.css'
-import { stillMotion } from '@/lib/still'
+import { useReduced } from '@/components/case/Showcase/hooks'
 
 type Props = {
   /** Воронки, по которым раскладывается почта */
@@ -21,13 +21,17 @@ const HOLD = 3
  */
 export function InboxPreview({ columns, mails }: Props) {
   const total = mails.length + HOLD + 1
-  const [step, setStep] = useState(total - 1)
+  const [now, setStep] = useState(total - 1)
+
+  const still = useReduced()
+  // Без движения стоит последний шаг: всё заполнено
+  const step = still ? total - 1 : now
 
   useEffect(() => {
-    if (stillMotion()) return
+    if (still) return
     const timer = window.setInterval(() => setStep((s) => (s + 1) % total), STEP)
     return () => window.clearInterval(timer)
-  }, [total])
+  }, [total, still])
 
   const sorted = Math.min(step, mails.length)
   const incoming = step < mails.length ? mails[step] : null

@@ -82,6 +82,8 @@ export function Browse({ pages, shots }: Props) {
             loading="lazy"
             decoding="async"
             data-zoom
+            role="button"
+            tabIndex={0}
             onAnimationEnd={still || reduced ? undefined : next}
           />
           <span className={styles.progress} aria-hidden="true">

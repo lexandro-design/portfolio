@@ -5,7 +5,7 @@ import type { ChatLine } from '@/content/cases'
 import { PHOTO } from '@/content/site'
 import { asset } from '@/lib/asset'
 import styles from './ChatPreview.module.css'
-import { stillMotion } from '@/lib/still'
+import { useReduced } from '@/components/case/Showcase/hooks'
 
 type Props = { lines: ChatLine[] }
 
@@ -109,13 +109,15 @@ export function ChatPreview({ lines }: Props) {
   const [phases] = useState(() => script(lines))
   const [step, setStep] = useState(phases.length - 1)
 
+  const still = useReduced()
+
   useEffect(() => {
-    if (stillMotion()) return
+    if (still) return
     const timer = window.setInterval(() => setStep((s) => (s + 1) % phases.length), STEP)
     return () => window.clearInterval(timer)
-  }, [phases])
+  }, [phases, still])
 
-  const { count, typing } = phases[step]
+  const { count, typing } = phases[still ? phases.length - 1 : step]
 
   return (
     <span className={styles.thread}>

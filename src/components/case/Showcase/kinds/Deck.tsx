@@ -68,6 +68,8 @@ export function Deck({ cards, shots, labels }: Props) {
                 decoding="async"
                 draggable={false}
                 data-zoom={depth === 0 || undefined}
+                role={depth === 0 ? 'button' : undefined}
+                tabIndex={depth === 0 ? 0 : undefined}
               />
             </figure>
           )

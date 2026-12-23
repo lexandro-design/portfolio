@@ -19,7 +19,6 @@ export function NextCase({ item, index, total, href, label }: Props) {
           <span className={styles.title}>
             {item.title}
             <span className={styles.tagline}>
-              <span className={styles.dot}> · </span>
               {item.tagline}
             </span>
           </span>

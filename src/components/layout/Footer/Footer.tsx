@@ -1,6 +1,7 @@
 'use client'
 
 import { contacts } from '@/content/site'
+import { asset } from '@/lib/asset'
 import { useLocale } from '../useLocale'
 import styles from './Footer.module.css'
 
@@ -32,6 +33,13 @@ export function Footer() {
               </a>
             </li>
           ))}
+          {t.about.cv.file && (
+            <li>
+              <a href={asset(t.about.cv.file)} download={t.about.cv.file.split('/').pop()}>
+                {t.about.cv.label}
+              </a>
+            </li>
+          )}
         </ul>
         <div className={`${styles.col} ${styles.end}`}>
           <span className={styles.status}>

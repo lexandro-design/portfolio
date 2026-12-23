@@ -22,7 +22,7 @@ export function CountUp({ value, className }: { value: string; className?: strin
     if (!m || !el || value.includes('→') || stillMotion()) return
     const target = Number(m[2].replace(/\s/g, ''))
     // Год и маленькие числа не анимируем: «2025» не должен набегать от нуля
-    if (target < 5 || (target >= 1990 && target <= 2100) || m[2].startsWith('0')) return
+    if (target < 20 || (target >= 1990 && target <= 2100) || m[2].startsWith('0')) return
     // Номер закона тоже: «152-ФЗ» не величина
     if (m[3].startsWith('-')) return
     const sep = /\s/.test(m[2])
@@ -33,7 +33,7 @@ export function CountUp({ value, className }: { value: string; className?: strin
       io.disconnect()
       const t0 = performance.now()
       const tick = (t: number) => {
-        const k = Math.min(1, (t - t0) / 1400)
+        const k = Math.min(1, (t - t0) / 700)
         const eased = 1 - Math.pow(1 - k, 4)
         setShown(`${m[1]}${fmt(Math.round(target * eased))}${m[3]}`)
         if (k < 1) raf = requestAnimationFrame(tick)

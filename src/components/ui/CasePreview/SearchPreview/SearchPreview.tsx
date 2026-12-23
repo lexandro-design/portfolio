@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from 'react'
 import styles from './SearchPreview.module.css'
-import { stillMotion } from '@/lib/still'
+import { useReduced } from '@/components/case/Showcase/hooks'
 
 type Props = { query: string; results: string[] }
 
@@ -18,13 +18,17 @@ const HOLD = 30
  */
 export function SearchPreview({ query, results }: Props) {
   const total = query.length + 4 + results.length * PER_RESULT + HOLD
-  const [t, setT] = useState(total - 1)
+  const [now, setT] = useState(total - 1)
+
+  const still = useReduced()
+  // Без движения стоит последний шаг: всё заполнено
+  const t = still ? total - 1 : now
 
   useEffect(() => {
-    if (stillMotion()) return
+    if (still) return
     const timer = window.setInterval(() => setT((x) => (x + 1) % total), TICK)
     return () => window.clearInterval(timer)
-  }, [total])
+  }, [total, still])
 
   const typed = query.slice(0, t)
   const shown = Math.max(0, Math.floor((t - query.length - 4) / PER_RESULT) + 1)

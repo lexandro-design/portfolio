@@ -73,7 +73,7 @@ export function Nav() {
               {t.nav.write}
             </Button>
           </span>
-          <MobileMenu links={links} locale={locale} rest={rest} t={t.nav} />
+          <MobileMenu links={links} locale={locale} rest={rest} t={t.nav} cv={t.about.cv} />
         </div>
       </div>
       <ScrollProgress />
