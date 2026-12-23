@@ -6,7 +6,7 @@ import { stillMotion } from '@/lib/still'
 
 type Props = {
   src: string
-  /** Файл @2x: берётся, если блок в физических пикселях шире width */
+  /** Файл @2x: берётся, если ролик в физических пикселях шире width */
   src2x?: string
   poster: string
   width: number
@@ -43,7 +43,11 @@ export function LoopVideo({ src, src2x, poster, width, height, className, style,
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          if (!video.src) video.src = src2x && video.clientWidth * devicePixelRatio > width * 1.05 ? src2x : src
+          if (!video.src) {
+            // Ролик с object-fit: cover бывает шире своего блока: считаем по обеим сторонам
+            const wide = Math.max(video.clientWidth, (video.clientHeight * width) / height)
+            video.src = src2x && wide * devicePixelRatio > width * 1.05 ? src2x : src
+          }
           video.play().catch(() => {})
         } else video.pause()
       },
@@ -51,7 +55,7 @@ export function LoopVideo({ src, src2x, poster, width, height, className, style,
     )
     io.observe(video)
     return () => io.disconnect()
-  }, [src, src2x, width, still])
+  }, [src, src2x, width, height, still])
 
   return (
     <video

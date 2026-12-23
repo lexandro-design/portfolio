@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties } from 'react'
 import type { Crop, Lift, Plane, Stage } from '@/content/stage'
-import { asset } from '@/lib/asset'
+import { asset, video2x } from '@/lib/asset'
 import { stillMotion } from '@/lib/still'
 import { useReduced } from '@/components/case/Showcase/hooks'
 import { LoopVideo } from '@/components/ui/Shot/LoopVideo'
@@ -133,7 +133,7 @@ export function HeroStage({ stage, label, hint, drag }: { stage: Stage; label: s
     const f = stage.film
     return (
       <div className={styles.film}>
-        <LoopVideo className={styles.video} src={asset(f.src)} poster={asset(f.poster)} width={1600} height={780} label={label} screen="wide" eager />
+        <LoopVideo className={styles.video} src={asset(f.src)} src2x={video2x(f.src)} poster={asset(f.poster)} width={1600} height={780} label={label} screen="wide" eager />
         <LoopVideo className={styles.video} src={asset(f.mobile.src)} poster={asset(f.mobile.poster)} width={750} height={1180} label={label} screen="narrow" eager />
       </div>
     )
