@@ -1772,27 +1772,27 @@
       "rows": [
         {
           "id": "webinar",
-          "key": "webinar:день:1",
+          "key": "webinar:日:1",
           "value": "ウェビナーのリンク"
         },
         {
           "id": "evening",
-          "key": "evening:день",
+          "key": "evening:日",
           "value": "明日の授業"
         },
         {
           "id": "task",
-          "key": "known:задание",
+          "key": "known:課題",
           "value": "新しい課題"
         },
         {
           "id": "d3",
-          "key": "deadline3:задание",
+          "key": "deadline3:課題",
           "value": "3 日前"
         },
         {
           "id": "d1",
-          "key": "deadline1:задание",
+          "key": "deadline1:課題",
           "value": "前日"
         }
       ]
