@@ -3247,10 +3247,11 @@
     "minor": true,
     "card": {
       "src": "/cases/salon-booking/tile.jpg",
+      "live": "/cases/salon-booking/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "bot"
   },
@@ -3383,10 +3384,11 @@
     "minor": true,
     "card": {
       "src": "/cases/dice-bots/tile.jpg",
+      "live": "/cases/dice-bots/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "bot"
   },
@@ -4490,6 +4492,8 @@
     },
     "card": {
       "src": "/cases/rag-mentor/tile.jpg",
+      "live": "/cases/rag-mentor/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
