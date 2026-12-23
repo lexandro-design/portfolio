@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect } from 'react'
+import { useEffect, type MouseEvent } from 'react'
 import { contacts, features } from '@/content/site'
 import { HTML_LANG, localePath } from '@/i18n/config'
 import { Button } from '@/components/ui/Button'
@@ -35,6 +35,13 @@ export function Nav() {
     document.documentElement.lang = HTML_LANG[locale]
   }, [locale])
 
+  // В кейсе «написать» открывает Telegram с тем же готовым текстом, что кнопка внизу страницы
+  const prefill = (e: MouseEvent) => {
+    const ready = document.querySelector<HTMLAnchorElement>('[data-case] a[href*="t.me/"][href*="?text="]')
+    const link = (e.target as Element).closest('a')
+    if (link) link.href = ready?.href ?? contacts.telegram
+  }
+
   return (
     <header className={styles.nav}>
       <div className={`container ${styles.inner}`}>
@@ -58,10 +65,14 @@ export function Nav() {
           <span className={styles.lang}>
             <LangSwitch locale={locale} rest={rest} label={t.nav.language} />
           </span>
-          <ThemeSwitch labels={t.nav.themes} label={t.nav.theme} />
-          <Button href={contacts.telegram} external className={styles.cta}>
-            {t.nav.write}
-          </Button>
+          <span className={styles.theme}>
+            <ThemeSwitch labels={t.nav.themes} label={t.nav.theme} />
+          </span>
+          <span className={styles.write} onClickCapture={prefill}>
+            <Button href={contacts.telegram} external className={styles.cta}>
+              {t.nav.write}
+            </Button>
+          </span>
           <MobileMenu links={links} locale={locale} rest={rest} t={t.nav} />
         </div>
       </div>

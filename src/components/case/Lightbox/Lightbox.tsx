@@ -5,7 +5,16 @@ import { Arrow } from '@/components/ui/Arrow'
 import styles from './Lightbox.module.css'
 
 /** tall — страница целиком: показываем по ширине и листаем внутри, а не ужимаем в экран */
-type Item = { src: string; alt: string; tall: boolean }
+type Item = { src: string; full: string; width: number; alt: string; tall: boolean }
+
+// Увеличенная картинка на телефоне: таблицы и макеты читаются, а вбок листать недолго
+const ZOOM = 1200
+
+/** Самый крупный файл из srcset: увеличенной картинке 1x не хватает */
+function largest(img: HTMLImageElement) {
+  const [src, w] = img.srcset.split(',').pop()?.trim().split(' ') ?? []
+  return src ? { full: src, width: parseInt(w) } : { full: img.currentSrc || img.src, width: Number(img.getAttribute('width')) }
+}
 
 // Выше этого соотношения картинка в экран не влезает читаемой
 const TALL = 1.3
@@ -22,7 +31,11 @@ export function Lightbox({ labels }: { labels: Labels }) {
   const ref = useRef<HTMLDialogElement>(null)
   const [items, setItems] = useState<Item[]>([])
   const [index, setIndex] = useState<number | null>(null)
-  const touch = useRef<number | null>(null)
+  const touch = useRef<{ x: number; y: number } | null>(null)
+  const stage = useRef<HTMLDivElement>(null)
+  /** Увеличена ли картинка и куда нажали, долями от её сторон */
+  const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null)
+  const [zoomable, setZoomable] = useState(false)
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -34,12 +47,14 @@ export function Lightbox({ labels }: { labels: Labels }) {
       setItems(
         all.map((i) => ({
           src: i.currentSrc || i.src,
+          ...largest(i),
           alt: i.alt,
           // Размер файла из атрибутов: в галерее картинка обрезана кадром, её
           // отрисованная высота про саму страницу ничего не говорит
           tall: Number(i.getAttribute('height')) / Number(i.getAttribute('width')) > TALL,
         })),
       )
+      setZoom(null)
       setIndex(all.indexOf(img))
     }
     document.addEventListener('click', onClick)
@@ -53,8 +68,10 @@ export function Lightbox({ labels }: { labels: Labels }) {
     if (index === null && dialog.open) dialog.close()
   }, [index])
 
-  const step = (d: number) =>
+  const step = (d: number) => {
+    setZoom(null)
     setIndex((i) => (i === null || items.length === 0 ? i : (i + d + items.length) % items.length))
+  }
 
   useEffect(() => {
     if (index === null) return
@@ -68,20 +85,43 @@ export function Lightbox({ labels }: { labels: Labels }) {
 
   const current = index === null ? null : items[index]
 
+  // Увеличивать есть смысл только на узком экране и когда файл заметно крупнее показанного
+  const canZoom = (img: HTMLImageElement) =>
+    matchMedia('(max-width: 1023px)').matches && !!current && Math.min(ZOOM, current.width) > img.clientWidth * 1.3
+
+  useEffect(() => {
+    const box = stage.current
+    const img = box?.querySelector('img')
+    if (!zoom || !box || !img) return
+    box.scrollTo(
+      img.offsetLeft + zoom.x * img.offsetWidth - box.clientWidth / 2,
+      img.offsetTop + zoom.y * img.offsetHeight - box.clientHeight / 2,
+    )
+  }, [zoom])
+
   return (
     <dialog
       ref={ref}
       className={styles.box}
       aria-label={labels.viewer}
-      onClose={() => setIndex(null)}
+      onClose={() => {
+        setZoom(null)
+        setIndex(null)
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) setIndex(null)
       }}
-      onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
+      onTouchStart={(e) => {
+        // Два пальца — это щипок, увеличенную картинку пальцем двигают: в обоих случаях не листаем
+        const t = e.touches
+        const pinched = (window.visualViewport?.scale ?? 1) > 1.01
+        touch.current = t.length > 1 || zoom || pinched ? null : { x: t[0].clientX, y: t[0].clientY }
+      }}
       onTouchEnd={(e) => {
         if (touch.current === null) return
-        const dx = e.changedTouches[0].clientX - touch.current
-        if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1)
+        const dx = e.changedTouches[0].clientX - touch.current.x
+        const dy = e.changedTouches[0].clientY - touch.current.y
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1)
         touch.current = null
       }}
     >
@@ -96,9 +136,30 @@ export function Lightbox({ labels }: { labels: Labels }) {
               {labels.close}
             </button>
           </div>
-          <div className={styles.stage} data-tall={current.tall || undefined}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- уже загруженная картинка со страницы */}
-            <img key={current.src} className={styles.image} src={current.src} alt={current.alt} />
+          <div className={styles.frame}>
+            <div
+              ref={stage}
+              className={styles.stage}
+              data-tall={current.tall || undefined}
+              data-zoomed={zoom ? '' : undefined}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- уже загруженная картинка со страницы */}
+              <img
+                key={current.src}
+                className={styles.image}
+                src={zoom ? current.full : current.src}
+                alt={current.alt}
+                style={zoom ? { inlineSize: Math.min(ZOOM, current.width) } : undefined}
+                onLoad={(e) => setZoomable(canZoom(e.currentTarget) || !!zoom)}
+                onClick={(e) => {
+                  if (zoom) return setZoom(null)
+                  if (!canZoom(e.currentTarget)) return
+                  const r = e.currentTarget.getBoundingClientRect()
+                  setZoom({ x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height })
+                }}
+              />
+            </div>
+            {zoomable && <span className={styles.zoom} data-zoomed={zoom ? '' : undefined} aria-hidden="true" />}
           </div>
           {items.length > 1 && (
             <div className={styles.nav}>
