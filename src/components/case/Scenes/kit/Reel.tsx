@@ -67,11 +67,13 @@ export function Reel({ base, stills, rates, step, run, className, pan }: Props) 
     return () => ro.disconnect()
   }, [])
   const n = stills.length
+  // По номеру, а не по очереди: на переходе к началу последний ролик лежит выше первого и гаснет поверх него
+  const near = size === null ? [] : [(step + n - 1) % n, step, (step + 1) % n].sort((a, b) => a - b)
   return (
     <div ref={box} className={className} data-pan={pan}>
       {/* eslint-disable-next-line @next/next/no-img-element -- статическая выгрузка, оптимизатора next/image нет */}
       <img className={styles.film} src={asset(`${base}/idle.webp`)} srcSet={`${asset(`${base}/idle.webp`)} 1600w, ${asset(`${base}/idle-lg.webp`)} 2560w`} sizes="(max-width: 767px) 100vw, 70vw" alt="" width={1600} height={900} decoding="async" data-on />
-      {size !== null && [(step + n - 1) % n, step, (step + 1) % n].map((i) => (
+      {near.map((i) => (
         <Clip key={`${i}${size}`} src={asset(`${base}/s${i}${size}.mp4`)} still={stills[i]} rate={rates?.[i] ?? 1} on={i === step} run={run} />
       ))}
     </div>
