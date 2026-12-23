@@ -172,9 +172,9 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
         <AiStudy locale={locale} id={study} />
       ) : (
         <>
-          {show && pace === 'show' && <Showcase data={show} item={item} t={t.case.show} pace={pace} part="lead" />}
+          {/* Задача и результат идут до кадров: сначала понятно, что решали */}
           {show && <Brief brief={show.brief} t={t.case.brief} />}
-          {show && <Showcase data={show} item={item} t={t.case.show} pace={pace} part={pace === 'show' ? 'rest' : 'all'} cast={cast} />}
+          {show && <Showcase data={show} item={item} t={t.case.show} pace={pace} part="all" cast={pace === 'show' ? null : cast} />}
           <CaseBody item={item} t={t.case} used={used} gallery={!NO_GALLERY.has(slug)} />
           {chapters.length > 1 && <ChapterRail chapters={chapters} label={t.case.toc} />}
         </>
