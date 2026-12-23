@@ -5,6 +5,8 @@
 
 .stage {
   position: relative;
+  justify-self: center;
+  inline-size: 100%;
   overflow: hidden;
   background: #050505;
 }
@@ -14,7 +16,16 @@
   inline-size: 100%;
   block-size: auto;
   aspect-ratio: 16 / 9;
-  object-fit: contain;
+  /* ролик чуть другой пропорции заполняет рамку: предмет в центре, по краям только фон */
+  object-fit: cover;
+}
+
+/* Низкий широкий экран (2560×1080): ролик и ряд миниатюр целиком в окне */
+@media (min-width: 1025px) and (min-aspect-ratio: 2/1) {
+  .root:not([data-single]) {
+    inline-size: min(100%, (100svh - 330px) * 16 / 9);
+    margin-inline: auto;
+  }
 }
 
 /* Одна сцена — в своей пропорции и не во всю ширину, чтобы не раздувать её */
@@ -69,7 +80,7 @@
   inline-size: 100%;
   block-size: auto;
   aspect-ratio: 16 / 9;
-  object-fit: contain;
+  object-fit: cover;
   background: #050505;
   border: 1px solid var(--border-hair);
   opacity: 0.55;

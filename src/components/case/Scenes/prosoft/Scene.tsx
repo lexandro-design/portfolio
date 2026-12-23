@@ -46,7 +46,7 @@ function Loop({ id, phone, run }: { id: string; phone: boolean; run: boolean }) 
   return (
     <div className={styles.loop}>
       {/* eslint-disable-next-line @next/next/no-img-element -- статическая выгрузка, оптимизатора next/image нет */}
-      <img className={styles.media} src={asset(`${name}.webp`)} alt="" width={1600} height={800} decoding="async" />
+      <img className={styles.media} src={asset(`${name}.webp`)} alt="" width={2560} height={1280} decoding="async" />
       {run && <video key={name} ref={ref} className={styles.media} src={asset(`${name}.mp4`)} muted loop playsInline autoPlay preload="auto" aria-hidden="true" />}
     </div>
   )
@@ -82,7 +82,7 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
         <Top item={item} meta={meta} />
       </div>
 
-      <div className={styles.band}>
+      <div className={`container ${styles.band}`}>
         <div className={styles.stage}>
           {prev && <Loop key={prev} id={prev} phone={phone} run={false} />}
           <div key={cur.id} className={styles.now}>

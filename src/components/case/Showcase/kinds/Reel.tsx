@@ -15,10 +15,12 @@ type Props = { items: { shot: number; title: string }[]; shots: Shot[] }
 export function Reel({ items, shots }: Props) {
   const [i, setI] = useState(0)
   const shot = shots[items[i].shot]
+  // рамка не шире ролика: иначе по бокам чёрные поля. Четверть запаса, чтобы сцена не прыгала на обычном экране
+  const fit = shot.video ? videoFit(shot.video)?.maxInlineSize : undefined
 
   return (
     <div className={styles.root} data-single={items.length === 1 || undefined}>
-      <figure className={styles.stage}>
+      <figure className={styles.stage} style={fit ? { maxInlineSize: Number(fit) * 1.25 } : undefined}>
         {shot.video ? (
           <LoopVideo
             key={shot.src}
@@ -29,7 +31,6 @@ export function Reel({ items, shots }: Props) {
             width={shot.w}
             height={shot.h}
             label={shot.caption}
-            style={videoFit(shot.video)}
           />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element -- статическая выгрузка

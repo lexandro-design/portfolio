@@ -239,7 +239,7 @@ export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
         <Top item={item} meta={meta} />
       </div>
 
-      <div className={styles.band}>
+      <div className={`container ${styles.band}`}>
         <div className={styles.under}>
           <div className={styles.pick} role="group" aria-label={d.labels.theme}>
             <span>{d.labels.theme}</span>
