@@ -1,10 +1,9 @@
-import { sectionIndex, THEMES } from '@/content/site'
+import { sectionIndex } from '@/content/site'
 import { getCases, getListed } from '@/content/cases-i18n'
-import { AI_LOCALES } from '@/content/ai'
-import { CAST_COUNT, getCast } from '@/content/casts'
+import { getCast } from '@/content/casts'
 import { previewOf } from '@/content/flows'
 import { getShowcase } from '@/content/showcase'
-import { HTML_LANG, localePath, LOCALES, type Locale } from '@/i18n/config'
+import { HTML_LANG, localePath, type Locale } from '@/i18n/config'
 import { getDict } from '@/i18n/dict'
 import { agree } from '@/lib/plural'
 import { SectionHeader } from '@/components/ui/SectionHeader'
@@ -44,17 +43,6 @@ export function HomePage({ locale }: { locale: Locale }) {
   // Цифры кейсов из блока «Коротко»: крупная плитка подборки показывает их рядом с названием
   const facts = Object.fromEntries(items.map((c) => [c.slug, getShowcase(locale, c.slug)?.brief.nums ?? []]))
 
-  const n = t.system.stack.numbers
-  // Главная и кейсы на каждом языке плюс обзор /ai/ там, где он есть
-  const pages = (all.length + 1) * LOCALES.length + AI_LOCALES.length
-  const count = (v: number, l: string) => agree(locale, v, l)
-  const numbers = [
-    { v: items.length, l: count(items.length, n.cases) },
-    { v: LOCALES.length, l: n.langs },
-    { v: THEMES.length, l: n.themes },
-    { v: CAST_COUNT, l: count(CAST_COUNT, n.casts) },
-    { v: pages, l: count(pages, n.pages) },
-  ]
   const examples = EXAMPLES.map(({ slug, did }) => {
     const brief = getShowcase(locale, slug)?.brief
     const item = items.find((c) => c.slug === slug)
@@ -121,7 +109,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section id="system" className={styles.section}>
         <div className="container">
           <SectionHeader index={sectionIndex('system')} copy={t.sections.system} />
-          <System t={t.system} themes={{ label: t.nav.theme, labels: t.nav.themes }} numbers={numbers} />
+          <System t={t.system} themes={{ label: t.nav.theme, labels: t.nav.themes }} />
         </div>
       </section>
 
