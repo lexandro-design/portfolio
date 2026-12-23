@@ -81,13 +81,15 @@ export function Top({ item, meta }: Pick<SceneProps, 'item' | 'meta'>) {
       style={{ '--world': color, '--wide': `${wide}vw`, '--part': (wide * 1.1) / 100 } as CSSProperties}
     >
       <div className="container">
-        {head}
-        <div className={hero.intro} data-stage="">
-          <div className={hero.lead}>
-            <p>{item.lead}</p>
-          </div>
-          <div className={hero.stage}>
-            <HeroStage stage={stage} label={`${item.title}: ${item.tagline}`} hint="" drag={meta.drag} />
+        <div className={hero.top}>
+          {head}
+          <div className={hero.intro} data-stage="">
+            <div className={hero.lead}>
+              <p>{item.lead}</p>
+            </div>
+            <div className={hero.stage}>
+              <HeroStage stage={stage} label={`${item.title}: ${item.tagline}`} hint="" drag={meta.drag} />
+            </div>
           </div>
         </div>
       </div>

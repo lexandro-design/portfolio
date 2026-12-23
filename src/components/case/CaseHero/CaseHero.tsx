@@ -43,7 +43,7 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
   const toc = chapters.length > 0 && (
     <nav className={styles.toc} aria-label={t.toc}>
       <span className={styles.tocLabel}>{t.toc}</span>
-      <ol>
+      <ol style={{ '--cols': chapters.length > 5 ? Math.ceil(chapters.length / 2) : chapters.length } as CSSProperties}>
         {chapters.map((c, i) => (
           <li key={c.id} style={{ animationDelay: `${240 + i * 60}ms` }}>
             <a href={`#${c.id}`}>
@@ -71,50 +71,52 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
       style={stage?.world ? ({ '--world': stage.world.color, '--wide': `${stage.world.wide ?? 68}vw`, '--part': ((stage.world.wide ?? 68) * 1.1) / 100 } as CSSProperties) : undefined}
     >
       <div className="container">
-        <Link href={back.href} className={styles.back}>
-          <Arrow dir="left" />
-          {back.label}
-        </Link>
+        <div className={styles.top}>
+          <Link href={back.href} className={styles.back}>
+            <Arrow dir="left" />
+            {back.label}
+          </Link>
 
-        <div className={styles.meta}>
-          <span>
-            case {pad(index)} / {pad(total)} · {item.label}
-          </span>
-          <span className={styles.metaEnd}>
-            {item.logo && <ClientLogo logo={item.logo} label={item.client} className={styles.logo} />}
-            <span data-year>{item.year}</span>
-          </span>
-        </div>
-
-        <h1 className={styles.title}>
-          {item.title}
-          <span className={styles.tagline}>{item.tagline}</span>
-        </h1>
-
-        <div className={styles.intro} data-flow={flow ? '' : undefined} data-stage={stage ? '' : undefined}>
-          <div className={styles.lead}>
-            <p>{item.lead}</p>
-            {item.credit && (
-              <a href={item.credit.href} target="_blank" rel="noreferrer" className={styles.credit}>
-                <span className={styles.creditRole}>{item.credit.kind === 'with' ? t.creditWith : t.credit}</span>
-                <span>github.com/{item.credit.handle}</span>
-                <Arrow size={14} dir="up-right" />
-              </a>
-            )}
-            {flow && toc}
+          <div className={styles.meta}>
+            <span>
+              case {pad(index)} / {pad(total)} · {item.label}
+            </span>
+            <span className={styles.metaEnd}>
+              {item.logo && <ClientLogo logo={item.logo} label={item.client} className={styles.logo} />}
+              <span data-year>{item.year}</span>
+            </span>
           </div>
 
-          {stage ? (
-            <div className={styles.stage}>
-              <HeroStage stage={stage} label={`${item.title}: ${item.tagline}`} hint={t.fire} drag={t.drag} />
+          <h1 className={styles.title}>
+            {item.title}
+            <span className={styles.tagline}>{item.tagline}</span>
+          </h1>
+
+          <div className={styles.intro} data-flow={flow ? '' : undefined} data-stage={stage ? '' : undefined}>
+            <div className={styles.lead}>
+              <p>{item.lead}</p>
+              {item.credit && (
+                <a href={item.credit.href} target="_blank" rel="noreferrer" className={styles.credit}>
+                  <span className={styles.creditRole}>{item.credit.kind === 'with' ? t.creditWith : t.credit}</span>
+                  <span>github.com/{item.credit.handle}</span>
+                  <Arrow size={14} dir="up-right" />
+                </a>
+              )}
+              {flow && toc}
             </div>
-          ) : flow ? (
-            <div className={styles.flow}>
-              <FlowCard flow={flow} size="big" />
-            </div>
-          ) : (
-            toc
-          )}
+
+            {stage ? (
+              <div className={styles.stage}>
+                <HeroStage stage={stage} label={`${item.title}: ${item.tagline}`} hint={t.fire} drag={t.drag} />
+              </div>
+            ) : flow ? (
+              <div className={styles.flow}>
+                <FlowCard flow={flow} size="big" />
+              </div>
+            ) : (
+              toc
+            )}
+          </div>
         </div>
 
         {stage && toc}
