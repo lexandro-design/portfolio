@@ -104,7 +104,7 @@ export function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
       >
         <Scene
           item={item}
-          meta={{ index: index + 1, total: items.length, back }}
+          meta={{ index: index + 1, total: items.length, back, drag: t.case.drag }}
           facts={facts}
           brief={study ? null : show.brief}
           t={t.case}

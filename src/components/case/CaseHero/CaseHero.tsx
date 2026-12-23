@@ -66,6 +66,7 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
       data-stage={kind}
       data-light={stage?.world?.light || undefined}
       data-cut={stage?.world?.cut || undefined}
+      data-scrub={stage?.world?.scrub ? '' : undefined}
       data-long={isLong(item) || undefined}
       style={stage?.world ? ({ '--world': stage.world.color, '--wide': `${stage.world.wide ?? 68}vw`, '--part': ((stage.world.wide ?? 68) * 1.1) / 100 } as CSSProperties) : undefined}
     >
@@ -105,7 +106,7 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
 
           {stage ? (
             <div className={styles.stage}>
-              <HeroStage stage={stage} label={`${item.title}: ${item.tagline}`} hint={t.fire} />
+              <HeroStage stage={stage} label={`${item.title}: ${item.tagline}`} hint={t.fire} drag={t.drag} />
             </div>
           ) : flow ? (
             <div className={styles.flow}>

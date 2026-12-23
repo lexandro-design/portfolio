@@ -76,6 +76,7 @@ export function Top({ item, meta }: Pick<SceneProps, 'item' | 'meta'>) {
       data-stage="world"
       data-light={light || undefined}
       data-cut={cut || undefined}
+      data-scrub={stage.world.scrub ? '' : undefined}
       data-long={isLong(item) || undefined}
       style={{ '--world': color, '--wide': `${wide}vw`, '--part': (wide * 1.1) / 100 } as CSSProperties}
     >
@@ -86,7 +87,7 @@ export function Top({ item, meta }: Pick<SceneProps, 'item' | 'meta'>) {
             <p>{item.lead}</p>
           </div>
           <div className={hero.stage}>
-            <HeroStage stage={stage} label={`${item.title}: ${item.tagline}`} hint="" />
+            <HeroStage stage={stage} label={`${item.title}: ${item.tagline}`} hint="" drag={meta.drag} />
           </div>
         </div>
       </div>

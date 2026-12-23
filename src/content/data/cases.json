@@ -3295,10 +3295,11 @@
     "minor": true,
     "card": {
       "src": "/cases/team-reports/tile.jpg",
+      "live": "/cases/team-reports/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
-      "h": 860,
-      "perLocale": true
+      "h": 860
     },
     "order": "automation"
   },

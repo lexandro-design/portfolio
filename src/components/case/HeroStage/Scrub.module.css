@@ -1,0 +1,76 @@
+/* Сцену мотают рукой: полоса с точками шагов и подсказка внизу кадра */
+.area {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.area[data-grab] {
+  cursor: grabbing;
+}
+
+.bar {
+  position: absolute;
+  inset-block-end: 4%;
+  inset-inline-start: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  align-content: end;
+  color: var(--fg-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--type-mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition:
+    opacity 0.5s,
+    color var(--dur-fast) var(--ease-out-quart);
+}
+
+.bar[data-on] {
+  opacity: 1;
+}
+
+.area:hover .bar,
+.bar:focus-visible {
+  color: var(--fg-primary);
+}
+
+.track {
+  position: relative;
+  inline-size: 220px;
+  block-size: 2px;
+  background: color-mix(in oklab, var(--fg-primary) 22%, transparent);
+}
+
+.track i {
+  position: absolute;
+  inset-block-start: -2px;
+  inline-size: 6px;
+  block-size: 6px;
+  margin-inline-start: -3px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--fg-primary) 55%, var(--bg-base));
+}
+
+.head {
+  position: absolute;
+  inset-block-start: -5px;
+  inset-inline-start: 0;
+  inline-size: 12px;
+  block-size: 12px;
+  margin-inline-start: -6px;
+  border-radius: 50%;
+  background: var(--fg-primary);
+  transform: translateX(calc(var(--at, 0) * 220px));
+}
+
+.area[data-grab] .head {
+  scale: 1.25;
+}

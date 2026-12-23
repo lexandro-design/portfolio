@@ -24,6 +24,10 @@ export type Plane = {
   dim?: boolean
 }
 
+/** Петлю мотают рукой. Секунды ролика: tap — откуда начинается история по нажатию, stops — где она встаёт, когда отпустили.
+ *  Ролик пишется с частыми опорными кадрами (pack2.py kk=12), иначе перемотка дёргается */
+export type Scrub = { tap: number; stops: number[] }
+
 export type Stage = {
   /** Наклон всей сцены */
   tilt?: { rx?: number; ry?: number; rz?: number }
@@ -37,7 +41,7 @@ export type Stage = {
   /** Свой мир кейса: 3D-ролик с картой глубины, цвет шапки и точка кадра, которая остаётся на телефоне. light — светлый мир, текст тёмный,
    *  cut — сцена вырезана, фон шапки даёт тема сайта, color только подкрашивает его,
    *  wide — ширина сцены в vw, если длинный заголовок иначе ложится на неё */
-  world?: { src: string; color: string; focus?: number; light?: boolean; wide?: number; cut?: boolean }
+  world?: { src: string; color: string; focus?: number; light?: boolean; wide?: number; cut?: boolean; scrub?: Scrub }
   /** Готовый 3D-ролик во всю сцену */
   film?: { src: string; poster: string; mobile: { src: string; poster: string } }
 }
@@ -52,7 +56,7 @@ const STAGES: Record<string, Stage> = {
     },
   },
   otrx: { world: { src: '/cases/otrx/3d', color: '#1560c0', focus: 0.55, cut: true } },
-  'meeting-rooms': { world: { src: '/cases/meeting-rooms/3d', color: '#4d8fd6', focus: 0.5, wide: 55, cut: true } },
+  'meeting-rooms': { world: { src: '/cases/meeting-rooms/3d', color: '#4d8fd6', focus: 0.5, wide: 52, cut: true } },
   saldo: { world: { src: '/cases/saldo/3d', color: '#0f9b67', focus: 0.5, wide: 64, cut: true } },
   'pix-bi': { world: { src: '/cases/pix-bi/3d', color: '#5b3fd6', focus: 0.5, wide: 62, cut: true } },
   'vacation-plan': { world: { src: '/cases/vacation-plan/3d', color: '#f0a93a', focus: 0.5, wide: 60, cut: true } },
@@ -60,7 +64,7 @@ const STAGES: Record<string, Stage> = {
   lotus: { world: { src: '/cases/lotus/3d', color: '#b3202a', focus: 0.5, wide: 62, cut: true } },
   'ubiray-rf': { world: { src: '/cases/ubiray-rf/3d', color: '#ffa21f', focus: 0.5, wide: 60, cut: true } },
   'ai-translator': { world: { src: '/cases/ai-translator/3d', color: '#2f63e0', focus: 0.5, cut: true } },
-  'packaging-bots': { world: { src: '/cases/packaging-bots/3d', color: '#12a08d', focus: 0.5, wide: 58, cut: true } },
+  'packaging-bots': { world: { src: '/cases/packaging-bots/3d', color: '#12a08d', focus: 0.5, wide: 58, cut: true, scrub: { tap: 3, stops: [3.3, 3.87, 4.4, 5.17, 0.43, 1.2, 1.67, 2.02] } } },
   tsekh: { world: { src: '/cases/tsekh/3d', color: '#d9471f', focus: 0.5, wide: 60, cut: true } },
   osq: { world: { src: '/cases/osq/3d', color: '#1fb68c', focus: 0.5, cut: true } },
   'tg-assistant': { world: { src: '/cases/tg-assistant/3d', color: '#2f6fc8', focus: 0.5, cut: true } },
@@ -85,6 +89,7 @@ const STAGES: Record<string, Stage> = {
   'ai-console': { world: { src: '/cases/ai-console/3d', color: '#f2a63b', focus: 0.5, cut: true } },
   'call-recorder': { world: { src: '/cases/call-recorder/3d', color: '#b0306f', focus: 0.5, wide: 57, cut: true } },
   'art-school': { world: { src: '/cases/art-school/3d', color: '#e9654a', focus: 0.5, wide: 62, cut: true } },
+  'team-reports': { world: { src: '/cases/team-reports/3d', color: '#c99a4a', focus: 0.5, cut: true } },
   'garden-td': { model: { src: '/cases/garden-td/3d/zmey.bin', poster: '/cases/garden-td/3d/zmey.webp' } },
 }
 
