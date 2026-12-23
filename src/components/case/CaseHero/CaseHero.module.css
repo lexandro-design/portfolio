@@ -144,7 +144,7 @@
 .toc a {
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr) auto;
-  align-items: center;
+  align-items: baseline;
   gap: var(--space-xs);
   padding-block: 14px;
   font-size: var(--type-body);
@@ -205,8 +205,20 @@
 
 .hero[data-stage] .toc ol {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   column-gap: var(--space-md);
+}
+
+/* Глав до пяти стоят в один ряд, больше — в два ровных: последняя не остаётся одна на строке */
+@media (min-width: 768px) {
+  .hero[data-stage] .toc ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero[data-stage] .toc ol {
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  }
 }
 
 .hero[data-stage] .facts {
@@ -340,14 +352,11 @@
   mask-image: none;
 }
 
+/* Верх шапки (ссылка назад, заголовок, описание) не ниже предметов: оглавление и факты начинаются сразу под ними.
+   Внизу кадра пустые 7 % */
 @media (min-width: 1200px) {
-  .hero[data-cut] {
-    min-block-size: calc(var(--scene) / 1.42 * 0.93 + var(--space-lg));
-  }
-
-  /* Оглавление и факты начинаются ниже предметов: внизу кадра пустые 7 %, 150px занимают ссылка назад и строка над заголовком */
-  .hero[data-cut] .intro {
-    min-block-size: calc(var(--scene) / 1.42 * 0.93 - 150px);
+  .hero[data-cut] .top {
+    min-block-size: calc(var(--scene) / 1.42 * 0.93 - var(--space-lg));
   }
 }
 
@@ -422,6 +431,8 @@
   position: absolute;
   z-index: -1;
   inset: -18% -16% -7%;
+  /* Шапка кончается сразу под предметами: свет гаснет до её края, иначе срезан ровной линией */
+  mask-image: linear-gradient(#000 60%, transparent 91%);
   background: radial-gradient(
     closest-side,
     var(--lit),
@@ -465,7 +476,7 @@
 /* Факты таблицей на линиях, как услуги на главной */
 .facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   margin-block-start: var(--space-3xl);
   border-block-start: 1px solid var(--border-hair);
   animation: rise var(--dur-reveal) var(--ease-out-expo) 240ms both;

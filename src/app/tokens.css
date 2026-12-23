@@ -73,8 +73,8 @@
   --type-body-lg: 18px;
   --type-body: 17px;
   --type-body-sm: 15px;
-  --type-mono: 12px;
-  --type-mono-sm: 11px;
+  --type-mono: 13px;
+  --type-mono-sm: 12px;
 
   /* ---------- Движение (Motion Lab) ---------- */
   --dur-fast: 150ms;
@@ -99,8 +99,8 @@
     --type-body-lg: 20px;
     --type-body: 18px;
     --type-body-sm: 16px;
-    --type-mono: 13px;
-    --type-mono-sm: 12px;
+    --type-mono: 14px;
+    --type-mono-sm: 13px;
   }
 }
 

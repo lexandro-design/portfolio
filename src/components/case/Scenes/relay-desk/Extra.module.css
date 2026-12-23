@@ -58,6 +58,7 @@
   letter-spacing: 0.06em;
   color: var(--fg-secondary);
   text-transform: uppercase;
+  white-space: nowrap;
   cursor: pointer;
   background: none;
   border: 1px solid var(--border-hair);
