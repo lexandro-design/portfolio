@@ -24,6 +24,19 @@ type Props = {
   chapters: { id: string; title: string }[]
   /** У автоматизаций справа живая схема «как работает», оглавление уходит под лид */
   flow?: Flow | null
+  /** Кем я был в проекте: на телефоне строкой под лидом, шире стоит в блоке «Коротко» */
+  role?: string
+}
+
+/** Роль в проекте. Кто открыл кейс по ссылке с телефона, видит её на первом-втором экране, а не на четвёртом */
+export function Mine({ role, label }: { role?: string; label: string }) {
+  if (!role) return null
+  return (
+    <p className={styles.mine}>
+      <span>{label}</span>
+      {role}
+    </p>
+  )
 }
 
 /**
@@ -32,7 +45,7 @@ type Props = {
  * У дизайн-кейсов рядом с лидом объёмная сцена из экранов (content/stage.ts):
  * работа видна на первом экране, оглавление уходит строкой под неё
  */
-export function CaseHero({ item, index, total, t, directions, back, chapters, flow }: Props) {
+export function CaseHero({ item, index, total, t, directions, back, chapters, flow, role }: Props) {
   const facts = [
     { label: t.facts.client, value: item.client },
     { label: t.facts.year, value: item.year },
@@ -95,6 +108,7 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
           <div className={styles.intro} data-flow={flow ? '' : undefined} data-stage={stage ? '' : undefined}>
             <div className={styles.lead}>
               <p>{item.lead}</p>
+              <Mine role={role} label={t.brief.role} />
               {item.credit && (
                 <a href={item.credit.href} target="_blank" rel="noreferrer" className={styles.credit}>
                   <span className={styles.creditRole}>{item.credit.kind === 'with' ? t.creditWith : t.credit}</span>
@@ -102,7 +116,7 @@ export function CaseHero({ item, index, total, t, directions, back, chapters, fl
                   <Arrow size={14} dir="up-right" />
                 </a>
               )}
-              {flow && toc}
+              {flow && !stage && toc}
             </div>
 
             {stage ? (

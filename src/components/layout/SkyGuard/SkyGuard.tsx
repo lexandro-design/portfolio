@@ -104,6 +104,8 @@ export function SkyGuard() {
     const onReady = () => {
       ready = true
       clearTimeout(late)
+      /* Загрузилось: подсказка про долгую загрузку больше не нужна */
+      setWarn((old) => (old === 'slow' ? null : old))
     }
     const onHeavy = () => raise('lag')
     const onScroll = () => watch(WATCH_SCROLL)

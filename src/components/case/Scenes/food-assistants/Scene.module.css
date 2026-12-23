@@ -325,7 +325,7 @@
   .view {
     grid-row: 1;
     aspect-ratio: auto;
-    block-size: 398px;
+    block-size: 430px;
     margin: 0 calc(-1 * var(--bleed));
   }
 
@@ -335,7 +335,8 @@
 
   /* 180 % ширины экрана: видно станцию, ворота и ленту между ними */
   .reel {
-    inset: 54px auto auto 0;
+    /* Подпись станции в две строки стоит над полками */
+    inset: 88px auto auto 0;
     inline-size: 180%;
     block-size: auto;
     aspect-ratio: 16 / 9;
@@ -363,7 +364,7 @@
 
   /* Итог: камера отъезжает, склад виден целиком */
   .reel[data-pan='all'] {
-    transform: translateY(64px) scale(0.5556);
+    transform: translateY(46px) scale(0.5556);
   }
 
   .lanes {

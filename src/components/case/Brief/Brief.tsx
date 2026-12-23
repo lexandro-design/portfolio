@@ -41,7 +41,7 @@ export function Brief({ brief, t }: { brief: Data | null; t: Dict['case']['brief
         {(brief.role || process.length > 0) && (
           <Reveal className={styles.more} delay={60}>
             {brief.role && (
-              <div className={styles.col}>
+              <div className={`${styles.col} ${styles.mine}`}>
                 <span className={styles.label}>{t.role}</span>
                 <p className={styles.role}>{brief.role}</p>
               </div>
