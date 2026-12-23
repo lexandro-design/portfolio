@@ -393,6 +393,10 @@
   color: var(--bg-base);
 }
 
+:global(:is([data-theme='light'], [data-theme='calm'])) .chips [data-s='on'] {
+  color: var(--fg-primary);
+}
+
 .chips [data-s='was'] {
   border-color: var(--border-hover);
   color: var(--fg-primary);

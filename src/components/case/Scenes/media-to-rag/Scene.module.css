@@ -221,6 +221,8 @@
   inline-size: 10px;
   block-size: 14px;
   border: 1px solid var(--fg-tertiary);
+  /* Залиты: пустые рамки читались как буквы, которых нет в шрифте */
+  background: color-mix(in srgb, var(--fg-tertiary) 55%, transparent);
   animation: split 520ms var(--ease-out-expo) calc(var(--d, 0ms) + var(--k) * 45ms) both;
 }
 

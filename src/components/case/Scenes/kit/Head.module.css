@@ -46,3 +46,20 @@
     animation: none;
   }
 }
+
+/* Лид сразу под заголовком только на телефоне, на широком он стоит под сценой */
+p.under {
+  margin-block-start: var(--space-md);
+}
+
+@media (min-width: 768px) {
+  p.under {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .later.later {
+    display: none;
+  }
+}

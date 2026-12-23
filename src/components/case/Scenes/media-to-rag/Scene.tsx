@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { SceneProps } from '../types'
-import { Brief, Cap, Controls, Facts, Lead, Note, Progress, Reveal, Top, usePlay, useReduced } from '../kit'
+import { Brief, Cap, Controls, Facts, Lead, Note, Progress, Reveal, Top, usePlayFrom, useReduced } from '../kit'
 import scene from '../Scene.module.css'
 import styles from './Scene.module.css'
 
@@ -66,7 +66,7 @@ function CountUp({ value, startDelay = 0 }: { value: number; startDelay?: number
  */
 export function Scene({ item, meta, facts, brief, t, data }: SceneProps) {
   const d = data as unknown as Data
-  const [ref, play] = usePlay(SPANS)
+  const [ref, play] = usePlayFrom(SPANS, 2)
   const { step } = play
 
   const stageOf = (i: number) => STAGE[i][step]

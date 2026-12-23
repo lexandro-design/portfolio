@@ -155,7 +155,8 @@ export function Cast({ cast, t }: { cast: Data; t: Labels }) {
   const still = useReduced()
   const { beats } = cast
   const last = beats.length - 1
-  const [at, setAt] = useState(0)
+  // Первый вид с середины сценария: пустое окно в начале читалось как недоделанное
+  const [at, setAt] = useState(Math.ceil(last / 2))
   const [paused, setPaused] = useState(false)
   const screen = useRef<HTMLDivElement>(null)
   const cursor = useRef<HTMLSpanElement>(null)

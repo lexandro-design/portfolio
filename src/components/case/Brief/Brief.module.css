@@ -127,12 +127,13 @@
 }
 
 .v {
-  font-size: 56px;
+  font-size: clamp(40px, 3.6vw, 56px);
   font-weight: 450;
-  line-height: 1;
+  line-height: 1.05;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  /* Длинные «было → стало» переносятся по стрелке, а не наезжают на соседнюю колонку */
+  text-wrap: balance;
 }
 
 .l {
@@ -189,8 +190,25 @@
     border-block-end: 0;
   }
 
-  .v {
-    font-size: 44px;
+}
+
+/* Четыре цифры на планшете — два на два, а не три и одна */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nums:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nums:has(> :nth-child(4):last-child) > .num {
+    border-block-end: 1px solid var(--border-hair);
+  }
+
+  .nums:has(> :nth-child(4):last-child) > .num:nth-child(odd) {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
+  .nums:has(> :nth-child(4):last-child) > .num:nth-child(n + 3) {
+    border-block-end: 0;
   }
 }
 
@@ -248,7 +266,6 @@
   }
 
   .v {
-    font-size: 32px;
-    white-space: normal;
+    font-size: 28px;
   }
 }

@@ -263,6 +263,7 @@
 
 .thumb {
   position: relative;
+  overflow: hidden;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -270,25 +271,20 @@
   aspect-ratio: 16 / 7;
   padding: 8px 12px;
   border-block-end: 1px solid var(--border-hair);
-  background: repeating-linear-gradient(135deg, transparent 0 7px, var(--border-hair) 7px 8px);
+  /* Мягкая подсветка под рендером: картон читается и в тёмной, и в светлой теме */
+  background: radial-gradient(70% 80% at 50% 45%, color-mix(in oklab, var(--fg-primary) 11%, transparent), transparent),
+    var(--bg-subtle);
 }
 
-/* Настоящий кадр: контейнер на светлой плашке, появляется, когда карточка раскрыта */
-.thumb[data-photo] {
-  position: relative;
-  overflow: hidden;
-  background: #f4f3ef;
-}
-
-.thumb[data-photo] > :global(*) {
+.thumb > :global(*) {
   position: relative;
 }
 
 .photo {
   position: absolute !important;
-  inset: 8px 8px 22px;
-  inline-size: calc(100% - 16px);
-  block-size: calc(100% - 30px);
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: contain;
   animation: photoIn 700ms var(--ease-out-expo) both;
 }
@@ -298,10 +294,6 @@
     opacity: 0;
     transform: scale(0.94);
   }
-}
-
-.thumb[data-photo] span:not(.link) {
-  color: #6b6a66;
 }
 
 .link {
@@ -421,11 +413,7 @@
 }
 
 .card[data-dim] {
-  opacity: 0.5;
-}
-
-.card[data-dim] .thumb {
-  display: none;
+  opacity: 0.65;
 }
 
 .card[data-dim] .cbody {
@@ -449,7 +437,7 @@
   inline-size: 64px;
   block-size: 48px;
   border-radius: 4px;
-  background: #f4f3ef;
+  background: var(--bg-subtle);
   object-fit: contain;
 }
 
