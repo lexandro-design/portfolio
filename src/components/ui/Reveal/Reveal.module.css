@@ -8,3 +8,8 @@
     opacity var(--dur-reveal) var(--ease-out-expo),
     transform var(--dur-reveal) var(--ease-out-expo);
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.reveal {
+  composes: th-reveal from global;
+}

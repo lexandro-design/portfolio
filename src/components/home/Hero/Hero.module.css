@@ -455,3 +455,8 @@
     inset: -12px 0;
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.title {
+  composes: th-herotitle from global;
+}

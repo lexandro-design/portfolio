@@ -320,3 +320,8 @@
     --ps-stage: min(100%, (100svh - 200px) * 2);
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.stage {
+  composes: th-stage from global;
+}

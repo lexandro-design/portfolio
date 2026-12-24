@@ -384,3 +384,24 @@
     transition: none;
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.stage {
+  composes: th-stage from global;
+}
+
+.slot {
+  composes: th-slot from global;
+}
+
+.day {
+  composes: th-day from global;
+}
+
+.dayHead {
+  composes: th-day from global;
+}
+
+.bell {
+  composes: th-bell from global;
+}

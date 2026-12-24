@@ -780,3 +780,20 @@
     max-inline-size: calc((100svh - 200px) * 16 / 10);
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.orbit {
+  composes: th-o from global;
+}
+
+.sheet {
+  composes: th-sheet from global;
+}
+
+.out {
+  composes: th-o from global;
+}
+
+.chip {
+  composes: th-chip th-anychip from global;
+}

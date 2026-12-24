@@ -630,3 +630,8 @@
     transition: none;
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.card {
+  composes: th-panel from global;
+}

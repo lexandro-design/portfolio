@@ -594,3 +594,16 @@
     background: transparent;
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.dayHead {
+  composes: th-day from global;
+}
+
+.cell {
+  composes: th-cell from global;
+}
+
+.chip {
+  composes: th-chip th-anychip from global;
+}

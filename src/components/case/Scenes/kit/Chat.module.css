@@ -779,3 +779,20 @@
     animation: none;
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.chat {
+  composes: th-chat from global;
+}
+
+.ava {
+  composes: th-ava from global;
+}
+
+.keys {
+  composes: th-key from global;
+}
+
+.key {
+  composes: th-key from global;
+}

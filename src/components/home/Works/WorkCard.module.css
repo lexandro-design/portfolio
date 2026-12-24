@@ -342,3 +342,12 @@
   background: var(--overlay-tag);
   color: #f5f5f2;
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.card {
+  composes: th-panel from global;
+}
+
+.chip {
+  composes: th-anychip from global;
+}

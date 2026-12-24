@@ -768,3 +768,20 @@
     animation: none;
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.card {
+  composes: th-panel from global;
+}
+
+.chips {
+  composes: th-anychip from global;
+}
+
+.desks {
+  composes: th-desk from global;
+}
+
+.sheet {
+  composes: th-sheet from global;
+}

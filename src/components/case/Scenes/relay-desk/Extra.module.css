@@ -397,3 +397,8 @@
     animation: none;
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.sheet {
+  composes: th-sheet from global;
+}

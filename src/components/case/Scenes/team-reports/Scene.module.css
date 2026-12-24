@@ -278,3 +278,20 @@
     transition: none;
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.stage {
+  composes: th-stage from global;
+}
+
+.sheets {
+  composes: th-sheet from global;
+}
+
+.sheet {
+  composes: th-sheet from global;
+}
+
+.slot {
+  composes: th-slot from global;
+}

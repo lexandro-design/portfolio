@@ -331,3 +331,8 @@
 .root[data-size='big'] .node {
   padding: 0.6em 0.9em;
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.root {
+  composes: th-flow from global;
+}

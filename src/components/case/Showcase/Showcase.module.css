@@ -215,3 +215,12 @@
     animation: none;
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.n {
+  composes: th-n from global;
+}
+
+.demo {
+  composes: th-demo from global;
+}

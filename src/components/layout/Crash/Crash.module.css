@@ -484,3 +484,8 @@
 :global([data-theme='calm']) .calm {
   display: inline;
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.chip {
+  composes: th-anychip from global;
+}

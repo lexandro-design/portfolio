@@ -582,3 +582,16 @@
     min-block-size: 128px;
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.stage {
+  composes: th-stage from global;
+}
+
+.card {
+  composes: th-card th-panel from global;
+}
+
+.chips {
+  composes: th-chip th-anychip from global;
+}

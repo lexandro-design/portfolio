@@ -98,7 +98,7 @@
   text-shadow: 0 1px 0 rgb(255 255 255 / 0.28);
 }
 
-[data-theme='steel'] header[class*='Nav-module'] {
+[data-theme='steel'] header.th-nav {
   background: #c4c8ca url('./steel.webp');
   background-blend-mode: multiply;
   box-shadow:
@@ -107,12 +107,12 @@
 }
 
 /* Свечение за оглавлением кейса на металле выглядит пятном */
-[data-theme='steel'] [class*='CaseHero-module'][class*='__hero']::before {
+[data-theme='steel'] .th-casehero.th-casehero::before {
   display: none;
 }
 
 /* Только сами панели: у внутренних классов вроде cardTitle фаски быть не должно */
-[data-theme='steel'] main :is([class$='__card'], [class*='__card '], [class$='__win'], [class*='__win ']) {
+[data-theme='steel'] main .th-panel {
   background-color: rgb(120 126 130 / 0.2);
   border-color: transparent;
   box-shadow: var(--steel-cut);
