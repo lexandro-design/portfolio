@@ -391,3 +391,12 @@
     animation: none;
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.chip {
+  composes: th-anychip from global;
+}
+
+.chipCount {
+  composes: th-anychip from global;
+}

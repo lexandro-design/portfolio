@@ -950,3 +950,28 @@
   }
 
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.stage {
+  composes: th-stage from global;
+}
+
+.desk {
+  composes: th-desk from global;
+}
+
+.chipBar {
+  composes: th-chip th-anychip from global;
+}
+
+.chip {
+  composes: th-chip th-anychip from global;
+}
+
+.card {
+  composes: th-card th-panel from global;
+}
+
+.rows {
+  composes: th-row from global;
+}

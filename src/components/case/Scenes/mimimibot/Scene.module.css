@@ -449,3 +449,8 @@
 :global(:is([data-theme='light'], [data-theme='calm'], [data-theme='steel'])) .view {
   border-radius: inherit;
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.stage {
+  composes: th-stage from global;
+}

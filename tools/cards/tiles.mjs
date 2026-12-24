@@ -21,8 +21,8 @@ const LOCALES = ['ru', 'en', 'zh', 'ja']
 const LIVE = '#2f9e6e'
 
 const accents = JSON.parse(readFileSync(`${ROOT}/src/content/data/accents.json`, 'utf8'))
-const CHAT = '[class*="Chat-module"][class*="__chat"]'
-const FLOW = '[class*="FlowCard-module"][class*="__root"]'
+const CHAT = '.th-chat'
+const FLOW = '.th-flow'
 
 /** Сайты: кадр из галереи кейса, x, y и w в пикселях файла */
 const SITES = {
@@ -60,13 +60,13 @@ const SCENES = {
   mimimibot: { steps: [2, 4], phones: true },
   'art-school': { step: 3, chat: true },
   'salon-booking': { step: 2, chat: true, tall: 460 },
-  'mail-to-crm': { step: 2, sel: '[class*="__board"]' },
-  'media-to-rag': { step: 3, sel: '[class*="__cards"]' },
+  'mail-to-crm': { step: 2, sel: '[class*="_board"]' },
+  'media-to-rag': { step: 3, sel: '[class*="_cards"]' },
   'brain-search': { sel: FLOW },
   'ai-console': { sel: FLOW },
   'call-recorder': { sel: FLOW },
   /* Путь одного заказа: отклик, папка, офис, кнопка человека, сдано */
-  tsekh: { step: 5, sel: '[data-scene] [class*="__stage"]', vw: 1280, pad: 28 },
+  tsekh: { step: 5, sel: '[data-scene] [class*="_stage"]', vw: 1280, pad: 28 },
 }
 
 /** Фото бота стеной: прежняя плитка MiMiMi, с #882 там переписка из сцены */

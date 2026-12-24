@@ -65,7 +65,7 @@ async function grab(locale) {
     live: await shot('.live'),
     lat: await shot('#haiku svg.lat'),
     funnel: await shot('#leads svg.sch'),
-    figs: await shot('[class*="__idxFigs"]'),
+    figs: await shot('[class*="_idxFigs"]'),
   }
   await ctx.close()
   return out

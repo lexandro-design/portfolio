@@ -185,3 +185,8 @@
     animation: none;
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.win {
+  composes: th-panel from global;
+}

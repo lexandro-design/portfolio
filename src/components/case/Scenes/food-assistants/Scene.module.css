@@ -436,3 +436,16 @@
   border-radius: 20px;
   box-shadow: 0 30px 60px -36px rgb(0 0 0 / 0.6);
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.stage {
+  composes: th-stage from global;
+}
+
+.out {
+  composes: th-o from global;
+}
+
+.old {
+  composes: th-o from global;
+}

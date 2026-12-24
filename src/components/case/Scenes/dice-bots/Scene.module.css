@@ -422,3 +422,16 @@
     animation: none;
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.stage {
+  composes: th-stage from global;
+}
+
+.obj {
+  composes: th-o from global;
+}
+
+.card {
+  composes: th-card th-panel from global;
+}

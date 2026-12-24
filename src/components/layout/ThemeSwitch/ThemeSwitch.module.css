@@ -78,3 +78,16 @@
     block-size: 36px;
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.switch {
+  composes: th-themes from global;
+}
+
+.option {
+  composes: th-themes from global;
+}
+
+.cycle {
+  composes: th-themes from global;
+}

@@ -153,3 +153,48 @@
 :global([data-theme='steel']) .nav {
   --fg-secondary: #0c0e10;
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.nav {
+  composes: th-nav from global;
+}
+
+.inner {
+  composes: th-nav from global;
+}
+
+.links {
+  composes: th-nav from global;
+}
+
+.link {
+  composes: th-nav from global;
+}
+
+.status {
+  composes: th-nav from global;
+}
+
+.side {
+  composes: th-nav from global;
+}
+
+.lang {
+  composes: th-nav from global;
+}
+
+.theme {
+  composes: th-nav from global;
+}
+
+.write {
+  composes: th-nav from global;
+}
+
+.dot {
+  composes: th-nav from global;
+}
+
+.cta {
+  composes: th-nav from global;
+}

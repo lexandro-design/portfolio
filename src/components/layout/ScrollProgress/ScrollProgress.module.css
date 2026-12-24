@@ -9,3 +9,8 @@
   transform-origin: left;
   opacity: 0.6;
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.bar {
+  composes: th-progress from global;
+}

@@ -52,11 +52,11 @@
 }
 
 /* Блоки при прокрутке проявляются на месте, без сдвига */
-html[data-theme='calm'] [class*='Reveal-module'][class*='__reveal'] {
+html[data-theme='calm'] .th-reveal.th-reveal {
   transition: opacity 700ms ease-out;
 }
 
-html.js[data-theme='calm'] [class*='Reveal-module'][class*='__reveal']:not([data-visible]) {
+html.js[data-theme='calm'] .th-reveal.th-reveal:not([data-visible]) {
   transform: none;
 }
 
@@ -75,65 +75,65 @@ html[data-theme='calm'] {
 }
 
 /* Шапка без размытия */
-[data-theme='calm'] header[class*='Nav-module'] {
+[data-theme='calm'] header.th-nav {
   background: var(--bg-base);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 
 /* Полоса прокрутки наверху здесь лишняя */
-[data-theme='calm'] [class*='ScrollProgress-module'] {
+[data-theme='calm'] .th-progress {
   display: none;
 }
 
 /* В шапке только путь назад: выбор остальных тем здесь лишний */
-[data-theme='calm'] header[class*='Nav-module'] [class*='ThemeSwitch-module'] {
+[data-theme='calm'] header.th-nav .th-themes {
   display: none;
 }
 
 /* Свечение за заголовком кейса */
-[data-theme='calm'] [class*='CaseHero-module'][class*='__hero']::before {
+[data-theme='calm'] .th-casehero.th-casehero::before {
   display: none;
 }
 
 /* Блоки демо и номера глав стоят на месте: анимацию по прокрутке длительность 0.01ms не берёт */
-[data-theme='calm'] [class*='Showcase-module'][class*='__demo'] {
+[data-theme='calm'] .th-demo.th-demo {
   animation: none;
 }
 
-[data-theme='calm'] [class*='Showcase-module'][class*='__n'] {
+[data-theme='calm'] .th-n.th-n {
   transition: none;
 }
 
 /* «Отсеянное» и «ещё не дошло» в покое остаётся на экране навсегда, значит должно читаться. Зачёркивание остаётся.
    Блоки вложены друг в друга, прозрачности перемножаются: поэтому не ниже .9 */
-html[data-theme='calm'] [class*='Scene-module'][class*='__row']:is([data-low], [data-cut], [data-skip]),
-html[data-theme='calm'] [class*='Scene-module'][class*='__station']:not([data-on], [data-now], [data-done]),
-html[data-theme='calm'] [class*='Scene-module'][class*='__card'][data-dim],
-html[data-theme='calm'] [class*='Scene-module'][class*='__stage'][data-late] [class*='__desk'],
-html[data-theme='calm'] [class*='Scene-module'][class*='__chip'][data-done],
-html[data-theme='calm'] [class*='Scene-module'][class*='__day'][data-state='off'] {
+html[data-theme='calm'] .th-row.th-row:is([data-low], [data-cut], [data-skip]),
+html[data-theme='calm'] .th-station.th-station:not([data-on], [data-now], [data-done]),
+html[data-theme='calm'] .th-card.th-card[data-dim],
+html[data-theme='calm'] .th-stage.th-stage[data-late] .th-desk,
+html[data-theme='calm'] .th-chip.th-chip[data-done],
+html[data-theme='calm'] .th-day.th-day[data-state='off'] {
   opacity: 0.9;
 }
 
-html[data-theme='calm'] [class*='Scene-module'][class*='__stage'][data-final] [class*='__sheet'] {
+html[data-theme='calm'] .th-stage.th-stage[data-final] .th-sheet {
   opacity: 1;
 }
 
 /* Цвет кейса на светлой бумаге бледный: белые буквы на нём и буквы этим цветом не читаются (2.1-2.7) */
-html[data-theme='calm'] [class*='Chat-module'][class*='__key'][data-press],
-html[data-theme='calm'] [class*='Chat-module'][class*='__ava'],
-html[data-theme='calm'] [class*='Scene-module'][class*='__slot'][data-k='mine'],
-html[data-theme='calm'] [class*='Scene-module'][class*='__bell'] {
+html[data-theme='calm'] .th-key.th-key[data-press],
+html[data-theme='calm'] .th-ava.th-ava,
+html[data-theme='calm'] .th-slot.th-slot[data-k='mine'],
+html[data-theme='calm'] .th-bell.th-bell {
   color: var(--fg-primary);
 }
 
-html[data-theme='calm'] [class*='Scene-module'][class*='__stShow'],
-html[data-theme='calm'] [class*='Scene-module'] em[class*='__o'] {
+html[data-theme='calm'] .th-stshow.th-stshow,
+html[data-theme='calm'] em.th-o.th-o {
   color: color-mix(in oklab, var(--c) 45%, var(--fg-primary));
 }
 
-html[data-theme='calm'] [class*='Scene-module'][class*='__cell'][data-state='past'] [class*='__chip'][data-show] {
+html[data-theme='calm'] .th-cell.th-cell[data-state='past'] .th-anychip[data-show] {
   opacity: 0.85;
 }
 
@@ -169,9 +169,9 @@ html[data-theme='calm'] [class*='Scene-module'][class*='__cell'][data-state='pas
 }
 
 /* Заголовок главной на ноутбуке упирался в свой потолок по ширине окна и был мельче тёмной темы.
-   ^= чтобы не задеть CaseHero */
+   метка есть только у заголовка главной */
 @media (min-width: 1024px) {
-  html[data-theme='calm'] [class^='Hero-module'][class*='__title'] {
+  html[data-theme='calm'] .th-herotitle.th-herotitle {
     font-size: clamp(52px, 5.9vw, calc(var(--type-h1) * 0.78));
   }
 }

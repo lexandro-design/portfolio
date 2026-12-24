@@ -800,3 +800,28 @@
     inset-inline-end: 6px;
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.stage {
+  composes: th-stage from global;
+}
+
+.office {
+  composes: th-o from global;
+}
+
+.desk {
+  composes: th-desk from global;
+}
+
+.deskName {
+  composes: th-desk from global;
+}
+
+.deskTask {
+  composes: th-desk from global;
+}
+
+.deskState {
+  composes: th-desk from global;
+}

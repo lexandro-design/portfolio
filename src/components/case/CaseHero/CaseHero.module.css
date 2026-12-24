@@ -747,3 +747,8 @@
     inset: -12px 0;
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.hero {
+  composes: th-casehero from global;
+}

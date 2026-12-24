@@ -407,3 +407,12 @@
     font-size: 17px;
   }
 }
+
+/* Постоянные метки для тем (theme-*.css): имена классов модуля назначает сборщик */
+.desk {
+  composes: th-desk from global;
+}
+
+.deskName {
+  composes: th-desk from global;
+}
