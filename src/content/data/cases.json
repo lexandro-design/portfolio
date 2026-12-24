@@ -3813,6 +3813,8 @@
     },
     "card": {
       "src": "/cases/reckon/tile.jpg",
+      "live": "/cases/reckon/tile.mp4",
+      "steel": true,
       "caption": "",
       "w": 1216,
       "h": 860
