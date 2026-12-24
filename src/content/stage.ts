@@ -63,7 +63,7 @@ const STAGES: Record<string, Stage> = {
   'meg-site': { world: { src: '/cases/meg-site/3d', color: '#4f95dc', focus: 0.5, wide: 56, cut: true } },
   lotus: { world: { src: '/cases/lotus/3d', color: '#b3202a', focus: 0.5, wide: 62, cut: true } },
   'ubiray-rf': { world: { src: '/cases/ubiray-rf/3d', color: '#ffa21f', focus: 0.5, wide: 60, cut: true } },
-  'ai-translator': { world: { src: '/cases/ai-translator/3d', color: '#6a4dff', focus: 0.5, cut: true } },
+  'ai-translator': { world: { src: '/cases/ai-translator/3d', color: '#1f9c85', focus: 0.5, cut: true } },
   'packaging-bots': { world: { src: '/cases/packaging-bots/3d', color: '#12a08d', focus: 0.5, wide: 58, cut: true, scrub: { tap: 3, stops: [3.3, 3.87, 4.4, 5.17, 0.43, 1.2, 1.67, 2.02] } } },
   tsekh: { world: { src: '/cases/tsekh/3d', color: '#d9471f', focus: 0.5, wide: 60, cut: true } },
   osq: { world: { src: '/cases/osq/3d', color: '#1fb68c', focus: 0.5, cut: true } },
