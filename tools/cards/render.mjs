@@ -440,7 +440,7 @@ const contact = (t) =>
     <div class="m m2" style="position:absolute;top:0;right:0">brief in a minute on the site ↗</div>
     <div class="row" style="align-items:end">
       <span style="font-size:22px;letter-spacing:-.02em;padding-bottom:6px;border-bottom:1px solid ${t.hover}">alexssveshnikov@gmail.com</span>
-      <span class="m m2" style="text-align:right;line-height:1.9">telegram<br><span style="color:${t.fg}">@lexandr0</span></span>
+      <span class="m m2" style="text-align:right;line-height:1.9">telegram<br><span style="color:${t.fg}">@discode_group</span></span>
     </div>
   </div>`,
   )

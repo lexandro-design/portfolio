@@ -53,6 +53,7 @@
 }
 
 .way[data-main] {
+  container-type: inline-size;
   background: var(--fg-primary);
   color: var(--fg-inverse);
 }
@@ -76,6 +77,11 @@
   font-weight: 450;
   line-height: 1.05;
   letter-spacing: -0.03em;
+}
+
+/* Ник в Telegram — одно слово: в узкой плашке кегль уменьшается, чтобы не вылезал */
+.way[data-main] .wayValue {
+  font-size: min(56px, 12.8cqi);
 }
 
 .wayValue[data-small] {
@@ -161,6 +167,10 @@
 
   .wayValue {
     font-size: 40px;
+  }
+
+  .way[data-main] .wayValue {
+    font-size: min(40px, 12.8cqi);
   }
 
   .wayValue[data-small] {
